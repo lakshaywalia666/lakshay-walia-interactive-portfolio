@@ -44,6 +44,7 @@ Options -Indexes
 
 <FilesMatch "\.(?:html|webmanifest)$|^manifest\.json$">
   Header always set Cache-Control "no-cache, must-revalidate"
+  Header always set Cache-Control "private, no-store, max-age=0" "expr=%{REQUEST_URI} =~ m#^/admin(?:/|$)#"
 </FilesMatch>
 
 <FilesMatch "(^\.|contact-config\.php$|\.(?:sql|ini|log|bak)$)">
