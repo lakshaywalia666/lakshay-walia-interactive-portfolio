@@ -1,0 +1,45 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: educenter-os-production
+  namespace: argocd
+  labels:
+    environment: production
+    managed-by: lakshay-walia-devops
+spec:
+  project: default
+  source:
+    repoURL: 'https://github.com/lakshaywalia666/educenter-os.git'
+    targetRevision: HEAD
+    path: k8s-manifests/overlays/production
+  destination:
+    server: 'https://kubernetes.default.svc'
+    namespace: educenter-prod
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - ApplyOutOfSyncOnly=true
+      - ServerSideApply=true
+    retry:
+      limit: 5
+      backoff:
+        duration: 5s
+        factor: 2
+        maxDuration: 3m
+---
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: educenter-fastapi-monitor
+  namespace: educenter-prod
+spec:
+  selector:
+    matchLabels:
+      app: educenter-fastapi
+  endpoints:
+    - port: http-metrics
+      path: /metrics
+      interval: 15s

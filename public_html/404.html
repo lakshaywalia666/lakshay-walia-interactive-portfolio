@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem("lw-theme");
+        document.documentElement.dataset.theme = (saved === "light" || saved === "dark") ? saved : "dark";
+      } catch { document.documentElement.dataset.theme = "dark"; }
+    })();
+  </script>
+  <title>Page not found — Lakshay Walia</title>
+  <meta name="description" content="The requested page could not be found.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/portfolio.css?v=20261011-1">
+  <script defer src="/js/portfolio.js?v=20261011-1"></script>
+  <link rel="stylesheet" href="/css/future.css?v=20261011-1">
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell nav-shell">
+      <a class="brand" href="/" aria-label="Lakshay Walia home"><span class="brand-mark" aria-hidden="true">LW</span><span class="brand-copy">Lakshay Walia<small>Cloud · DevOps · AI</small></span></a>
+      <button class="icon-button" type="button" aria-label="Use dark theme" aria-pressed="false" data-theme-toggle><span class="theme-icon" aria-hidden="true"></span></button>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div class="shell hero-layout">
+        <div>
+          <p class="eyebrow">Error 404</p>
+          <h1>That page is not here.<span>The portfolio still is.</span></h1>
+          <p class="hero-lead">The link may be old or the page may have moved. Continue with the project archive or return home.</p>
+          <div class="hero-actions"><a class="button button-primary" href="/">Back home</a><a class="button button-secondary" href="/projects.html">Browse projects</a></div>
+        </div>
+        <aside class="hero-aside"><strong>Useful routes</strong><div class="footer-links"><a href="/writing/">Writing</a><a href="/lab.html">Lab</a><a href="/resume.html">Résumé</a><a href="/#contact">Contact</a></div></aside>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <script src="/js/site-preferences.js?v=20261011-1"></script>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Designing a Reusable AWS VPC Module — Lakshay Walia</title>
+  <meta name="description" content="How to design a reusable Terraform AWS VPC module with clear boundaries, safe inputs, honest NAT cost, useful outputs, and meaningful verification.">
+  <link rel="canonical" href="https://lakshaywalia.com/writing/terraform-vpc.html"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article"><meta property="og:title" content="Designing a Reusable AWS VPC Module Without Hiding Risk"><meta property="og:description" content="Reusable infrastructure should reduce repetition without hiding important decisions."><meta property="og:url" content="https://lakshaywalia.com/writing/terraform-vpc.html"><meta property="og:image" content="https://lakshaywalia.com/og.png">
+  <link rel="stylesheet" href="/css/styles.css?v=20260730-14"><link rel="stylesheet" href="/css/site-unified.css?v=20260806-2"><script defer src="/js/main.js?v=20261011-1"></script>
+  <link rel="stylesheet" href="/css/future.css?v=20261011-1">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header" data-site-header><div class="shell nav-shell"><a class="brand" href="/" aria-label="Lakshay Walia home"><span class="brand-mark" aria-hidden="true">LW</span><span class="brand-copy"><strong>Lakshay Walia</strong><small>Cloud, DevOps & AI Engineer</small></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation" data-menu-toggle><span></span><span></span><span></span></button><nav class="site-nav" id="site-nav" aria-label="Primary navigation" data-site-nav><a href="/#work">Work</a><a href="/projects.html">Projects</a><a href="/#about">About</a><a href="/writing/" aria-current="page">Writing</a><a href="/lab.html">Lab</a><a href="/#contact">Contact</a><a href="/resume.html">Résumé</a></nav></div></header>
+  <main id="main">
+    <section class="subpage-hero"><div class="shell"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/writing/">Writing</a><span>/</span><span>Terraform VPC module</span></nav><p class="section-kicker">Infrastructure as code</p><h1>Designing a reusable AWS VPC module without hiding risk</h1><p>Good modules remove repetition. They should not remove the visibility of cost, trust boundaries, routing, or failure consequences.</p><div class="article-meta"><span>6 minute read</span><span>Terraform</span><span>AWS</span><span>Networking</span></div></div></section>
+    <article class="page-section"><div class="shell article-layout"><div class="prose">
+      <h2 id="boundary">Choose a useful module boundary</h2><p>A VPC module can reasonably own the network, subnets, routing, gateways, and common tags. It should not automatically absorb unrelated application resources simply because they connect to the network.</p>
+      <p>A clear boundary makes replacement, review, and security reasoning easier.</p>
+      <h2 id="inputs">Expose decisions, not implementation noise</h2><p>Inputs should describe choices a caller must understand: CIDR ranges, availability zones, public/private layout, NAT strategy, naming, and tags.</p>
+      <pre><code>module "network" {
+  source = "./modules/network"
+
+  name               = "education-platform"
+  vpc_cidr           = "10.20.0.0/16"
+  availability_zones = ["ap-south-1a", "ap-south-1b"]
+  enable_nat_gateway = true
+}</code></pre>
+      <p>A module with dozens of obscure toggles may be flexible, but it often transfers complexity rather than removing it.</p>
+      <h2 id="cost">Make NAT cost visible</h2><p>A managed NAT gateway provides a reliable path for private workloads, but it has hourly and data-processing cost. Small labs may choose a different design. Production systems may value the managed operational model. The module should not hide this trade-off behind an innocent default.</p>
+      <h2 id="security">Security groups belong near workloads</h2><p>The network module can provide shared boundaries, but workload-specific ingress should usually remain with the workload that understands the required traffic. This reduces a central file full of unrelated exceptions.</p>
+      <h2 id="outputs">Return identifiers that support composition</h2><p>Useful outputs include VPC ID, public and private subnet IDs, route-table IDs, and gateway details. Avoid returning internal values simply because they are available.</p>
+      <h2 id="verification">Plan output is not the final verification</h2><p>Review the plan, apply through a controlled path, then verify actual routes, public exposure, DNS behavior, egress, and tagging. Automated policy checks can catch broad risks, but targeted connectivity tests answer whether the intended path works.</p>
+      <h2 id="versioning">Version the module contract</h2><p>Callers depend on input meaning and output shape. Breaking changes should be deliberate, documented, and tested against representative consumers.</p>
+      <p><a class="text-link" href="/sample-code/aws-terraform-lab/demo/index.html">Explore the AWS infrastructure lab →</a></p>
+    </div><aside class="toc-card"><h2>In this article</h2><nav aria-label="Article contents"><a href="#boundary">Module boundary</a><a href="#inputs">Inputs</a><a href="#cost">NAT cost</a><a href="#security">Security groups</a><a href="#outputs">Outputs</a><a href="#verification">Verification</a><a href="#versioning">Versioning</a></nav></aside></div></article>
+  </main>
+  <footer class="site-footer"><div class="shell footer-bottom"><span>© <span data-year>2026</span> Lakshay Walia</span><a href="/writing/">All writing →</a></div></footer>
+</body>
+</html>

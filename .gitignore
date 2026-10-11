@@ -1,0 +1,5 @@
+runtime/
+.env
+*.log
+*.bak
+private/

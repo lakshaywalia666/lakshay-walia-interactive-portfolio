@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><title>docker-compose/42-compose-monitoring-stack/docker-compose.yml</title><style>body{background:#101416;color:#e5e7eb;padding:30px;font:14px/1.7 monospace}pre{white-space:pre-wrap}</style><h1>docker-compose/42-compose-monitoring-stack/docker-compose.yml</h1><pre>services:
+  prometheus:
+    image: prom/prometheus
+    ports: [&quot;9090:9090&quot;]
+    volumes: [&quot;./prometheus.yml:/etc/prometheus/prometheus.yml:ro&quot;]
+  grafana:
+    image: grafana/grafana
+    ports: [&quot;3000:3000&quot;]
+    volumes: [&quot;grafana_data:/var/lib/grafana&quot;]
+  node-exporter:
+    image: prom/node-exporter
+    ports: [&quot;9100:9100&quot;]
+volumes:
+  grafana_data:
+</pre>

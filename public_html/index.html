@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem("lw-theme");
+        document.documentElement.dataset.theme = (saved === "light" || saved === "dark") ? saved : "dark";
+      } catch { document.documentElement.dataset.theme = "dark"; }
+    })();
+  </script>
+  <title>Lakshay Walia — Cloud, DevOps & AI Engineer</title>
+  <meta name="description" content="Portfolio of Lakshay Walia: cloud platforms, DevOps automation, Kubernetes, security engineering, applied AI, and operator-ready software.">
+  <meta name="author" content="Lakshay Walia">
+  <meta name="theme-color" content="#090b0a">
+  <link rel="canonical" href="https://lakshaywalia.com/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.json">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Lakshay Walia — Cloud, DevOps & AI Engineer">
+  <meta property="og:description" content="Cloud systems, delivery platforms, and applied AI—built to be operated.">
+  <meta property="og:url" content="https://lakshaywalia.com/">
+  <meta property="og:image" content="https://lakshaywalia.com/og.png">
+  <meta property="og:image:width" content="1731">
+  <meta property="og:image:height" content="909">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Lakshay Walia — Cloud, DevOps & AI Engineer">
+  <meta name="twitter:description" content="Cloud systems, delivery platforms, and applied AI—built to be operated.">
+  <meta name="twitter:image" content="https://lakshaywalia.com/og.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Lakshay Walia",
+    "url": "https://lakshaywalia.com/",
+    "jobTitle": "DevOps Intern",
+    "worksFor": {"@type": "Organization", "name": "SIGN 3"},
+    "email": "mailto:hellolakshaywalia@gmail.com",
+    "homeLocation": {"@type": "Place", "name": "Delhi, India"},
+    "sameAs": [
+      "https://github.com/lakshaywalia666",
+      "https://in.linkedin.com/in/lakshaywalia18"
+    ],
+    "knowsAbout": ["AWS", "Kubernetes", "Docker", "GitOps", "Terraform", "Linux", "Platform Engineering", "MLOps", "Security Engineering"]
+  }
+  </script>
+  <link rel="stylesheet" href="/css/portfolio.css?v=20261011-1">
+  <script defer src="/js/future.js?v=20261011-1"></script>
+  <script defer src="/js/portfolio.js?v=20261011-1"></script>
+  <link rel="stylesheet" href="/css/future.css?v=20261011-1">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="shell nav-shell">
+      <a class="brand" href="/" aria-label="Lakshay Walia home">
+        <span class="brand-mark" aria-hidden="true">LW</span>
+        <span class="brand-copy">Lakshay Walia<small>Cloud · DevOps · AI</small></span>
+      </a>
+
+      <div class="nav-wrap">
+        <nav class="site-nav" aria-label="Primary navigation" data-site-nav><a href="/#work">Work</a><a href="/projects.html">Projects</a><a href="/#about">About</a><a href="/writing/">Writing</a><a href="/lab.html">Lab</a><a href="/#contact">Contact</a><a href="/resume.html">Résumé</a></nav>
+        <div class="nav-actions">
+          <button class="icon-button" type="button" aria-label="Use dark theme" aria-pressed="false" data-theme-toggle>
+            <span class="theme-icon" aria-hidden="true"></span>
+          </button>
+          <button class="menu-toggle" type="button" aria-expanded="false" aria-label="Open navigation" data-menu-toggle>
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero future-hero" aria-labelledby="hero-title">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="shell hero-layout">
+        <div class="hero-primary" data-reveal>
+          <p class="hero-intro"><span class="intro-rule" aria-hidden="true"></span>LAKSHAY WALIA / CLOUD · DEVOPS · AI</p>
+          <h1 id="hero-title">Engineering<br>what’s <span class="future-word">next<span class="hero-period">.</span></span></h1>
+          <p class="hero-lead">From cloud foundations to intelligent systems.<br class="desktop-break"> I build platforms that are resilient by design<br class="desktop-break"> and understandable in production.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#work">Explore my work <span aria-hidden="true">↗</span></a>
+            <a class="button button-secondary" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="current-role">CURRENTLY <span aria-hidden="true">↗</span> <strong>DevOps Intern @ SIGN 3</strong></p>
+          <p class="availability-note"><span aria-hidden="true"></span>Available for roles &amp; freelance <span class="availability-divider" aria-hidden="true">/</span> Delhi, India</p>
+        </div>
+
+        <div class="system-visual" data-system-visual data-system-mode="cloud" data-reveal>
+          <div class="visual-heading"><span><i aria-hidden="true"></i> SYSTEMS, CONNECTED.</span><span>LW / 01</span></div>
+          <div class="orbital-stage" aria-hidden="true">
+            <svg class="orbital-sphere" viewBox="0 0 600 530" fill="none">
+              <defs>
+                <radialGradient id="sphere-fill"><stop stop-color="#c9f65f" stop-opacity=".06"/><stop offset="1" stop-color="#c9f65f" stop-opacity="0"/></radialGradient>
+                <linearGradient id="orbit-stroke" x1="50" y1="90" x2="540" y2="440" gradientUnits="userSpaceOnUse"><stop stop-color="#ccff73" stop-opacity=".15"/><stop offset=".48" stop-color="#ccff73"/><stop offset="1" stop-color="#ccff73" stop-opacity=".3"/></linearGradient>
+              </defs>
+              <g class="sphere-core" transform="translate(300 265)">
+                <circle r="170" fill="url(#sphere-fill)"/>
+                <g class="sphere-wire" stroke="currentColor" stroke-width=".8">
+                  <circle r="170"/>
+                  <ellipse rx="145" ry="170"/><ellipse rx="98" ry="170"/><ellipse rx="45" ry="170"/>
+                  <ellipse rx="170" ry="36"/><ellipse rx="170" ry="87"/><ellipse rx="170" ry="132"/>
+                  <path d="M-170 0H170M0-170V170M-147-85H147M-147 85H147M-98-139H98M-98 139H98"/>
+                </g>
+                <g class="sphere-meridian" stroke="currentColor" stroke-width=".7" opacity=".45" transform="rotate(-32)"><ellipse rx="68" ry="170"/><ellipse rx="125" ry="170"/></g>
+              </g>
+              <g class="orbit-back" stroke="currentColor" stroke-width=".7"><ellipse cx="300" cy="265" rx="245" ry="88" transform="rotate(-27 300 265)"/><ellipse cx="300" cy="265" rx="212" ry="212" stroke-dasharray="2 9"/></g>
+              <g class="orbit-primary"><ellipse cx="300" cy="265" rx="245" ry="86" transform="rotate(27 300 265)" stroke="url(#orbit-stroke)" stroke-width="1.5"/><circle class="orbit-beacon" cx="490" cy="370" r="5" fill="currentColor"/><circle cx="490" cy="370" r="11" stroke="currentColor" stroke-opacity=".3"/></g>
+              <g class="orbit-secondary" stroke="currentColor"><ellipse cx="300" cy="265" rx="220" ry="87" transform="rotate(-55 300 265)" stroke-width=".8"/><circle cx="406" cy="100" r="4" fill="currentColor"/></g>
+              <g class="sphere-crosshairs" stroke="currentColor" opacity=".45"><path d="M52 55v18m-9-9h18M548 457v18m-9-9h18M52 457v18m-9-9h18M548 55v18m-9-9h18"/></g>
+            </svg>
+            <div class="orbit-node orbit-node-cloud"><span class="node-icon" aria-hidden="true">⌁</span><div><strong>CLOUD</strong><small>AWS / TERRAFORM</small></div><i></i></div>
+            <div class="orbit-node orbit-node-devops"><span class="node-icon" aria-hidden="true">⎈</span><div><strong>PLATFORM</strong><small>KUBERNETES / GITOPS</small></div><i></i></div>
+            <div class="orbit-node orbit-node-ai"><span class="node-icon" aria-hidden="true">✳</span><div><strong>INTELLIGENCE</strong><small>AI / MLOPS</small></div><i></i></div>
+            <span class="orbital-coordinate coordinate-top">28.61° N / 77.21° E</span><span class="orbital-coordinate coordinate-bottom">DESIGNED TO CONNECT. BUILT TO RECOVER.</span>
+          </div>
+          <div class="system-controls" role="group" aria-label="Explore engineering focus">
+            <button type="button" data-system-select="cloud" aria-pressed="true">01 <span>Cloud</span></button>
+            <button type="button" data-system-select="devops" aria-pressed="false">02 <span>DevOps</span></button>
+            <button type="button" data-system-select="ai" aria-pressed="false">03 <span>AI</span></button>
+          </div>
+          <p class="system-caption" data-system-caption aria-live="polite">Resilient foundations. Infrastructure as code.</p>
+        </div>
+      </div>
+      <div class="shell hero-bottom"><a href="#work"><span aria-hidden="true">↓</span> SCROLL TO EXPLORE</a><span>BUILD. MEASURE. DOCUMENT. RECOVER.</span><a href="https://github.com/lakshaywalia666" target="_blank" rel="noopener noreferrer">GITHUB ↗</a></div>
+    </section>
+
+
+
+    <section class="proof-strip" aria-label="Portfolio summary">
+      <div class="shell proof-grid">
+        <div class="proof-item"><strong>21</strong><span>Projects indexed</span></div>
+        <div class="proof-item"><strong>58</strong><span>Passing ResilienceOps tests</span></div>
+        <div class="proof-item"><strong>4</strong><span>Source walkthroughs</span></div>
+        <div class="proof-item"><strong>20</strong><span>Builds with source</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="work">
+      <div class="shell">
+        <div class="section-heading" data-reveal>
+          <p class="eyebrow">01 / Selected work</p>
+          <div>
+            <h2>Built with intent.<br><span class="heading-muted">Ready for the real world.</span></h2>
+            <p>Working control planes and business applications. Explore the real interfaces and the engineering behind them.</p>
+          </div>
+        </div>
+
+        <div class="project-grid"><article class="project-card" id="resilienceops-control-plane" data-project-category="platform cloud ai-security" data-reveal>
+<div class="project-card-header"><span class="project-index">01 / Python</span><span class="project-status">Application preview</span></div>
+<div class="project-preview actual-preview"><img src="/assets/project-previews/resilienceops-control-plane.png" alt="ResilienceOps application screenshot" loading="lazy" width="1440" height="900"></div><h3>ResilienceOps</h3><p>Policy-gated resilience, security evidence and developer control plane.</p>
+<ul class="tag-list"><li>Python</li><li>SQLite</li><li>OPA</li><li>GitOps</li></ul><div class="project-links"><a href="/demo.html?project=resilienceops-control-plane">Explore build</a><a href="https://github.com/lakshaywalia666/resilienceops-control-plane" target="_blank" rel="noopener noreferrer">Private repository</a></div></article><article class="project-card" id="lw-erp" data-project-category="applications" data-reveal>
+<div class="project-card-header"><span class="project-index">02 / Laravel</span><span class="project-status">Application preview</span></div>
+<div class="project-preview actual-preview"><img src="/assets/project-previews/lw-erp.png" alt="LW ERP application screenshot" loading="lazy" width="1440" height="900"></div><h3>LW ERP</h3><p>Laravel inventory, sales, purchases, accounting and business administration.</p>
+<ul class="tag-list"><li>Laravel</li><li>PHP</li><li>MySQL</li><li>Blade</li></ul><div class="project-links"><a href="/demo.html?project=lw-erp">Explore build</a><a href="https://github.com/lakshaywalia666/lw-erp" target="_blank" rel="noopener noreferrer">Private repository</a></div></article><article class="project-card" id="titan-ai-control-plane" data-project-category="platform ai-security" data-reveal>
+<div class="project-card-header"><span class="project-index">03 / Python</span><span class="project-status">Application preview</span></div>
+<div class="project-preview actual-preview"><img src="/assets/project-previews/titan-ai-control-plane.png" alt="TITAN AI Control Plane application screenshot" loading="lazy" width="1440" height="900"></div><h3>TITAN AI Control Plane</h3><p>AI-native control plane, governed agents and developer portal.</p>
+<ul class="tag-list"><li>Python</li><li>React</li><li>Governed AI</li><li>Control plane</li></ul><div class="project-links"><a href="/demo.html?project=titan-ai-control-plane">Explore build</a><a href="https://github.com/lakshaywalia666/titan-ai-control-plane" target="_blank" rel="noopener noreferrer">Private repository</a></div></article><article class="project-card" id="fieldops-form-platform" data-project-category="platform applications" data-reveal>
+<div class="project-card-header"><span class="project-index">04 / Django</span><span class="project-status">Application preview</span></div>
+<div class="project-preview actual-preview"><img src="/assets/project-previews/fieldops-form-platform.png" alt="FieldOps Form Platform application screenshot" loading="lazy" width="1440" height="900"></div><h3>FieldOps Form Platform</h3><p>Customized KoboToolbox forms, person registry, linking, team permissions, and operations dashboards.</p>
+<ul class="tag-list"><li>Django</li><li>KoboToolbox</li><li>PostgreSQL</li><li>Form linking</li></ul><div class="project-links"><a href="/demo.html?project=fieldops-form-platform">Explore build</a><a href="https://github.com/lakshaywalia666/fieldops-form-platform" target="_blank" rel="noopener noreferrer">Private repository</a></div></article><article class="project-card" id="queuecare-clinic-queue" data-project-category="applications cloud" data-reveal>
+<div class="project-card-header"><span class="project-index">05 / Python</span><span class="project-status">Application preview</span></div>
+<div class="project-preview actual-preview"><img src="/assets/project-previews/queuecare-clinic-queue.png" alt="QueueCare Clinic Queue application screenshot" loading="lazy" width="1440" height="900"></div><h3>QueueCare Clinic Queue</h3><p>Contactless clinic token booking, doctor queue control, and Prometheus metrics.</p>
+<ul class="tag-list"><li>Python</li><li>Flask</li><li>SQLite</li><li>Prometheus</li></ul><div class="project-links"><a href="/demo.html?project=queuecare-clinic-queue">Explore build</a><a href="https://github.com/lakshaywalia666/queuecare-clinic-queue" target="_blank" rel="noopener noreferrer">Private repository</a></div></article><article class="project-card" id="educenter-management-platform" data-project-category="applications cloud" data-reveal>
+<div class="project-card-header"><span class="project-index">06 / Next.js</span><span class="project-status">Application preview</span></div>
+<div class="project-preview actual-preview"><img src="/assets/project-previews/educenter-management-platform.png" alt="EduCenter Management Platform application screenshot" loading="lazy" width="1440" height="900"></div><h3>EduCenter Management Platform</h3><p>Education management across students, courses, fees and attendance.</p>
+<ul class="tag-list"><li>Next.js</li><li>FastAPI</li><li>PostgreSQL</li></ul><div class="project-links"><a href="/demo.html?project=educenter-management-platform">Explore build</a><a href="https://github.com/lakshaywalia666/educenter-management-platform" target="_blank" rel="noopener noreferrer">Private repository</a></div></article></div>
+
+        <div class="archive-cta" data-reveal>
+          <div>
+            <h3>There is more than the headline work.</h3>
+            <p>Browse the complete archive: developer platforms, homelab automation, POS infrastructure, a script toolbox, games, utilities, and experiments.</p>
+          </div>
+            <a class="button button-primary" href="/projects.html">View all 21 projects</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="delivery-story" id="delivery" aria-labelledby="delivery-title" data-delivery-story>
+      <div class="shell">
+        <div class="section-heading delivery-heading" data-reveal>
+          <p class="eyebrow">02 / How I build</p>
+          <div>
+            <h2 id="delivery-title">From commit to a healthy cloud service.</h2>
+            <p>An illustrated release path: every transition leaves evidence, every gate can stop the rollout, and production stays observable.</p>
+            <div class="hero-actions"><a class="button button-secondary" href="/projects.html">Explore all 21 projects</a></div>
+          </div>
+        </div>
+
+        <div class="delivery-layout">
+          <div class="delivery-visual" data-story-visual data-phase="0" aria-hidden="true">
+            <div class="delivery-canvas">
+              <div class="delivery-grid"></div>
+              <div class="delivery-depth"><span></span></div>
+              <div class="delivery-terminal story-object">
+                <div class="terminal-bar"><i></i><i></i><i></i><span>release.yml</span></div>
+                <div class="terminal-code">
+                  <span><b>+</b> git push origin main</span>
+                  <span>build: <em>app@1.4.0</em></span>
+                  <span>commit: <em>7f2a91c</em></span>
+                </div>
+              </div>
+
+              <div class="delivery-checks story-object">
+                <span><i></i>TEST</span>
+                <span><i></i>SCAN</span>
+                <span><i></i>POLICY</span>
+              </div>
+
+              <div class="delivery-route story-object"><span></span></div>
+
+              <div class="delivery-image story-object">
+                <span>OCI</span>
+                <small>sha256:7f2a</small>
+              </div>
+
+              <div class="delivery-cluster story-object">
+                <span class="cluster-label">K8S</span>
+                <i></i><i></i><i></i>
+              </div>
+
+              <div class="delivery-cloud story-object">
+                <div class="cloud-shape"><i></i><i></i><i></i></div>
+                <strong>PRODUCTION</strong>
+                <span>3 / 3 healthy</span>
+              </div>
+
+              <div class="delivery-metrics story-object">
+                <span class="metric-line"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                <small>LATENCY 42ms · ERROR 0.02%</small>
+              </div>
+
+              <div class="delivery-status">
+                <i></i>
+                <span data-story-label>Code committed</span>
+              </div>
+              <div class="delivery-progress"><span data-story-progress></span></div>
+            </div>
+          </div>
+
+          <ol class="delivery-steps">
+            <li class="delivery-step is-active" data-story-step data-phase="0">
+              <span class="step-number">01</span>
+              <div><p>Source</p><h3>Code is pushed.</h3><span>A small, reviewable commit starts the release. The workflow records exactly what changed and who approved it.</span></div>
+            </li>
+            <li class="delivery-step" data-story-step data-phase="1">
+              <span class="step-number">02</span>
+              <div><p>Continuous integration</p><h3>The pipeline proves it.</h3><span>Tests, dependency scanning, and policy checks run in parallel. A failed gate stops the story here.</span></div>
+            </li>
+            <li class="delivery-step" data-story-step data-phase="2">
+              <span class="step-number">03</span>
+              <div><p>Artifact</p><h3>Code becomes an image.</h3><span>A versioned OCI image is built once, signed, and identified by digest so every environment receives the same artifact.</span></div>
+            </li>
+            <li class="delivery-step" data-story-step data-phase="3">
+              <span class="step-number">04</span>
+              <div><p>GitOps release</p><h3>The cluster reconciles.</h3><span>A declarative change reaches Kubernetes. Health checks and rollout rules replace containers without hiding failure.</span></div>
+            </li>
+            <li class="delivery-step" data-story-step data-phase="4">
+              <span class="step-number">05</span>
+              <div><p>Operations</p><h3>The cloud service reports back.</h3><span>Metrics, logs, and alerts confirm the release is healthy—and create the evidence needed to recover when it is not.</span></div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="capabilities">
+      <div class="shell">
+        <div class="section-heading" data-reveal>
+          <p class="eyebrow">03 / Capabilities</p>
+          <div><h2>One delivery path, four disciplines.</h2><p>I work across the layers where infrastructure, software, security, and operations meet.</p></div>
+        </div>
+        <div class="capability-grid" data-reveal>
+          <article class="capability"><span>01</span><h3>Cloud & infrastructure</h3><p>AWS foundations, Terraform modules, Linux hardening, networks, storage, and cost-aware architecture.</p></article>
+          <article class="capability"><span>02</span><h3>Platform delivery</h3><p>Docker, Kubernetes, Helm, GitOps, CI/CD, release controls, health checks, and operator handover.</p></article>
+          <article class="capability"><span>03</span><h3>Security & reliability</h3><p>Policy gates, supply-chain evidence, observability, recovery plans, runbooks, and failure verification.</p></article>
+          <article class="capability"><span>04</span><h3>Applied AI systems</h3><p>Data pipelines, model evaluation, RAG, provenance, safe automation boundaries, and MLOps workflows.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="shell about-grid">
+        <div class="about-copy" data-reveal>
+          <p class="eyebrow">04 / The engineer</p>
+          <h2>I prefer systems that explain themselves.</h2>
+        </div>
+        <div class="about-body" data-reveal>
+          <p>I’m a Cloud, DevOps &amp; AI engineer based in Delhi, currently working as a DevOps Intern at SIGN 3. My work is strongest when a complicated system has to become repeatable, observable, secure, and understandable by the next operator.</p>
+          <p>The portfolio includes client delivery, verified engineering labs, working prototypes, and research platforms. Each project is labelled by what it actually proves—not by what it might become.</p>
+          <div class="timeline" aria-label="Experience">
+            <article class="timeline-item current-experience"><time>Present</time><div><h3>DevOps Intern · SIGN 3</h3><p>My current role in DevOps engineering.</p></div></article>
+            <article class="timeline-item"><time>Jun—Aug 2026</time><div><h3>IT Intern · CCRAS, Delhi</h3><p>Infrastructure support, systems operations, and technical documentation.</p></div></article>
+            <article class="timeline-item"><time>2024—2026</time><div><h3>Freelance business software support</h3><p>Remote troubleshooting, deployment support, and practical handover for small-business systems.</p></div></article>
+            <article class="timeline-item"><time>2021—2024</time><div><h3>BCA · GGSIPU</h3><p>Programming, operating systems, networks, databases, and web development. Currently pursuing an MCA at IGNOU.</p></div></article>
+          </div>
+          <div class="hero-actions">
+            <a class="button button-secondary" href="/resume.html">Open résumé</a>
+            <a class="button button-text" href="https://in.linkedin.com/in/lakshaywalia18" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="writing">
+      <div class="shell">
+        <div class="section-heading" data-reveal>
+          <p class="eyebrow">05 / Field notes</p>
+          <div><h2>Decisions behind the deployment.</h2><p>Practical notes about trade-offs, failure boundaries, and the work between “it runs” and “someone else can operate it.”</p></div>
+        </div>
+        <div class="writing-list" data-reveal>
+          <a class="writing-link" href="/writing/deploying-13-service-stacks.html"><span>Operations</span><strong>Packaging a 13-service stack into one repeatable install</strong><i>→</i></a>
+          <a class="writing-link" href="/writing/gitops-argocd-k3s.html"><span>GitOps</span><strong>What self-healing actually means in Argo CD</strong><i>→</i></a>
+          <a class="writing-link" href="/writing/terraform-vpc.html"><span>Terraform</span><strong>Designing a reusable AWS VPC module without hiding risk</strong><i>→</i></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="shell contact-grid">
+        <div class="contact-copy" data-reveal>
+          <p class="eyebrow">06 / What’s next</p>
+          <h2>A good system starts with a <span class="heading-accent">conversation.</span></h2>
+          <p>I’m happy to discuss full-time engineering roles, freelance builds, contract DevOps work, or other thoughtful opportunities. Share the current state and the outcome you need; I’ll reply with focused questions or a realistic next step.</p>
+          <div class="contact-details">
+            <div><span>Email</span><a href="mailto:hellolakshaywalia@gmail.com">hellolakshaywalia@gmail.com</a></div>
+            <div><span>Response</span><strong>Within two business days</strong></div>
+            <div><span>Timezone</span><strong>India Standard Time · UTC+5:30</strong></div>
+          </div>
+          <button class="copy-email" type="button" data-copy-email="hellolakshaywalia@gmail.com">Copy email address</button>
+        </div>
+
+        <form class="contact-form" action="/api/contact.php" method="post" data-contact-form data-reveal>
+          <div class="form-row">
+            <div class="field"><label for="contact-name">Name</label><input id="contact-name" name="name" type="text" autocomplete="name" maxlength="120" required></div>
+            <div class="field"><label for="contact-email">Email</label><input id="contact-email" name="email" type="email" autocomplete="email" maxlength="190" required></div>
+          </div>
+          <div class="field">
+            <label for="contact-phone">Phone <span class="field-optional">(optional)</span></label>
+            <input id="contact-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="40" placeholder="+91 98765 43210">
+            <small class="field-hint">Add a number only if you would like a call.</small>
+          </div>
+          <div class="field">
+            <label for="contact-scope">What would you like to discuss?</label>
+            <select id="contact-scope" name="scope" required>
+              <option value="">Select an opportunity</option>
+              <option>Full-time engineering role</option>
+              <option>Freelance project</option>
+              <option>Contract or consulting work</option>
+              <option>Collaboration or other opportunity</option>
+              <option>AWS architecture &amp; hardening</option>
+              <option>Container platform packaging</option>
+              <option>Kubernetes &amp; GitOps</option>
+              <option>AI model training, RAG &amp; MLOps</option>
+              <option>Reliability or recovery planning</option>
+              <option>Something else</option>
+            </select>
+          </div>
+          <div class="field"><label for="contact-message">Current situation and desired outcome</label><textarea id="contact-message" name="message" rows="6" minlength="20" maxlength="5000" required></textarea></div>
+          <div class="form-trap" aria-hidden="true"><label for="contact-website">Leave this field empty</label><input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+          <input name="started_at" type="hidden" value="">
+          <input name="source_page" type="hidden" value="/">
+          <button class="button button-primary button-full" type="submit"><span data-submit-label>Send inquiry</span></button>
+          <p class="form-note">Your inquiry is stored for follow-up. Your phone number is optional and is never displayed publicly.</p>
+          <p class="form-status" role="status" aria-live="polite" data-form-status></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-grid">
+      <p>© <span data-year>2026</span> Lakshay Walia. Built for clarity and speed.</p>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="/projects.html">Projects</a><a href="/lab.html">Lab</a><a href="/writing/">Writing</a><a href="/resume.html">Résumé</a><a href="https://github.com/lakshaywalia666" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

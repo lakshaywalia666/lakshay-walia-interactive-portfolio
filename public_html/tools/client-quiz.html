@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="/js/site-preferences.js?v=20261011-1"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lakshay Walia | Cloud Optimization & Architecture Diagnostic</title>
+    <meta name="description" content="A short cloud architecture questionnaire that produces an illustrative risk summary and prioritized engineering action plan.">
+    <link rel="canonical" href="https://lakshaywalia.com/tools/client-quiz.html">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #04060a;
+            --surface: #0b111c;
+            --surface-light: #162032;
+            --cyan: #00f0ff;
+            --emerald: #10b981;
+            --amber: #f59e0b;
+            --red: #ef4444;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #1e293b;
+            --glow: rgba(0, 240, 255, 0.15);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+        
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Navbar */
+        nav {
+            padding: 1.5rem 2rem;
+            background: rgba(11, 17, 28, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        nav a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: color 0.3s ease;
+        }
+        nav a:hover { color: var(--cyan); }
+
+        .container {
+            max-width: 800px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+            flex-grow: 1;
+            width: 100%;
+        }
+
+        header { text-align: center; margin-bottom: 3rem; }
+        header h1 {
+            font-size: 2.2rem;
+            background: linear-gradient(to right, var(--emerald), var(--cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+        header p { color: var(--text-muted); font-size: 1.1rem; }
+
+        /* Wizard Panel */
+        .wizard-panel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 3rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .step-indicator {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+        .step-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--border);
+            transition: all 0.3s ease;
+        }
+        .step-dot.active { background: var(--cyan); box-shadow: 0 0 10px var(--cyan); }
+        .step-dot.completed { background: var(--emerald); }
+
+        .step-content {
+            display: none;
+            animation: fadeIn 0.4s ease forwards;
+        }
+        .step-content.active { display: block; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .question {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .option-btn {
+            background: var(--surface-light);
+            border: 1px solid var(--border);
+            padding: 1.25rem;
+            border-radius: 8px;
+            color: var(--text-main);
+            font-size: 1.1rem;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .option-btn:hover {
+            border-color: var(--cyan);
+            background: rgba(0, 240, 255, 0.05);
+            transform: translateX(5px);
+        }
+
+        /* Loader */
+        .loader-container {
+            display: none;
+            text-align: center;
+            padding: 4rem 0;
+        }
+        .spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid var(--border);
+            border-top-color: var(--cyan);
+            border-radius: 50%;
+            margin: 0 auto 2rem auto;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        /* Report */
+        .report { display: none; }
+        
+        .score-card {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(0,0,0,0.3);
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border);
+        }
+        .score-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 0.5rem 0;
+        }
+        .score-high { color: var(--red); }
+        .score-med { color: var(--amber); }
+        .score-low { color: var(--emerald); }
+
+        .action-items {
+            margin-bottom: 2.5rem;
+        }
+        .action-items h3 {
+            color: var(--cyan);
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .action-item {
+            background: var(--surface-light);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--cyan);
+        }
+        .action-item strong { color: var(--text-main); display: block; margin-bottom: 0.5rem; }
+        .action-item p { color: var(--text-muted); font-size: 0.95rem; }
+
+        .timeframe {
+            text-align: center;
+            padding: 1.5rem;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            border-radius: 8px;
+            color: var(--emerald);
+            margin-bottom: 2.5rem;
+            font-weight: 600;
+        }
+
+        .report-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 1rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            border: none;
+            font-size: 1rem;
+        }
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid var(--text-muted);
+            color: var(--text-main);
+        }
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.05);
+            border-color: var(--text-main);
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--cyan), #0077ff);
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(0, 240, 255, 0.2);
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 240, 255, 0.4);
+        }
+
+        @media (max-width: 600px) {
+            .wizard-panel { padding: 2rem 1.5rem; }
+            .report-actions { grid-template-columns: 1fr; }
+        }
+        
+        @media print {
+            body { background: #fff; color: #000; }
+            nav, .report-actions { display: none; }
+            .wizard-panel { border: none; box-shadow: none; color: #000; }
+            .score-card, .action-item { background: #f8f9fa; border: 1px solid #ddd; color: #000; }
+            .action-item p, .action-items h3, .timeframe { color: #333; }
+            .action-item { border-left: 4px solid #000; }
+        }
+    </style>
+    <link rel="stylesheet" href="/css/glass-labs.css?v=20260730-4">
+    <link rel="stylesheet" href="/css/site-unified.css?v=20260806-2">
+  <link rel="stylesheet" href="/css/future.css?v=20261011-1">
+</head>
+<body>
+    <nav>
+        <a href="../index.html">← Back to Portfolio</a>
+        <div style="font-size: 0.9rem; color: var(--text-muted);">Architecture Diagnostic</div>
+    </nav>
+
+    <div class="container">
+        <header id="mainHeader">
+            <h1>Cloud Health Diagnostic</h1>
+            <p>Identify bottlenecks and get a personalized infrastructure optimization roadmap.</p>
+        </header>
+
+        <div class="wizard-panel">
+            <div class="step-indicator" id="stepIndicator">
+                <div class="step-dot active"></div>
+                <div class="step-dot"></div>
+                <div class="step-dot"></div>
+                <div class="step-dot"></div>
+            </div>
+
+            <!-- Steps -->
+            <div id="stepsContainer">
+                <!-- Step 1 -->
+                <div class="step-content active" data-step="1">
+                    <div class="question">1. What is your primary deployment bottleneck?</div>
+                    <div class="options">
+                        <button class="option-btn" onclick="nextStep(1, 3)">Manual SSH deploys & server errors</button>
+                        <button class="option-btn" onclick="nextStep(1, 2)">High cloud bills</button>
+                        <button class="option-btn" onclick="nextStep(1, 4)">Frequent downtime & crashes</button>
+                        <button class="option-btn" onclick="nextStep(1, 1)">Lack of monitoring & logs</button>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="step-content" data-step="2">
+                    <div class="question">2. How is your software currently hosted?</div>
+                    <div class="options">
+                        <button class="option-btn" onclick="nextStep(2, 4)">Shared hosting</button>
+                        <button class="option-btn" onclick="nextStep(2, 3)">Single VPS</button>
+                        <button class="option-btn" onclick="nextStep(2, 5)">Untamed AWS account</button>
+                        <button class="option-btn" onclick="nextStep(2, 2)">Local servers</button>
+                        <button class="option-btn" onclick="nextStep(2, 1)">Just starting out</button>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="step-content" data-step="3">
+                    <div class="question">3. What is your team size and CI/CD workflow?</div>
+                    <div class="options">
+                        <button class="option-btn" onclick="nextStep(3, 1)">Solo founder</button>
+                        <button class="option-btn" onclick="nextStep(3, 3)">Dev team without dedicated DevOps</button>
+                        <button class="option-btn" onclick="nextStep(3, 4)">Enterprise team needing GitOps</button>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="step-content" data-step="4">
+                    <div class="question">4. What is your timeline to modernize?</div>
+                    <div class="options">
+                        <button class="option-btn" onclick="nextStep(4, 5)">Urgent - currently experiencing downtime</button>
+                        <button class="option-btn" onclick="nextStep(4, 3)">2-4 weeks</button>
+                        <button class="option-btn" onclick="nextStep(4, 1)">Next quarter</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loader -->
+            <div class="loader-container" id="loader">
+                <div class="spinner"></div>
+                <h2 style="color: var(--cyan);">Analyzing System Diagnostics...</h2>
+                <p style="color: var(--text-muted); margin-top: 1rem;">Correlating data against modern architecture patterns.</p>
+            </div>
+
+            <!-- Final Report -->
+            <div class="report" id="report">
+                <div class="score-card">
+                    <h3 style="color: var(--text-muted); font-size: 1rem; text-transform: uppercase; letter-spacing: 1px;">Diagnostic Result</h3>
+                    <div class="score-value" id="riskScore">Risk Level: High (72/100)</div>
+                    <p id="riskDesc" style="color: var(--text-muted);">High vulnerability to single-point-of-failure outages.</p>
+                </div>
+
+                <div class="action-items">
+                    <h3>🛠️ Personalized Engineering Action Plan</h3>
+                    
+                    <div class="action-item">
+                        <strong>1. Containerize & Automate Infrastructure</strong>
+                        <p id="action1">Package multi-service stack into an automated Docker Compose or Kubernetes platform with integrated health probes to eliminate manual deploy errors.</p>
+                    </div>
+                    
+                    <div class="action-item">
+                        <strong>2. Implement CI/CD Pipeline & GitOps</strong>
+                        <p id="action2">Set up GitHub Actions to Argo CD for automated, zero-downtime rollouts, removing the need for manual SSH access.</p>
+                    </div>
+                    
+                    <div class="action-item">
+                        <strong>3. Cloud Cost & Resilience Optimization</strong>
+                        <p id="action3">Migrate to a right-sized, scalable architecture. Separate database layer from compute and implement automated S3 snapshots.</p>
+                    </div>
+                </div>
+
+                <div class="timeframe">
+                    ⏱️ Estimated Delivery Timeframe: <span id="deliveryTime">3 to 5 Days by Lakshay Walia</span>
+                </div>
+
+                <div class="report-actions">
+                    <button class="btn btn-secondary" onclick="window.print()">📄 Save / Print Report</button>
+                    <a href="/#contact" class="btn btn-primary">⚡ Transmit Report & Book Call</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let totalScore = 0;
+        let currentStep = 1;
+
+        function nextStep(step, scoreValue) {
+            totalScore += scoreValue;
+            
+            // Hide current step
+            document.querySelector(`.step-content[data-step="${step}"]`).classList.remove('active');
+            
+            // Update dots
+            const dots = document.querySelectorAll('.step-dot');
+            dots[step - 1].classList.remove('active');
+            dots[step - 1].classList.add('completed');
+
+            if (step < 4) {
+                // Show next step
+                currentStep++;
+                document.querySelector(`.step-content[data-step="${currentStep}"]`).classList.add('active');
+                dots[currentStep - 1].classList.add('active');
+            } else {
+                // Finished
+                document.getElementById('stepIndicator').style.display = 'none';
+                showLoaderAndReport();
+            }
+        }
+
+        function showLoaderAndReport() {
+            document.getElementById('mainHeader').style.display = 'none';
+            document.getElementById('loader').style.display = 'block';
+
+            setTimeout(() => {
+                document.getElementById('loader').style.display = 'none';
+                generateReport();
+                document.getElementById('report').style.display = 'block';
+            }, 1500);
+        }
+
+        function generateReport() {
+            const riskScoreEl = document.getElementById('riskScore');
+            const riskDescEl = document.getElementById('riskDesc');
+            const timeEl = document.getElementById('deliveryTime');
+
+            let maxScore = 18; // approx max possible
+            let percentage = Math.round((totalScore / maxScore) * 100);
+            if (percentage > 99) percentage = 99;
+
+            if (percentage > 70) {
+                riskScoreEl.innerHTML = `Risk Level: Critical (${percentage}/100)`;
+                riskScoreEl.className = 'score-value score-high';
+                riskDescEl.innerText = "Severe risk of downtime, untamed cloud costs, and developer bottlenecking.";
+                timeEl.innerText = "Priority Execution: 3 to 5 Days";
+            } else if (percentage > 40) {
+                riskScoreEl.innerHTML = `Risk Level: Moderate (${percentage}/100)`;
+                riskScoreEl.className = 'score-value score-med';
+                riskDescEl.innerText = "System is functioning but carries tech debt and scaling friction.";
+                timeEl.innerText = "1 to 2 Weeks by Lakshay Walia";
+            } else {
+                riskScoreEl.innerHTML = `Risk Level: Low (${percentage}/100)`;
+                riskScoreEl.className = 'score-value score-low';
+                riskDescEl.innerText = "Good foundation, but ready for enterprise-grade optimization.";
+                timeEl.innerText = "3 to 5 Days for Refinements";
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><title>docker-compose/45-compose-fastapi-postgres-redis/docker-compose.yml</title><style>body{background:#101416;color:#e5e7eb;padding:30px;font:14px/1.7 monospace}pre{white-space:pre-wrap}</style><h1>docker-compose/45-compose-fastapi-postgres-redis/docker-compose.yml</h1><pre>services:
+  api:
+    image: tiangolo/uvicorn-gunicorn-fastapi:python3.11
+    ports: [&quot;8000:80&quot;]
+    depends_on: [postgres, redis]
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: appdb
+      POSTGRES_USER: appuser
+      POSTGRES_PASSWORD: ${DEMO_DB_PASSWORD:?Set DEMO_DB_PASSWORD}
+  redis:
+    image: redis:7-alpine
+</pre>

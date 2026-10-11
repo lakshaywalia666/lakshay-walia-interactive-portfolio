@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="100%" height="100%">
+  <defs>
+    <clipPath id="cut-text"><rect x="0" y="70" width="256" height="116"/></clipPath>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="#000000"/>
+  <g clip-path="url(#cut-text)" fill="none" stroke="#FFFFFF" stroke-width="28" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4">
+    <path d="M 46 40 L 46 172 L 94 172"/>
+    <path d="M 120 40 L 145 220 L 167 75 L 189 220 L 214 40"/>
+  </g>
+</svg>

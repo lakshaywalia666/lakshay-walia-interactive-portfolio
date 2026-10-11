@@ -1,0 +1,1496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="/js/site-preferences.js?v=20261011-1"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise Homelab & IaC Labs | Lakshay Walia</title>
+    <meta name="description" content="An interactive AWS and infrastructure-as-code lab covering topology, Terraform planning, cost assumptions, bootstrap configuration, and readiness checks.">
+    <link rel="canonical" href="https://lakshaywalia.com/sample-code/aws-terraform-lab/demo/">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #04060a;
+            --surface-color: rgba(255, 255, 255, 0.03);
+            --surface-hover: rgba(255, 255, 255, 0.08);
+            --border-color: rgba(255, 255, 255, 0.1);
+            --primary: #38bdf8;
+            --primary-hover: #0ea5e9;
+            --secondary: #00f0ff;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            
+            --glass-bg: rgba(15, 23, 42, 0.6);
+            --glass-border: rgba(56, 189, 248, 0.2);
+            --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(56, 189, 248, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 85% 30%, rgba(0, 240, 255, 0.05) 0%, transparent 50%);
+        }
+
+        /* Navbar */
+        nav {
+            padding: 1rem 2rem;
+            border-bottom: 1px solid var(--border-color);
+            background: rgba(4, 6, 10, 0.8);
+            backdrop-filter: blur(12px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            margin-left: 1.5rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-main);
+        }
+
+        /* Main Container */
+        main {
+            flex: 1;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header-section {
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .header-section h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .header-section p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        /* Tabs Container */
+        .tabs-wrapper {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            box-shadow: var(--glass-shadow);
+            backdrop-filter: blur(16px);
+            overflow: hidden;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .tabs-header {
+            display: flex;
+            border-bottom: 1px solid var(--border-color);
+            background: rgba(0, 0, 0, 0.2);
+            overflow-x: auto;
+        }
+
+        .tab-btn {
+            padding: 1rem 1.5rem;
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .tab-btn:hover {
+            color: var(--text-main);
+            background: var(--surface-hover);
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+        }
+
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            box-shadow: 0 -2px 10px rgba(56, 189, 248, 0.5);
+        }
+
+        .tab-content {
+            padding: 2rem;
+            display: none;
+            flex: 1;
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+
+        .tab-content.active {
+            display: flex;
+            flex-direction: column;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Buttons & Forms */
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            border: none;
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), #0284c7);
+            color: white;
+            box-shadow: 0 4px 15px rgba(56, 189, 248, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, var(--primary-hover), #0369a1);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(56, 189, 248, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-outline:hover {
+            background: var(--surface-hover);
+            border-color: var(--primary);
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, var(--success), #059669);
+            color: white;
+        }
+
+        input[type="range"] {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 6px;
+            background: var(--surface-color);
+            border-radius: 3px;
+            outline: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--primary);
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+            transition: transform 0.1s;
+        }
+
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+
+        select, input[type="text"] {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        select:focus, input[type="text"]:focus {
+            border-color: var(--primary);
+        }
+
+        /* Toggle Switch */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 24px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: var(--surface-hover);
+            transition: .4s;
+            border-radius: 24px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: var(--success);
+        }
+
+        input:focus + .slider {
+            box-shadow: 0 0 1px var(--success);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(20px);
+        }
+
+        /* Code Blocks & Terminal */
+        pre {
+            background: #0d1117;
+            padding: 1.25rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+            color: #c9d1d9;
+            overflow-x: auto;
+            line-height: 1.5;
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .terminal-header {
+            background: #161b22;
+            padding: 0.5rem 1rem;
+            border-top-left-radius: 12px;
+            border-top-right-radius: 12px;
+            border: 1px solid var(--border-color);
+            border-bottom: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .mac-btn {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        .mac-close { background: #ff5f56; }
+        .mac-min { background: #ffbd2e; }
+        .mac-max { background: #27c93f; }
+        
+        .terminal-body {
+            border-top-left-radius: 0;
+            border-top-right-radius: 0;
+            margin: 0;
+        }
+
+        /* --- Tab 1: Terraform Plan Viewer --- */
+        #tab-plan .layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+        
+        @media (min-width: 900px) {
+            #tab-plan .layout.active {
+                grid-template-columns: 2fr 1fr;
+            }
+        }
+
+        .terminal-wrapper {
+            display: none;
+            flex-direction: column;
+            margin-top: 1rem;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .resource-graph {
+            margin-top: 2rem;
+            padding: 2rem;
+            background: rgba(0,0,0,0.2);
+            border-radius: 12px;
+            border: 1px dashed var(--border-color);
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+            position: relative;
+        }
+
+        .graph-row {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .node {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            backdrop-filter: blur(4px);
+        }
+
+        .node:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(56, 189, 248, 0.2);
+        }
+
+        .node.create { border-color: var(--success); }
+        .node.existing { border-color: var(--primary); }
+
+        .node-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+        .node-label { font-size: 0.85rem; font-weight: 600; color: var(--text-main); }
+        .node-type { font-size: 0.75rem; color: var(--text-muted); }
+
+        .hcl-panel {
+            display: none;
+            background: #0d1117;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            height: 100%;
+        }
+
+        .hcl-panel h3 {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.5rem;
+        }
+
+        /* Connecting lines for graph using SVG */
+        .graph-lines {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .tf-line {
+            stroke: var(--border-color);
+            stroke-width: 2;
+            fill: none;
+            stroke-dasharray: 4;
+            animation: dash 20s linear infinite;
+        }
+
+        @keyframes dash {
+            to { stroke-dashoffset: -1000; }
+        }
+
+        /* --- Tab 2: AWS Cost Estimator --- */
+        .cost-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        @media (min-width: 800px) {
+            .cost-grid {
+                grid-template-columns: 2fr 1fr;
+            }
+        }
+
+        .cost-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .control-group {
+            background: rgba(0,0,0,0.2);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .control-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .val-display { color: var(--primary); font-weight: 700; font-family: 'Fira Code', monospace;}
+
+        .control-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .control-row:last-child { border-bottom: none; }
+
+        .cost-summary {
+            background: linear-gradient(145deg, rgba(15, 23, 42, 0.8), rgba(4, 6, 10, 0.9));
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            position: sticky;
+            top: 2rem;
+        }
+
+        .cost-total {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(to right, var(--success), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 1rem 0;
+        }
+
+        .cost-annual {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+        }
+
+        .pie-chart {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: conic-gradient(
+                var(--primary) 0% 60%, 
+                var(--success) 60% 80%, 
+                var(--warning) 80% 95%,
+                var(--secondary) 95% 100%
+            );
+            margin-bottom: 1.5rem;
+            box-shadow: 0 0 20px rgba(0,0,0,0.3), inset 0 0 20px rgba(0,0,0,0.5);
+            position: relative;
+        }
+        
+        .pie-chart::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100px;
+            height: 100px;
+            background: #0f172a;
+            border-radius: 50%;
+        }
+
+        .legend {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            width: 100%;
+            text-align: left;
+            font-size: 0.85rem;
+        }
+
+        .legend-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .legend-color {
+            width: 12px; height: 12px; border-radius: 3px; display: inline-block; margin-right: 8px;
+        }
+
+        /* --- Tab 3: Security Audit --- */
+        .audit-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        
+        .score-card {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            background: rgba(0,0,0,0.2);
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .score-circle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: conic-gradient(var(--success) 78%, rgba(255,255,255,0.1) 78%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            position: relative;
+        }
+        
+        .score-circle::after {
+            content: '78';
+            position: absolute;
+            background: var(--bg-color);
+            width: 50px; height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .rules-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(0,0,0,0.2);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .rules-table th, .rules-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .rules-table th {
+            background: rgba(255,255,255,0.05);
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        .rules-table tr:last-child td { border-bottom: none; }
+        .rules-table tbody tr:hover { background: rgba(255,255,255,0.02); }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status-good { background: rgba(16, 185, 129, 0.15); color: var(--success); border: 1px solid rgba(16, 185, 129, 0.3); }
+        .status-warn { background: rgba(245, 158, 11, 0.15); color: var(--warning); border: 1px solid rgba(245, 158, 11, 0.3); }
+        .status-crit { background: rgba(239, 68, 68, 0.15); color: var(--danger); border: 1px solid rgba(239, 68, 68, 0.3); }
+
+        .cis-checklist {
+            margin-top: 2rem;
+            background: rgba(0,0,0,0.2);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+        
+        .cis-checklist h3 { margin-bottom: 1rem; font-size: 1.1rem; }
+        
+        .check-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.5rem 0;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        .check-item i { font-size: 1.1rem; }
+        .check-item.pass i { color: var(--success); }
+        .check-item.fail i { color: var(--danger); }
+
+        /* --- Tab 4: Server Bootstrap --- */
+        .wizard-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+        @media (min-width: 900px) {
+            .wizard-layout { grid-template-columns: 1fr 1fr; }
+        }
+
+        .wizard-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .wizard-step {
+            background: rgba(0,0,0,0.2);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .step-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .step-title span {
+            background: var(--primary);
+            color: white;
+            width: 24px; height: 24px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            cursor: pointer;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            transition: color 0.2s;
+        }
+        .checkbox-label:hover { color: var(--text-main); }
+
+        .checkbox-label input[type="checkbox"] {
+            width: 16px; height: 16px;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+        
+        .script-output {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .script-actions {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .script-output pre {
+            flex: 1;
+            margin: 0;
+            border-radius: 12px;
+            height: 100%;
+        }
+
+        /* Utilities */
+        .text-green { color: var(--success); }
+        .text-blue { color: var(--primary); }
+        .text-yellow { color: var(--warning); }
+        .text-cyan { color: var(--secondary); }
+    </style>
+    <link rel="stylesheet" href="/css/glass-labs.css?v=20260730-4">
+    <link rel="stylesheet" href="/css/site-unified.css?v=20260806-2">
+  <link rel="stylesheet" href="/css/future.css?v=20261011-1">
+</head>
+<body>
+
+    <nav>
+        <div class="logo">LW / IaC Lab</div>
+        <div class="nav-links">
+            <a href="/">Portfolio</a>
+            <a href="/writing/">Articles</a>
+            <a href="https://github.com/lakshaywalia666" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+    </nav>
+
+    <main>
+        <div class="header-section">
+            <h1>Enterprise Infrastructure Lab</h1>
+            <p>Interactive terraform planning, cost estimation, and security validation.</p>
+        </div>
+
+        <div class="tabs-wrapper">
+            <div class="tabs-header">
+                <button class="tab-btn active" data-target="tab-plan">Terraform Plan Viewer</button>
+                <button class="tab-btn" data-target="tab-cost">AWS Cost Estimator</button>
+                <button class="tab-btn" data-target="tab-security">Security Audit</button>
+                <button class="tab-btn" data-target="tab-bootstrap">Bootstrap Generator</button>
+            </div>
+
+            <!-- TAB 1: Plan Viewer -->
+            <div class="tab-content active" id="tab-plan">
+                <div style="margin-bottom: 1rem;">
+                    <button class="btn btn-primary" id="btn-run-plan">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        Run terraform plan
+                    </button>
+                </div>
+
+                <div class="terminal-wrapper" id="plan-terminal">
+                    <div class="terminal-header">
+                        <div class="mac-btn mac-close"></div>
+                        <div class="mac-btn mac-min"></div>
+                        <div class="mac-btn mac-max"></div>
+                        <span style="margin-left: 10px; font-family: 'Fira Code', monospace; font-size: 0.8rem; color: #8b949e;">bash - terraform plan</span>
+                    </div>
+                    <pre class="terminal-body"><code><span class="text-cyan">Terraform will perform the following actions:</span>
+
+  <span class="text-muted"># aws_vpc.lakshay_portfolio_vpc will be created</span>
+  <span class="text-green">+</span> resource "aws_vpc" "lakshay_portfolio_vpc" {
+      <span class="text-green">+</span> cidr_block           = "10.0.0.0/16"
+      <span class="text-green">+</span> enable_dns_hostnames = true
+      <span class="text-green">+</span> tags                 = { Name = "lakshay-walia-cloud-vpc" }
+    }
+
+  <span class="text-muted"># aws_security_group.k3s_cluster_sg will be created</span>
+  <span class="text-green">+</span> resource "aws_security_group" "k3s_cluster_sg" {
+      <span class="text-green">+</span> name = "k3s-cluster-hardened-sg"
+      <span class="text-green">+</span> ingress: 443/tcp from 0.0.0.0/0
+      <span class="text-green">+</span> ingress: 80/tcp from 0.0.0.0/0
+      <span class="text-green">+</span> ingress: 22/tcp from 10.0.0.0/16 (VPC only)
+    }
+
+  <span class="text-muted"># aws_s3_bucket.educenter_backups will be created</span>
+  <span class="text-green">+</span> resource "aws_s3_bucket" "educenter_backups" { ... }
+
+  <span class="text-muted"># aws_subnet.public will be created</span>
+  <span class="text-muted"># aws_subnet.private will be created</span>
+  <span class="text-muted"># aws_internet_gateway.igw will be created</span>
+  <span class="text-muted"># aws_nat_gateway.nat will be created</span>
+  <span class="text-muted"># aws_instance.k3s_master will be created</span>
+  <span class="text-muted"># aws_instance.k3s_worker will be created</span>
+
+<span class="text-yellow">Plan: 9 to add, 0 to change, 0 to destroy.</span></code></pre>
+                </div>
+
+                <div class="layout" id="plan-layout">
+                    <div class="resource-graph" id="plan-graph">
+                        <svg class="graph-lines">
+                            <!-- Basic static lines connecting nodes -->
+                            <path class="tf-line" d="M 50% 120 L 50% 180" />
+                            <path class="tf-line" d="M 50% 250 L 30% 320" />
+                            <path class="tf-line" d="M 50% 250 L 70% 320" />
+                            <path class="tf-line" d="M 30% 390 L 30% 450" />
+                            <path class="tf-line" d="M 70% 390 L 70% 450" />
+                        </svg>
+
+                        <div class="graph-row">
+                            <div class="node create" onclick="showHcl('vpc')">
+                                <div class="node-icon">☁️</div>
+                                <div class="node-label">lakshay_portfolio_vpc</div>
+                                <div class="node-type">aws_vpc</div>
+                            </div>
+                        </div>
+
+                        <div class="graph-row">
+                            <div class="node create" onclick="showHcl('igw')">
+                                <div class="node-icon">🚪</div>
+                                <div class="node-label">igw</div>
+                                <div class="node-type">aws_internet_gateway</div>
+                            </div>
+                        </div>
+
+                        <div class="graph-row">
+                            <div class="node create" style="margin-right: 5rem;" onclick="showHcl('sub_pub')">
+                                <div class="node-icon">🌐</div>
+                                <div class="node-label">public_subnet</div>
+                                <div class="node-type">aws_subnet</div>
+                            </div>
+                            <div class="node create" onclick="showHcl('sub_priv')">
+                                <div class="node-icon">🔒</div>
+                                <div class="node-label">private_subnet</div>
+                                <div class="node-type">aws_subnet</div>
+                            </div>
+                        </div>
+                        
+                        <div class="graph-row">
+                            <div class="node create" style="margin-right: 5rem;" onclick="showHcl('nat')">
+                                <div class="node-icon">🔄</div>
+                                <div class="node-label">nat_gw</div>
+                                <div class="node-type">aws_nat_gateway</div>
+                            </div>
+                            <div class="node create" onclick="showHcl('ec2')">
+                                <div class="node-icon">🖥️</div>
+                                <div class="node-label">k3s_master</div>
+                                <div class="node-type">aws_instance</div>
+                            </div>
+                        </div>
+                        
+                        <div class="graph-row" style="margin-top: 2rem;">
+                            <div class="node existing" onclick="showHcl('s3')">
+                                <div class="node-icon">🪣</div>
+                                <div class="node-label">educenter_backups</div>
+                                <div class="node-type">aws_s3_bucket</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hcl-panel" id="hcl-panel">
+                        <h3 id="hcl-title">Resource Config</h3>
+                        <pre style="border: none; padding: 0; background: transparent; box-shadow: none;"><code id="hcl-code" class="text-blue">Click a node to view HCL...</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: Cost Estimator -->
+            <div class="tab-content" id="tab-cost">
+                <div class="cost-grid">
+                    <div class="cost-controls">
+                        
+                        <div class="control-group">
+                            <div class="control-header">Compute Resources</div>
+                            
+                            <div class="control-row" style="margin-bottom: 1rem; border:none; padding:0;">
+                                <div style="width: 100%;">
+                                    <label style="display:block; margin-bottom: 0.5rem; font-size:0.9rem; color:var(--text-muted);">Instance Type</label>
+                                    <select id="calc-instance-type" aria-label="EC2 instance type">
+                                        <option value="8">t3.micro ($8/mo)</option>
+                                        <option value="15">t3.small ($15/mo)</option>
+                                        <option value="30">t3.medium ($30/mo)</option>
+                                        <option value="61">t3.large ($61/mo)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="control-row" style="border:none; padding-bottom:0;">
+                                <span>Number of Instances</span>
+                                <span class="val-display" id="val-instances">1</span>
+                            </div>
+                            <input type="range" id="calc-instances" aria-label="Number of EC2 instances" min="1" max="5" value="1">
+                        </div>
+
+                        <div class="control-group">
+                            <div class="control-header">Storage & Data</div>
+                            
+                            <div class="control-row" style="border:none; padding-bottom:0;">
+                                <span>EBS Storage (GB) <small class="text-muted">($0.10/GB/mo)</small></span>
+                                <span class="val-display" id="val-ebs">20</span>
+                            </div>
+                            <input type="range" id="calc-ebs" aria-label="EBS storage in gigabytes" min="20" max="500" value="20" style="margin-bottom: 1.5rem;">
+
+                            <div class="control-row" style="border:none; padding-bottom:0;">
+                                <span>S3 Storage (GB) <small class="text-muted">($0.023/GB/mo)</small></span>
+                                <span class="val-display" id="val-s3">10</span>
+                            </div>
+                            <input type="range" id="calc-s3" aria-label="S3 storage in gigabytes" min="1" max="100" value="10" style="margin-bottom: 1.5rem;">
+                            
+                            <div class="control-row" style="border:none; padding-bottom:0;">
+                                <span>Data Transfer Out (GB) <small class="text-muted">($0.09/GB)</small></span>
+                                <span class="val-display" id="val-data">5</span>
+                            </div>
+                            <input type="range" id="calc-data" aria-label="Monthly data transfer in gigabytes" min="1" max="100" value="5">
+                        </div>
+                        
+                        <div class="control-group">
+                            <div class="control-header">Networking Add-ons</div>
+                            
+                            <div class="control-row">
+                                <div>
+                                    <div>Elastic IP (Unattached)</div>
+                                    <div style="font-size: 0.8rem; color: var(--text-muted);">$3.60/mo</div>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="calc-eip" aria-label="Add Elastic IP">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            
+                            <div class="control-row">
+                                <div>
+                                    <div>NAT Gateway</div>
+                                    <div style="font-size: 0.8rem; color: var(--text-muted);">$32/mo + $0.045/GB</div>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="calc-nat" aria-label="Add NAT gateway">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                    </div>
+                    
+                    <div class="cost-summary">
+                        <h3>Estimated AWS Cost</h3>
+                        <div class="cost-total" id="total-monthly">$0.00</div>
+                        <div class="cost-annual" id="total-annual">Annual: $0.00</div>
+                        
+                        <div class="pie-chart" id="cost-pie"></div>
+                        
+                        <div class="legend">
+                            <div class="legend-item">
+                                <span><span class="legend-color" style="background: var(--primary)"></span> Compute (EC2)</span>
+                                <span id="leg-compute">$0.00</span>
+                            </div>
+                            <div class="legend-item">
+                                <span><span class="legend-color" style="background: var(--success)"></span> Storage (EBS+S3)</span>
+                                <span id="leg-storage">$0.00</span>
+                            </div>
+                            <div class="legend-item">
+                                <span><span class="legend-color" style="background: var(--warning)"></span> Networking (NAT+EIP)</span>
+                                <span id="leg-network">$0.00</span>
+                            </div>
+                            <div class="legend-item">
+                                <span><span class="legend-color" style="background: var(--secondary)"></span> Data Transfer</span>
+                                <span id="leg-data">$0.00</span>
+                            </div>
+                        </div>
+                        
+                        <button class="btn btn-outline" style="width: 100%; margin-top: 2rem;">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                            Export Estimate (CSV)
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: Security Audit -->
+            <div class="tab-content" id="tab-security">
+                <div class="audit-header">
+                    <div class="score-card">
+                        <div class="score-circle"></div>
+                        <div>
+                            <div style="font-weight: 700; font-size: 1.1rem;">Security Score: 78/100</div>
+                            <div style="font-size: 0.9rem; color: var(--text-muted);">Based on CIS AWS Foundations</div>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" onclick="alert('Demo: Custom rule testing overlay would open here.')">
+                        + Add Rule to Test
+                    </button>
+                </div>
+
+                <h3 style="margin-bottom: 1rem; font-size: 1.1rem;">Inbound Rules Analysis</h3>
+                <table class="rules-table">
+                    <thead>
+                        <tr>
+                            <th>Port/Protocol</th>
+                            <th>Source</th>
+                            <th>Description</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>TCP 22 (SSH)</td>
+                            <td>10.0.0.0/16</td>
+                            <td>Admin access from internal VPC</td>
+                            <td><span class="status-badge status-good">✓ Good</span></td>
+                        </tr>
+                        <tr>
+                            <td>TCP 443 (HTTPS)</td>
+                            <td>0.0.0.0/0</td>
+                            <td>Public web traffic</td>
+                            <td><span class="status-badge status-good">✓ Good</span></td>
+                        </tr>
+                        <tr>
+                            <td>TCP 80 (HTTP)</td>
+                            <td>0.0.0.0/0</td>
+                            <td>Public web traffic</td>
+                            <td><span class="status-badge status-warn">⚠️ Warning</span></td>
+                        </tr>
+                        <tr>
+                            <td>ALL (Egress)</td>
+                            <td>0.0.0.0/0</td>
+                            <td>Unrestricted outbound traffic</td>
+                            <td><span class="status-badge status-warn">⚠️ Warning</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="cis-checklist">
+                    <h3>CIS Benchmark Compliance</h3>
+                    <div class="check-item pass"><i>✓</i> Ensure no security groups allow ingress from 0.0.0.0/0 to port 22</div>
+                    <div class="check-item pass"><i>✓</i> Ensure no security groups allow ingress from 0.0.0.0/0 to port 3389</div>
+                    <div class="check-item pass"><i>✓</i> Ensure VPC flow logging is enabled in all VPCs</div>
+                    <div class="check-item fail"><i>✖</i> Ensure the default security group of every VPC restricts all traffic</div>
+                    <div class="check-item pass"><i>✓</i> Ensure routing tables do not route VPC peering traffic to IGW</div>
+                    <div class="check-item fail"><i>✖</i> Ensure unrestricted egress is minimized</div>
+                </div>
+            </div>
+
+            <!-- TAB 4: Bootstrap -->
+            <div class="tab-content" id="tab-bootstrap">
+                <div class="wizard-layout">
+                    <div class="wizard-steps">
+                        
+                        <div class="wizard-step">
+                            <div class="step-title"><span>1</span> Select Operating System</div>
+                            <select id="boot-os" aria-label="Bootstrap operating system">
+                                <option value="Ubuntu 22.04">Ubuntu 22.04 LTS</option>
+                                <option value="Ubuntu 24.04">Ubuntu 24.04 LTS</option>
+                                <option value="Debian 12">Debian 12</option>
+                            </select>
+                        </div>
+                        
+                        <div class="wizard-step">
+                            <div class="step-title"><span>2</span> Select Node Role</div>
+                            <select id="boot-role" aria-label="Bootstrap server role">
+                                <option value="K3s Master">K3s Master Node</option>
+                                <option value="K3s Worker">K3s Worker Node</option>
+                                <option value="Docker Host">Docker Host</option>
+                                <option value="Monitoring Stack">Monitoring Stack</option>
+                            </select>
+                        </div>
+                        
+                        <div class="wizard-step">
+                            <div class="step-title"><span>3</span> Security Hardening</div>
+                            <div class="checkbox-group">
+                                <label class="checkbox-label"><input type="checkbox" id="chk-root" checked> Disable root SSH login</label>
+                                <label class="checkbox-label"><input type="checkbox" id="chk-ufw" checked> Configure UFW Firewall</label>
+                                <label class="checkbox-label"><input type="checkbox" id="chk-f2b" checked> Install Fail2Ban</label>
+                                <label class="checkbox-label"><input type="checkbox" id="chk-upd" checked> Enable unattended-upgrades</label>
+                            </div>
+                        </div>
+                        
+                        <div class="wizard-step">
+                            <div class="step-title"><span>4</span> Additional Tools</div>
+                            <div class="checkbox-group">
+                                <label class="checkbox-label"><input type="checkbox" id="chk-doc"> Install Docker</label>
+                                <label class="checkbox-label"><input type="checkbox" id="chk-kctl"> Install kubectl</label>
+                                <label class="checkbox-label"><input type="checkbox" id="chk-tf"> Install Terraform</label>
+                                <label class="checkbox-label"><input type="checkbox" id="chk-prom"> Install Prometheus Node Exporter</label>
+                            </div>
+                        </div>
+                        
+                        <button class="btn btn-primary" id="btn-generate" style="margin-top: 1rem; padding: 1rem; font-size: 1rem;">
+                            Generate Bootstrap Script
+                        </button>
+                    </div>
+
+                    <div class="script-output">
+                        <div class="script-actions">
+                            <button class="btn btn-outline" id="btn-copy">Copy to Clipboard</button>
+                            <button class="btn btn-success" id="btn-download">Download .sh</button>
+                        </div>
+                        <pre><code id="script-code" class="text-muted"># Click 'Generate Bootstrap Script' to create your custom provisioning script.
+# The script will appear here.</code></pre>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        // Tab Switching Logic
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                tabBtns.forEach(b => b.classList.remove('active'));
+                tabContents.forEach(c => c.classList.remove('active'));
+                
+                btn.classList.add('active');
+                const targetId = btn.getAttribute('data-target');
+                document.getElementById(targetId).classList.add('active');
+            });
+        });
+
+        // Tab 1: Terraform Plan Logic
+        const btnRunPlan = document.getElementById('btn-run-plan');
+        const terminalWrapper = document.getElementById('plan-terminal');
+        const planGraph = document.getElementById('plan-graph');
+        const planLayout = document.getElementById('plan-layout');
+
+        btnRunPlan.addEventListener('click', () => {
+            btnRunPlan.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="spin"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg> Running...';
+            
+            // Add a small rotation animation inline for the spinner
+            const style = document.createElement('style');
+            style.innerHTML = '@keyframes spin { 100% { transform: rotate(360deg); } } .spin { animation: spin 1s linear infinite; }';
+            document.head.appendChild(style);
+
+            setTimeout(() => {
+                btnRunPlan.style.display = 'none';
+                terminalWrapper.style.display = 'flex';
+                // Trigger reflow
+                void terminalWrapper.offsetWidth;
+                terminalWrapper.style.opacity = '1';
+                
+                setTimeout(() => {
+                    planGraph.style.display = 'flex';
+                    planLayout.classList.add('active');
+                }, 1000);
+            }, 1200);
+        });
+
+        const hclData = {
+            'vpc': `resource "aws_vpc" "lakshay_portfolio_vpc" {
+  cidr_block           = "10.0.0.0/16"
+  enable_dns_hostnames = true
+  enable_dns_support   = true
+
+  tags = {
+    Name        = "lakshay-walia-cloud-vpc"
+    Environment = "production"
+    ManagedBy   = "terraform"
+  }
+}`,
+            'sub_pub': `resource "aws_subnet" "public" {
+  vpc_id                  = aws_vpc.lakshay_portfolio_vpc.id
+  cidr_block              = "10.0.1.0/24"
+  map_public_ip_on_launch = true
+  availability_zone       = "us-east-1a"
+
+  tags = {
+    Name = "public-subnet-1a"
+  }
+}`,
+            'sub_priv': `resource "aws_subnet" "private" {
+  vpc_id            = aws_vpc.lakshay_portfolio_vpc.id
+  cidr_block        = "10.0.10.0/24"
+  availability_zone = "us-east-1a"
+
+  tags = {
+    Name = "private-subnet-1a"
+  }
+}`,
+            'igw': `resource "aws_internet_gateway" "igw" {
+  vpc_id = aws_vpc.lakshay_portfolio_vpc.id
+
+  tags = {
+    Name = "main-igw"
+  }
+}`,
+            'nat': `resource "aws_nat_gateway" "nat" {
+  allocation_id = aws_eip.nat_eip.id
+  subnet_id     = aws_subnet.public.id
+
+  tags = {
+    Name = "main-nat-gw"
+  }
+  depends_on = [aws_internet_gateway.igw]
+}`,
+            'ec2': `resource "aws_instance" "k3s_master" {
+  ami           = "ami-0c7217cdde317cfec" # Ubuntu 22.04 LTS
+  instance_type = "t3.medium"
+  subnet_id     = aws_subnet.private.id
+  
+  vpc_security_group_ids = [aws_security_group.k3s_cluster_sg.id]
+  iam_instance_profile   = aws_iam_instance_profile.k3s_node.name
+
+  tags = {
+    Name = "k3s-master-01"
+    Role = "control-plane"
+  }
+}`,
+            's3': `resource "aws_s3_bucket" "educenter_backups" {
+  bucket = "lakshay-educenter-backups-2026"
+  
+  tags = {
+    Name        = "educenter_backups"
+    Environment = "production"
+  }
+}
+
+resource "aws_s3_bucket_versioning" "educenter_backups_versioning" {
+  bucket = aws_s3_bucket.educenter_backups.id
+  versioning_configuration {
+    status = "Enabled"
+  }
+}`
+        };
+
+        function showHcl(nodeId) {
+            const panel = document.getElementById('hcl-panel');
+            const codeBlock = document.getElementById('hcl-code');
+            const title = document.getElementById('hcl-title');
+            
+            panel.style.display = 'block';
+            codeBlock.textContent = hclData[nodeId] || "// Configuration not found";
+            title.textContent = `Resource: ${nodeId}`;
+        }
+
+        // Tab 2: Cost Estimator Logic
+        const calcInputs = ['calc-instance-type', 'calc-instances', 'calc-ebs', 'calc-s3', 'calc-data', 'calc-eip', 'calc-nat'];
+        
+        function updateCosts() {
+            // Update labels
+            document.getElementById('val-instances').textContent = document.getElementById('calc-instances').value;
+            document.getElementById('val-ebs').textContent = document.getElementById('calc-ebs').value;
+            document.getElementById('val-s3').textContent = document.getElementById('calc-s3').value;
+            document.getElementById('val-data').textContent = document.getElementById('calc-data').value;
+
+            // Get values
+            const instPrice = parseFloat(document.getElementById('calc-instance-type').value);
+            const instCount = parseInt(document.getElementById('calc-instances').value);
+            const ebsGB = parseInt(document.getElementById('calc-ebs').value);
+            const s3GB = parseInt(document.getElementById('calc-s3').value);
+            const dataGB = parseInt(document.getElementById('calc-data').value);
+            const hasEip = document.getElementById('calc-eip').checked;
+            const hasNat = document.getElementById('calc-nat').checked;
+
+            // Calculate components
+            const costCompute = instPrice * instCount;
+            const costStorage = (ebsGB * 0.10) + (s3GB * 0.023);
+            let costNetwork = 0;
+            if (hasEip) costNetwork += 3.60;
+            if (hasNat) costNetwork += 32.00 + (dataGB * 0.045); // simplistic nat data cost
+            const costData = dataGB * 0.09;
+
+            const totalMonthly = costCompute + costStorage + costNetwork + costData;
+
+            // Update DOM
+            document.getElementById('leg-compute').textContent = '$' + costCompute.toFixed(2);
+            document.getElementById('leg-storage').textContent = '$' + costStorage.toFixed(2);
+            document.getElementById('leg-network').textContent = '$' + costNetwork.toFixed(2);
+            document.getElementById('leg-data').textContent = '$' + costData.toFixed(2);
+            
+            document.getElementById('total-monthly').textContent = '$' + totalMonthly.toFixed(2);
+            document.getElementById('total-annual').textContent = 'Annual: $' + (totalMonthly * 12).toFixed(2);
+
+            // Update pie chart
+            const pComp = (costCompute / totalMonthly) * 100 || 0;
+            const pStor = (costStorage / totalMonthly) * 100 || 0;
+            const pNet = (costNetwork / totalMonthly) * 100 || 0;
+            
+            const stop1 = pComp;
+            const stop2 = stop1 + pStor;
+            const stop3 = stop2 + pNet;
+
+            document.getElementById('cost-pie').style.background = `conic-gradient(
+                var(--primary) 0% ${stop1}%, 
+                var(--success) ${stop1}% ${stop2}%, 
+                var(--warning) ${stop2}% ${stop3}%,
+                var(--secondary) ${stop3}% 100%
+            )`;
+        }
+
+        calcInputs.forEach(id => {
+            document.getElementById(id).addEventListener('input', updateCosts);
+            document.getElementById(id).addEventListener('change', updateCosts);
+        });
+        
+        // Initial calc
+        updateCosts();
+
+        // Tab 4: Script Generator
+        const btnGenerate = document.getElementById('btn-generate');
+        const scriptCode = document.getElementById('script-code');
+        const btnCopy = document.getElementById('btn-copy');
+        const btnDownload = document.getElementById('btn-download');
+        let generatedScript = '';
+
+        btnGenerate.addEventListener('click', () => {
+            const os = document.getElementById('boot-os').value;
+            const role = document.getElementById('boot-role').value;
+            
+            const root = document.getElementById('chk-root').checked;
+            const ufw = document.getElementById('chk-ufw').checked;
+            const f2b = document.getElementById('chk-f2b').checked;
+            const upd = document.getElementById('chk-upd').checked;
+            
+            const doc = document.getElementById('chk-doc').checked;
+            const kctl = document.getElementById('chk-kctl').checked;
+            const tf = document.getElementById('chk-tf').checked;
+            const prom = document.getElementById('chk-prom').checked;
+
+            let script = `#!/bin/bash
+# Enterprise Server Bootstrap Script
+# Generated by Lakshay Walia's IaC Lab
+# OS: ${os} | Role: ${role}
+# Date: $(date +"%Y-%m-%d")
+
+set -euo pipefail
+export DEBIAN_FRONTEND=noninteractive
+
+echo "Starting bootstrap process for ${role} on ${os}..."
+
+# Update base system
+echo "Updating package lists..."
+apt-get update && apt-get upgrade -y
+apt-get install -y curl wget git unzip vim htop jq
+
+`;
+            if (root) {
+                script += `# Security: Disable root SSH
+sed -i 's/^PermitRootLogin.*/PermitRootLogin no/' /etc/ssh/sshd_config
+systemctl restart sshd
+`;
+            }
+            if (ufw) {
+                script += `
+# Security: UFW Setup
+apt-get install -y ufw
+ufw default deny incoming
+ufw default allow outgoing
+ufw allow ssh
+ufw --force enable
+`;
+            }
+            if (f2b) {
+                script += `
+# Security: Fail2Ban
+apt-get install -y fail2ban
+systemctl enable --now fail2ban
+`;
+            }
+            if (upd) {
+                script += `
+# Security: Unattended Upgrades
+apt-get install -y unattended-upgrades
+dpkg-reconfigure --priority=low unattended-upgrades
+`;
+            }
+            
+            script += `\n# --- Additional Tools ---\n`;
+            
+            if (doc) {
+                script += `
+# Install Docker
+curl -fsSL https://get.docker.com -o get-docker.sh
+sh get-docker.sh
+systemctl enable --now docker
+`;
+            }
+            if (kctl) {
+                script += `
+# Install kubectl
+curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
+install -o root -g root -m 0755 kubectl /usr/local/bin/kubectl
+`;
+            }
+            if (tf) {
+                script += `
+# Install Terraform
+wget -O- https://apt.releases.hashicorp.com/gpg | gpg --dearmor | tee /usr/share/keyrings/hashicorp-archive-keyring.gpg
+echo "deb [signed-by=/usr/share/keyrings/hashicorp-archive-keyring.gpg] https://apt.releases.hashicorp.com $(lsb_release -cs) main" | tee /etc/apt/sources.list.d/hashicorp.list
+apt-get update && apt-get install terraform
+`;
+            }
+            if (prom) {
+                script += `
+# Install Prometheus Node Exporter
+useradd --no-create-home --shell /bin/false node_exporter
+wget https://github.com/prometheus/node_exporter/releases/download/v1.6.1/node_exporter-1.6.1.linux-amd64.tar.gz
+tar xvfz node_exporter-*.*-amd64.tar.gz
+cp node_exporter-*.*-amd64/node_exporter /usr/local/bin
+chown node_exporter:node_exporter /usr/local/bin/node_exporter
+# (Systemd service setup omitted for brevity)
+`;
+            }
+            
+            if (role.includes("K3s")) {
+                script += `
+# Role setup: ${role}
+curl -sfL https://get.k3s.io | sh -
+`;
+            }
+
+            script += `
+echo "Bootstrap complete!"
+exit 0
+`;
+            
+            generatedScript = script;
+            scriptCode.textContent = script;
+            scriptCode.classList.remove('text-muted');
+            scriptCode.classList.add('text-green');
+        });
+
+        btnCopy.addEventListener('click', () => {
+            if (!generatedScript) return;
+            navigator.clipboard.writeText(generatedScript);
+            const originalText = btnCopy.textContent;
+            btnCopy.textContent = 'Copied!';
+            setTimeout(() => btnCopy.textContent = originalText, 2000);
+        });
+
+        btnDownload.addEventListener('click', () => {
+            if (!generatedScript) return;
+            const blob = new Blob([generatedScript], { type: 'text/x-shellscript' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'bootstrap.sh';
+            a.click();
+            URL.revokeObjectURL(url);
+        });
+    </script>
+</body>
+</html>

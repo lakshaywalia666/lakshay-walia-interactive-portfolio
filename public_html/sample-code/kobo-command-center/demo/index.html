@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="/js/site-preferences.js?v=20261011-1"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kobo Command Center</title>
+    <meta name="description" content="An interactive simulation of a 13-service platform deployment, topology, health dashboard, and environment-generation workflow.">
+    <link rel="canonical" href="https://lakshaywalia.com/sample-code/kobo-command-center/demo/">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #04060a;
+            --surface: #0a0e17;
+            --surface-hover: #121826;
+            --cyan: #00f0ff;
+            --emerald: #10b981;
+            --violet: #a78bfa;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #1e293b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.6;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* Navbar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background: rgba(4, 6, 10, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            z-index: 100;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--cyan), var(--violet));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        .project-title {
+            font-weight: 600;
+            color: var(--text-main);
+            font-size: 1.1rem;
+            border-left: 1px solid var(--border);
+            padding-left: 1.5rem;
+        }
+
+        .nav-right a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .nav-right a:hover {
+            color: var(--cyan);
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 2rem;
+            padding: 0 2rem;
+            border-bottom: 1px solid var(--border);
+            background: var(--surface);
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            padding: 1rem 0;
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            position: relative;
+            transition: color 0.2s;
+        }
+
+        .tab-btn:hover {
+            color: var(--text-main);
+        }
+
+        .tab-btn.active {
+            color: var(--cyan);
+        }
+
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--cyan);
+            box-shadow: 0 0 10px var(--cyan);
+        }
+
+        /* Main Content Area */
+        .content-area {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tab-content {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            overflow-y: auto;
+            padding: 2rem;
+        }
+
+        .tab-content.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* --- Tab 1: Topology --- */
+        #topology {
+            display: flex;
+            padding: 0;
+        }
+
+        .topo-canvas {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+            background: radial-gradient(circle at 50% 50%, #121826 0%, #04060a 100%);
+        }
+
+        .topo-svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .topo-node {
+            position: absolute;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            width: 220px;
+            z-index: 2;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .topo-node:hover {
+            border-color: var(--cyan);
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        .topo-node.selected {
+            border-color: var(--violet);
+            box-shadow: 0 0 20px rgba(167, 139, 250, 0.3);
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--emerald);
+            box-shadow: 0 0 8px var(--emerald);
+            animation: pulse 2s infinite;
+        }
+
+        .status-dot.yellow {
+            background: #eab308;
+            box-shadow: 0 0 8px #eab308;
+        }
+        
+        .status-dot.red {
+            background: #ef4444;
+            box-shadow: 0 0 8px #ef4444;
+            animation: none;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        .node-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .node-name {
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .node-port {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .topo-panel {
+            width: 320px;
+            background: var(--surface);
+            border-left: 1px solid var(--border);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .panel-title {
+            color: var(--cyan);
+            font-size: 1.2rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.5rem;
+        }
+
+        .panel-detail {
+            font-size: 0.9rem;
+        }
+        
+        .panel-detail-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.75rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px dashed var(--border);
+        }
+        
+        .panel-label { color: var(--text-muted); }
+
+        /* --- Tab 2: Terminal --- */
+        #terminal-container {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .terminal-controls {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 1rem;
+        }
+        
+        .btn {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+        }
+        
+        .btn:hover {
+            border-color: var(--cyan);
+            color: var(--cyan);
+        }
+
+        .terminal-window {
+            flex: 1;
+            background: #000;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 1.5rem;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.95rem;
+            color: #fff;
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .term-line {
+            margin-bottom: 0.3rem;
+            white-space: pre-wrap;
+        }
+        
+        .term-cyan { color: var(--cyan); }
+        .term-green { color: var(--emerald); }
+        .term-yellow { color: #eab308; }
+        .term-gray { color: #6b7280; }
+
+        .cursor {
+            display: inline-block;
+            width: 8px;
+            height: 1rem;
+            background: var(--cyan);
+            animation: blink 1s step-end infinite;
+            vertical-align: middle;
+            margin-left: 2px;
+        }
+
+        @keyframes blink { 50% { opacity: 0; } }
+
+        /* --- Tab 3: Dashboard --- */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .dash-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.5rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .dash-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            border-color: #2dd4bf;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.25rem;
+        }
+        
+        .card-title {
+            font-size: 1rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .metric {
+            margin-bottom: 1rem;
+        }
+
+        .metric-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 0.4rem;
+        }
+
+        .bar-bg {
+            height: 6px;
+            background: var(--border);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--cyan), var(--violet));
+            border-radius: 3px;
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            border-top: 1px dashed var(--border);
+            padding-top: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        /* --- Tab 4: Env Generator --- */
+        .env-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2.5rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-main);
+        }
+        
+        .form-control {
+            width: 100%;
+            background: #04060a;
+            border: 1px solid var(--border);
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            color: white;
+            font-family: inherit;
+            transition: border-color 0.2s;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--cyan);
+            box-shadow: 0 0 0 2px rgba(0, 240, 255, 0.1);
+        }
+        
+        .toggle-group {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--cyan), #3b82f6);
+            color: #000;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: opacity 0.2s, transform 0.1s;
+        }
+        
+        .btn-primary:hover { opacity: 0.9; }
+        .btn-primary:active { transform: scale(0.98); }
+        
+        .env-output-wrapper {
+            margin-top: 2rem;
+            display: none;
+        }
+        
+        .env-output {
+            background: #000;
+            padding: 1.5rem;
+            border-radius: 6px;
+            font-family: monospace;
+            white-space: pre-wrap;
+            color: var(--emerald);
+            border: 1px solid #333;
+            max-height: 300px;
+            overflow-y: auto;
+            position: relative;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        :focus-visible {
+            outline: 3px solid #f4c86a;
+            outline-offset: 3px;
+        }
+
+        @media (max-width: 760px) {
+            body {
+                height: auto;
+                min-height: 100vh;
+                overflow-x: hidden;
+                overflow-y: auto;
+            }
+
+            nav {
+                gap: 1rem;
+                padding: 0.85rem 1rem;
+            }
+
+            .nav-left {
+                min-width: 0;
+                gap: 0.75rem;
+            }
+
+            .project-title {
+                padding-left: 0.75rem;
+                font-size: 0.95rem;
+            }
+
+            .nav-right a {
+                min-height: 44px;
+                display: inline-flex;
+                align-items: center;
+            }
+
+            .tabs {
+                width: 100%;
+                gap: 1.25rem;
+                padding: 0 1rem;
+                overflow-x: auto;
+            }
+
+            .tab-btn {
+                min-width: max-content;
+                min-height: 48px;
+            }
+
+            .content-area {
+                flex: none;
+                width: 100%;
+                height: calc(100vh - 138px);
+                min-height: 680px;
+            }
+
+            .tab-content {
+                padding: 1rem;
+            }
+
+            #topology {
+                flex-direction: column;
+                overflow-y: auto;
+            }
+
+            .topo-canvas {
+                flex: none;
+                width: 100%;
+                min-height: 500px;
+                overflow: auto;
+            }
+
+            .topo-panel {
+                width: 100%;
+                padding: 1.25rem;
+                border-top: 1px solid var(--border);
+                border-left: 0;
+            }
+
+            .topo-node {
+                width: 190px;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .env-container {
+                padding: 1.25rem;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .btn,
+            .btn-primary,
+            .form-control {
+                min-height: 44px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            nav {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .project-title {
+                font-size: 0.87rem;
+            }
+
+            .content-area {
+                height: calc(100vh - 190px);
+                min-height: 650px;
+            }
+
+            .tab-content {
+                padding: 0.75rem;
+            }
+
+            .terminal-window {
+                padding: 1rem;
+                font-size: 0.78rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="/css/glass-labs.css?v=20260730-4">
+    <link rel="stylesheet" href="/css/site-unified.css?v=20260806-2">
+  <link rel="stylesheet" href="/css/future.css?v=20261011-1">
+</head>
+<body>
+
+    <nav>
+        <div class="nav-left">
+            <a href="/" class="logo">LW</a>
+            <h1 class="project-title">Kobo Command Center</h1>
+        </div>
+        <div class="nav-right">
+            <a href="/">← Back to Portfolio</a>
+        </div>
+    </nav>
+
+    <div class="tabs">
+        <button class="tab-btn active" data-target="topology">Service Topology</button>
+        <button class="tab-btn" data-target="terminal">Deployment Terminal</button>
+        <button class="tab-btn" data-target="dashboard">Health Dashboard</button>
+        <button class="tab-btn" data-target="envgen">.env Generator</button>
+    </div>
+
+    <div class="content-area">
+        <!-- Tab 1: Topology -->
+        <div id="topology" class="tab-content active">
+            <div class="topo-canvas" id="topo-canvas">
+                <svg class="topo-svg" id="topo-svg"></svg>
+                <!-- Nodes rendered via JS -->
+            </div>
+            <div class="topo-panel">
+                <h3 class="panel-title" id="panel-title">Service Details</h3>
+                <div class="panel-detail" id="panel-detail">
+                    Select a node to view its configuration and status.
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 2: Terminal -->
+        <div id="terminal" class="tab-content">
+            <div id="terminal-container">
+                <div class="terminal-controls">
+                    <button class="btn" id="term-restart">Restart Demo</button>
+                </div>
+                <div class="terminal-window" id="terminal-window">
+                    <!-- Text injected via JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 3: Dashboard -->
+        <div id="dashboard" class="tab-content">
+            <div class="dashboard-grid" id="dashboard-grid">
+                <!-- Cards rendered via JS -->
+            </div>
+        </div>
+
+        <!-- Tab 4: Env Generator -->
+        <div id="envgen" class="tab-content">
+            <div class="env-container">
+                <h2 style="margin-bottom: 2rem; color: var(--cyan);">Generate Configuration</h2>
+                
+                <div class="form-group">
+                    <label for="env-project">Project Name</label>
+                    <input type="text" id="env-project" class="form-control" value="kobo-prod">
+                </div>
+                
+                <div class="form-group">
+                    <label for="env-domain">Domain Name</label>
+                    <input type="text" id="env-domain" class="form-control" value="kobo.example.com">
+                </div>
+                
+                <div class="form-group">
+                    <label for="env-db">Database Name</label>
+                    <input type="text" id="env-db" class="form-control" value="kobotoolbox">
+                </div>
+                
+                <div class="toggle-group">
+                    <input type="checkbox" id="env-random" checked>
+                    <label for="env-random" style="margin:0; font-weight:normal;">Generate secure random passwords</label>
+                </div>
+                
+                <button class="btn-primary" id="btn-generate">Generate .env File</button>
+                
+                <div class="env-output-wrapper" id="env-wrapper">
+                    <div class="env-output" id="env-output"></div>
+                    <div class="action-buttons">
+                        <button class="btn" id="btn-copy">Copy to Clipboard</button>
+                        <button class="btn" id="btn-download">Download .env</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- Data ---
+        const services = [
+            { id: 'nginx', name: 'kobo-nginx-proxy', port: '80, 443', type: 'proxy', row: 0, col: 2 },
+            { id: 'kpi', name: 'kobo-kpi', port: '8000', type: 'app', row: 1, col: 1 },
+            { id: 'kobocat', name: 'kobo-kobocat', port: '8001', type: 'app', row: 1, col: 2 },
+            { id: 'enketo', name: 'kobo-enketo-express', port: '8005', type: 'app', row: 1, col: 3 },
+            { id: 'registry', name: 'kobo-person-registry', port: '8002', type: 'app', row: 1, col: 4 },
+            { id: 'c_worker', name: 'kobo-celery-worker', port: '-', type: 'worker', row: 2, col: 0 },
+            { id: 'c_beat', name: 'kobo-celery-beat', port: '-', type: 'worker', row: 2, col: 1 },
+            { id: 'flower', name: 'kobo-flower', port: '5555', type: 'worker', row: 2, col: 2 },
+            { id: 'rabbitmq', name: 'kobo-rabbitmq', port: '5672', type: 'queue', row: 2, col: 3 },
+            { id: 'minio', name: 'kobo-minio', port: '9000', type: 'storage', row: 2, col: 4 },
+            { id: 'postgres', name: 'kobo-postgres-postgis', port: '5432', type: 'db', row: 3, col: 1 },
+            { id: 'redis', name: 'kobo-redis-cache', port: '6379', type: 'db', row: 3, col: 2 },
+            { id: 'mongo', name: 'kobo-mongodb', port: '27017', type: 'db', row: 3, col: 3 }
+        ];
+
+        const connections = [
+            ['nginx', 'kpi'], ['nginx', 'kobocat'], ['nginx', 'enketo'], ['nginx', 'registry'],
+            ['kpi', 'postgres'], ['kpi', 'redis'], ['kpi', 'rabbitmq'], ['kpi', 'mongo'],
+            ['kobocat', 'postgres'], ['kobocat', 'redis'], ['kobocat', 'rabbitmq'],
+            ['enketo', 'redis'],
+            ['c_worker', 'rabbitmq'], ['c_worker', 'postgres'], ['c_worker', 'redis'],
+            ['c_beat', 'rabbitmq'], ['flower', 'rabbitmq'],
+            ['registry', 'postgres']
+        ];
+
+        // --- Tabs Logic ---
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                
+                btn.classList.add('active');
+                const targetId = btn.getAttribute('data-target');
+                document.getElementById(targetId).classList.add('active');
+
+                if(targetId === 'topology') renderTopology();
+            });
+        });
+
+        // --- Tab 1: Topology Logic ---
+        function renderTopology() {
+            const canvas = document.getElementById('topo-canvas');
+            const svg = document.getElementById('topo-svg');
+            
+            // Clear existing nodes (except SVG)
+            const existingNodes = canvas.querySelectorAll('.topo-node');
+            existingNodes.forEach(n => n.remove());
+            svg.innerHTML = '';
+
+            const canvasRect = canvas.getBoundingClientRect();
+            const startY = 50;
+            const rowHeight = (canvasRect.height - 100) / 3;
+            const colWidth = (canvasRect.width - 240) / 4;
+
+            const nodesMap = {};
+
+            services.forEach(svc => {
+                const node = document.createElement('div');
+                node.className = 'topo-node';
+                node.id = `node-${svc.id}`;
+                
+                node.innerHTML = `
+                    <div class="status-dot"></div>
+                    <div class="node-info">
+                        <div class="node-name">${svc.name}</div>
+                        <div class="node-port">Port: ${svc.port}</div>
+                    </div>
+                `;
+
+                const x = 20 + svc.col * colWidth;
+                const y = startY + svc.row * rowHeight;
+                
+                node.style.left = `${x}px`;
+                node.style.top = `${y}px`;
+                
+                canvas.appendChild(node);
+                nodesMap[svc.id] = { x: x + 110, y: y + 25, el: node, data: svc };
+
+                node.addEventListener('click', () => {
+                    document.querySelectorAll('.topo-node').forEach(n => n.classList.remove('selected'));
+                    node.classList.add('selected');
+                    showNodeDetails(svc);
+                });
+            });
+
+            // Draw Lines
+            connections.forEach(([sourceId, targetId]) => {
+                const s = nodesMap[sourceId];
+                const t = nodesMap[targetId];
+                if (s && t) {
+                    const line = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                    // Curved line
+                    const d = `M ${s.x} ${s.y} C ${s.x} ${s.y + 50}, ${t.x} ${t.y - 50}, ${t.x} ${t.y}`;
+                    line.setAttribute('d', d);
+                    line.setAttribute('stroke', '#1e293b');
+                    line.setAttribute('stroke-width', '2');
+                    line.setAttribute('fill', 'none');
+                    svg.appendChild(line);
+                }
+            });
+        }
+
+        function showNodeDetails(svc) {
+            const title = document.getElementById('panel-title');
+            const detail = document.getElementById('panel-detail');
+            
+            title.textContent = svc.name;
+            detail.innerHTML = `
+                <div class="panel-detail-row">
+                    <span class="panel-label">Status</span>
+                    <span style="color: var(--emerald); display:flex; align-items:center; gap:0.5rem;">
+                        <div class="status-dot" style="position:static;"></div> Running
+                    </span>
+                </div>
+                <div class="panel-detail-row">
+                    <span class="panel-label">Internal Port</span>
+                    <span>${svc.port}</span>
+                </div>
+                <div class="panel-detail-row">
+                    <span class="panel-label">Type</span>
+                    <span style="text-transform: capitalize;">${svc.type}</span>
+                </div>
+                <div class="panel-detail-row">
+                    <span class="panel-label">Container ID</span>
+                    <span style="font-family: monospace;">${Math.random().toString(36).substring(2, 12)}</span>
+                </div>
+                <div style="margin-top: 1rem;">
+                    <span class="panel-label">Recent Logs:</span>
+                    <div style="background: #000; padding: 0.75rem; border-radius: 4px; font-family: monospace; font-size: 0.75rem; margin-top: 0.5rem; color: #94a3b8;">
+                        [INFO] Starting service...<br>
+                        [INFO] Listening on ${svc.port}<br>
+                        [INFO] Health check passed
+                    </div>
+                </div>
+            `;
+        }
+
+        // Initialize Topology on load and window resize
+        window.addEventListener('load', renderTopology);
+        window.addEventListener('resize', () => {
+            if(document.getElementById('topology').classList.contains('active')) renderTopology();
+        });
+
+
+        // --- Tab 2: Terminal Logic ---
+        const terminalScript = [
+            { text: "$ ./install.sh --production", type: "cmd", delay: 500 },
+            { text: "[1/8] Generating secure environment variables...", type: "sys", delay: 800 },
+            { text: "  → KOBO_DB_PASSWORD=gen_8f4a2c91e7...", type: "info", delay: 200 },
+            { text: "  → REDIS_PASSWORD=gen_d3b1f8a4c2...", type: "info", delay: 200 },
+            { text: "  → SECRET_KEY=gen_a7e2d9c4b8...", type: "info", delay: 200 },
+            { text: "  ✓ .env.production created (12 variables)\n", type: "success", delay: 600 },
+            { text: "[2/8] Pulling container images...", type: "sys", delay: 500 },
+            { text: "  → Pulling kobo-nginx-proxy:1.25-alpine... done (2.1s)", type: "info", delay: 800 },
+            { text: "  → Pulling kobo-postgres-postgis:15-3.3... done (4.7s)", type: "info", delay: 900 },
+            { text: "  → Pulling kobo-redis-cache:7.2-alpine... done (1.8s)", type: "info", delay: 400 },
+            { text: "  → Pulling kobo-mongodb:6.0... done (5.2s)", type: "info", delay: 700 },
+            { text: "  → Pulling kobo-kpi:latest... done (8.3s)", type: "info", delay: 1000 },
+            { text: "  ✓ All 13 images pulled (total: 4.2 GB)\n", type: "success", delay: 500 },
+            { text: "[3/8] Creating Docker network kobo-net...", type: "sys", delay: 400 },
+            { text: "  ✓ Network kobo-net created (bridge)\n", type: "success", delay: 400 },
+            { text: "[4/8] Starting database services...", type: "sys", delay: 500 },
+            { text: "  → Starting kobo-postgres-postgis... running", type: "info", delay: 300 },
+            { text: "  → Health check: pg_isready... ✓ OK (attempt 1/5)", type: "success", delay: 600 },
+            { text: "  → Starting kobo-redis-cache... running", type: "info", delay: 300 },
+            { text: "  → Health check: redis-cli ping... ✓ PONG", type: "success", delay: 400 },
+            { text: "  → Starting kobo-mongodb... running\n", type: "info", delay: 300 },
+            { text: "[5/8] Starting application services...", type: "sys", delay: 500 },
+            { text: "  → Starting kobo-kpi... running on :8000", type: "info", delay: 200 },
+            { text: "  → Starting kobo-kobocat... running on :8001", type: "info", delay: 200 },
+            { text: "  → Starting kobo-person-registry... running on :8002", type: "info", delay: 200 },
+            { text: "  → Starting kobo-celery-worker... running (4 workers)", type: "info", delay: 200 },
+            { text: "  → Starting kobo-rabbitmq... running on :5672\n", type: "info", delay: 400 },
+            { text: "[6/8] Starting reverse proxy...", type: "sys", delay: 500 },
+            { text: "  → Starting kobo-nginx-proxy... running on :80, :443", type: "info", delay: 300 },
+            { text: "  → SSL certificate loaded ✓\n", type: "success", delay: 400 },
+            { text: "[7/8] Running health verification...", type: "sys", delay: 500 },
+            { text: "  → GET /health → HTTP 200 OK ✓", type: "success", delay: 300 },
+            { text: "  → GET /ready → HTTP 200 OK ✓", type: "success", delay: 300 },
+            { text: "  → All 13 services healthy ✓\n", type: "success", delay: 500 },
+            { text: "[8/8] Installing systemd service...", type: "sys", delay: 400 },
+            { text: "  → Created /etc/systemd/system/kobo.service", type: "info", delay: 300 },
+            { text: "  ✓ systemctl enable kobo.service\n", type: "success", delay: 500 },
+            { text: "═══════════════════════════════════════════", type: "sys", delay: 200 },
+            { text: "  ✅ DEPLOYMENT COMPLETE", type: "success", delay: 200 },
+            { text: "  📊 13 services running", type: "info", delay: 200 },
+            { text: "  🔗 https://your-domain.com", type: "cmd", delay: 200 },
+            { text: "  ⏱️  Total time: 12m 34s", type: "info", delay: 200 },
+            { text: "═══════════════════════════════════════════", type: "sys", delay: 200 },
+            { text: "$ ", type: "cmd", delay: 0 }
+        ];
+
+        let termIndex = 0;
+        let termTimeout;
+        const termWindow = document.getElementById('terminal-window');
+
+        function runTerminal() {
+            clearTimeout(termTimeout);
+            termWindow.innerHTML = '';
+            termIndex = 0;
+            typeNextLine();
+        }
+
+        function typeNextLine() {
+            if (termIndex >= terminalScript.length) {
+                termWindow.innerHTML += '<span class="cursor"></span>';
+                return;
+            }
+
+            const step = terminalScript[termIndex];
+            const div = document.createElement('div');
+            div.className = 'term-line';
+            
+            if (step.type === 'cmd') div.classList.add('term-cyan');
+            if (step.type === 'success') div.classList.add('term-green');
+            if (step.type === 'info') div.classList.add('term-gray');
+            if (step.type === 'sys') div.classList.add('term-yellow');
+            
+            div.textContent = step.text;
+            termWindow.appendChild(div);
+            termWindow.scrollTop = termWindow.scrollHeight;
+
+            termIndex++;
+            termTimeout = setTimeout(typeNextLine, step.delay);
+        }
+
+        document.getElementById('term-restart').addEventListener('click', runTerminal);
+        
+        // Start terminal only when tab is active to save resources, but for demo let's just start it once tab is clicked
+        let termStarted = false;
+        document.querySelector('[data-target="terminal"]').addEventListener('click', () => {
+            if(!termStarted) {
+                termStarted = true;
+                runTerminal();
+            }
+        });
+
+
+        // --- Tab 3: Dashboard Logic ---
+        const dashboardGrid = document.getElementById('dashboard-grid');
+        
+        function initDashboard() {
+            dashboardGrid.innerHTML = '';
+            services.forEach(svc => {
+                const initCpu = Math.floor(Math.random() * 30) + 5;
+                const initMem = Math.floor(Math.random() * 40) + 20;
+                
+                const card = document.createElement('div');
+                card.className = 'dash-card';
+                card.id = `dash-${svc.id}`;
+                card.innerHTML = `
+                    <div class="card-header">
+                        <div class="card-title">
+                            <div class="status-dot" id="dot-${svc.id}"></div>
+                            ${svc.name}
+                        </div>
+                    </div>
+                    
+                    <div class="metric">
+                        <div class="metric-header">
+                            <span>CPU Usage</span>
+                            <span id="cpu-val-${svc.id}">${initCpu}%</span>
+                        </div>
+                        <div class="bar-bg">
+                            <div class="bar-fill" id="cpu-bar-${svc.id}" style="width: ${initCpu}%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="metric">
+                        <div class="metric-header">
+                            <span>Memory</span>
+                            <span id="mem-val-${svc.id}">${initMem}%</span>
+                        </div>
+                        <div class="bar-bg">
+                            <div class="bar-fill" id="mem-bar-${svc.id}" style="width: ${initMem}%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="card-footer">
+                        <span>Port: ${svc.port}</span>
+                        <span id="uptime-${svc.id}">Uptime: 14d 02h</span>
+                    </div>
+                `;
+                dashboardGrid.appendChild(card);
+            });
+        }
+
+        initDashboard();
+
+        setInterval(() => {
+            services.forEach(svc => {
+                // Randomly fluctuate CPU and Mem
+                if(Math.random() > 0.3) {
+                    const cpuEl = document.getElementById(`cpu-bar-${svc.id}`);
+                    const cpuVal = document.getElementById(`cpu-val-${svc.id}`);
+                    let curCpu = parseInt(cpuEl.style.width);
+                    curCpu = Math.max(1, Math.min(100, curCpu + (Math.random() * 10 - 5)));
+                    cpuEl.style.width = `${curCpu}%`;
+                    cpuVal.textContent = `${Math.floor(curCpu)}%`;
+                }
+
+                // Occasional flicker status
+                if(Math.random() > 0.98) {
+                    const dot = document.getElementById(`dot-${svc.id}`);
+                    dot.classList.add('yellow');
+                    setTimeout(() => dot.classList.remove('yellow'), 2000);
+                }
+            });
+        }, 2000);
+
+
+        // --- Tab 4: Env Generator Logic ---
+        document.getElementById('btn-generate').addEventListener('click', () => {
+            const project = document.getElementById('env-project').value;
+            const domain = document.getElementById('env-domain').value;
+            const db = document.getElementById('env-db').value;
+            const random = document.getElementById('env-random').checked;
+
+            const genPass = () => random ? Math.random().toString(36).slice(-10) + Math.random().toString(36).slice(-10) : 'changeme_production';
+
+            const envText = `# Auto-generated by Kobo Command Center
+PROJECT_NAME=${project}
+DOMAIN_NAME=${domain}
+
+# Database Configurations
+POSTGRES_DB=${db}
+POSTGRES_USER=kobo_user
+POSTGRES_PASSWORD=${genPass()}
+
+# Redis
+REDIS_PASSWORD=${genPass()}
+
+# Application
+SECRET_KEY=${genPass()}
+DJANGO_DEBUG=False
+CELERY_WORKERS=4
+
+# Storage (Minio/S3)
+AWS_ACCESS_KEY_ID=${genPass().substring(0,10)}
+AWS_SECRET_ACCESS_KEY=${genPass()}
+`;
+
+            document.getElementById('env-output').textContent = envText;
+            document.getElementById('env-wrapper').style.display = 'block';
+        });
+
+        document.getElementById('btn-copy').addEventListener('click', () => {
+            const text = document.getElementById('env-output').textContent;
+            navigator.clipboard.writeText(text);
+            const btn = document.getElementById('btn-copy');
+            btn.textContent = 'Copied!';
+            setTimeout(() => btn.textContent = 'Copy to Clipboard', 2000);
+        });
+
+        document.getElementById('btn-download').addEventListener('click', () => {
+            const text = document.getElementById('env-output').textContent;
+            const blob = new Blob([text], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = '.env.production';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        });
+
+    </script>
+</body>
+</html>

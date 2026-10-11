@@ -1,0 +1,171 @@
+@page {
+  size: A4;
+  margin: 12mm;
+}
+
+@media print {
+  html,
+  body {
+    width: auto;
+    min-width: 0;
+    margin: 0;
+    background: #fff !important;
+    color: #111827 !important;
+    font-size: 9.5pt;
+  }
+
+  body::before,
+  body::after,
+  .section::before,
+  .page-section::before,
+  .subpage-hero::before,
+  .subpage-hero::after {
+    display: none !important;
+  }
+
+  .site-header,
+  .site-footer,
+  .skip-link,
+  .breadcrumb,
+  .resume-header-actions,
+  .section-kicker,
+  .spatial-canvas,
+  .spatial-atmosphere,
+  .brain-fallback,
+  .spatial-controls,
+  .spatial-progress,
+  .spatial-proof,
+  .spatial-card {
+    display: none !important;
+  }
+
+  .spatial-hero {
+    min-height: auto !important;
+    background: #fff !important;
+  }
+
+  .spatial-stage,
+  .spatial-layout {
+    position: relative !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+
+  .spatial-copy {
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .spatial-copy h1,
+  .spatial-copy h1 em {
+    background: none !important;
+    color: #07111f !important;
+    -webkit-text-fill-color: #07111f !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  a {
+    color: inherit !important;
+    text-decoration: none !important;
+  }
+
+  main,
+  .shell {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .subpage-hero {
+    padding: 0 0 7mm;
+    border-bottom: 1px solid #aeb7c0;
+    background: #fff !important;
+    color: #111827 !important;
+  }
+
+  .subpage-hero h1 {
+    margin: 0 0 2mm;
+    color: #07111f !important;
+    font-size: 25pt;
+  }
+
+  .subpage-hero p {
+    margin: 0;
+    color: #46515c !important;
+  }
+
+  .page-section {
+    padding: 8mm 0 0;
+    border: 0 !important;
+    background: #fff !important;
+    color: #111827 !important;
+  }
+
+  .resume-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.75fr) minmax(48mm, 0.75fr) !important;
+    gap: 9mm !important;
+    align-items: start;
+  }
+
+  .resume-section {
+    margin-bottom: 6mm;
+  }
+
+  .resume-section h2,
+  .resume-aside h2 {
+    margin-bottom: 2.5mm;
+    padding-bottom: 1.5mm;
+    border-bottom-color: #c7ced6 !important;
+    color: #07111f !important;
+  }
+
+  .resume-item {
+    margin-bottom: 4mm;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .resume-item p,
+  .resume-item li,
+  .resume-item time {
+    color: #394550 !important;
+  }
+
+  .resume-aside {
+    position: static !important;
+    padding: 5mm !important;
+    border: 1px solid #c7ced6 !important;
+    background: #f7f9fb !important;
+  }
+
+  .resume-aside li {
+    padding: 1mm 1.5mm;
+    border-color: #c7ced6 !important;
+    background: #fff !important;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  p,
+  li {
+    orphans: 3;
+    widows: 3;
+  }
+}

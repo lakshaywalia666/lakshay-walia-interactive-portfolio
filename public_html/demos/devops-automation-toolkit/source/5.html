@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><title>ansible/170-ansible-install-nginx.yml</title><style>body{background:#101416;color:#e5e7eb;padding:30px;font:14px/1.7 monospace}pre{white-space:pre-wrap}</style><h1>ansible/170-ansible-install-nginx.yml</h1><pre>- hosts: all
+  become: true
+  tasks:
+    - apt:
+        name: nginx
+        state: present
+        update_cache: true
+    - service:
+        name: nginx
+        state: started
+        enabled: true
+</pre>

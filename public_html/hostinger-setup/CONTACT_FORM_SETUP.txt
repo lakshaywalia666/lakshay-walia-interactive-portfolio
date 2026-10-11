@@ -1,0 +1,47 @@
+HOSTINGER CONTACT FORM SETUP
+============================
+
+The website stores every valid inquiry in MySQL first, then asks Hostinger PHP
+to send a notification to hellolakshaywalia@gmail.com. A failed email notification
+does not delete the stored inquiry.
+
+1. In Hostinger hPanel, open Databases > MySQL Databases.
+2. Create one database and one database user. Give that user access to the database.
+3. Open phpMyAdmin, select the new database, choose Import, and import:
+   database/contact_submissions.sql
+4. In File Manager, open the domain folder that contains public_html.
+5. Create a sibling folder named private (not public_html/private).
+6. Upload private/contact-config.example.php there and copy it to contact-config.php.
+7. Edit only private/contact-config.php and enter the database host, name, user,
+   and password.
+8. Replace hash_salt with at least 32 random characters. This salt protects visitor
+   IP addresses used only for rate limiting.
+9. Keep to_email as hellolakshaywalia@gmail.com.
+10. Set from_email to an email address on your own domain. Create that mailbox in
+   Hostinger first for the best delivery reliability.
+11. If an older public_html/api/contact-config.php exists, delete it after confirming
+    the new private copy is in place.
+12. Test the live form. Confirm:
+    - a row appears in contact_submissions in phpMyAdmin;
+    - the notification arrives at Gmail (also check Spam once);
+    - notified_at is filled when Hostinger accepted the email.
+
+SECURITY
+--------
+
+- Never paste the database password into HTML, JavaScript, GitHub, or support chats.
+- The real configuration lives in private/contact-config.php, outside the web root.
+- database/.htaccess blocks browser access to the SQL schema.
+- Keep private/contact-config.php out of Git and public upload archives. The project
+  .gitignore and packaging script already exclude it.
+- If Hostinger exposes file permissions, use 600 or 640 for contact-config.php.
+- Use HTTPS. The included root .htaccess forces HTTPS on Hostinger.
+- The form limits request size, validates all fields server-side, uses prepared SQL
+  statements, rejects cross-site submissions, applies a honeypot and timing check,
+  and rate-limits repeated submissions using a one-way IP hash.
+
+VIEWING INQUIRIES
+-----------------
+
+In phpMyAdmin, open contact_submissions and sort created_at descending. Use status
+values such as new, contacted, qualified, closed, or spam when managing inquiries.

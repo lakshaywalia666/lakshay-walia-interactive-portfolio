@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><title>github-actions/68-terraform-plan.yml</title><style>body{background:#101416;color:#e5e7eb;padding:30px;font:14px/1.7 monospace}pre{white-space:pre-wrap}</style><h1>github-actions/68-terraform-plan.yml</h1><pre>name: Terraform Plan
+on: [pull_request]
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform fmt -check
+      - run: terraform init
+      - run: terraform validate
+      - run: terraform plan
+</pre>

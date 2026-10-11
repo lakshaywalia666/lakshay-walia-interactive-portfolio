@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="/js/site-preferences.js?v=20261011-1"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RetailOps Delivery Lab - Demo</title>
+    <meta name="description" content="An interactive engineering simulation comparing CI/CD, Docker Compose, Kubernetes, Helm, health checks, and readiness verification.">
+    <link rel="canonical" href="https://lakshaywalia.com/sample-code/legacyops-2026/demo/">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #04060a;
+            --primary: #a78bfa;
+            --cyan: #00f0ff;
+            --emerald: #10b981;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.08);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Inter', sans-serif; background: var(--bg-color); color: var(--text-main); line-height: 1.6; }
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 3rem; border-bottom: 1px solid var(--border); background: rgba(4, 6, 10, 0.8); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 100; }
+        .logo { font-size: 1.25rem; font-weight: 700; display: flex; align-items: center; gap: 0.5rem; }
+        .logo span { color: var(--primary); }
+        
+        .container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+        
+        .tabs { display: flex; gap: 1rem; border-bottom: 1px solid var(--border); margin-bottom: 2rem; overflow-x: auto; }
+        .tab-btn { background: none; border: none; color: var(--text-muted); padding: 1rem 1.5rem; cursor: pointer; font-family: inherit; font-size: 1rem; font-weight: 500; border-bottom: 2px solid transparent; transition: all 0.3s; white-space: nowrap; }
+        .tab-btn:hover { color: var(--text-main); }
+        .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
+        
+        .tab-content { display: none; animation: fadeIn 0.4s ease; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* General UI Elements */
+        .card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; }
+        button.btn { background: var(--primary); color: #fff; border: none; padding: 0.75rem 1.5rem; border-radius: 8px; font-weight: 600; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; gap: 0.5rem; }
+        button.btn:hover { filter: brightness(1.1); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(167, 139, 250, 0.3); }
+        button.btn-outline { background: transparent; border: 1px solid var(--border); }
+        button.btn-outline:hover { border-color: var(--primary); color: var(--primary); box-shadow: none; }
+        
+        pre, code { font-family: 'JetBrains Mono', 'Fira Code', monospace; font-size: 0.9rem; }
+        
+        /* Tab 1: Pipeline */
+        .pipeline-layout { display: grid; grid-template-columns: 1fr; gap: 2rem; }
+        @media(min-width: 900px) { .pipeline-layout { grid-template-columns: 3fr 2fr; } }
+        
+        .pipeline-stages { display: flex; justify-content: space-between; align-items: center; margin: 2rem 0; position: relative; overflow-x: auto; padding-bottom: 1rem; }
+        .pipeline-stages::before { content: ''; position: absolute; top: 40px; left: 50px; right: 50px; height: 2px; background: var(--border); z-index: 1; }
+        
+        .stage { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 0.75rem; min-width: 120px; }
+        .stage-icon { width: 50px; height: 50px; border-radius: 50%; background: var(--bg-color); border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; transition: all 0.3s; }
+        .stage.active .stage-icon { border-color: var(--cyan); box-shadow: 0 0 15px rgba(0, 240, 255, 0.4); }
+        .stage.active .stage-icon::after { content: ''; width: 24px; height: 24px; border: 2px solid transparent; border-top-color: var(--cyan); border-radius: 50%; animation: spin 1s linear infinite; position: absolute; }
+        .stage.completed .stage-icon { border-color: var(--emerald); background: rgba(16, 185, 129, 0.1); color: var(--emerald); }
+        
+        .stage-name { font-weight: 500; font-size: 0.9rem; }
+        .stage-duration { font-size: 0.8rem; color: var(--text-muted); }
+        
+        .terminal { background: #0d1117; border-radius: 8px; padding: 1rem; border: 1px solid var(--border); height: 300px; overflow-y: auto; color: #e6edf3; font-family: monospace; font-size: 0.85rem; }
+        .terminal-line { margin-bottom: 0.25rem; }
+        .terminal-line.cmd { color: var(--primary); }
+        .terminal-line.success { color: var(--emerald); }
+        .terminal-line.info { color: var(--cyan); }
+        
+        /* Tab 2: Build */
+        .build-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; height: 500px; }
+        .code-panel { background: #1e1e1e; border-radius: 8px; padding: 1rem; border: 1px solid var(--border); overflow-y: auto; }
+        .code-line { padding: 0.25rem 0.5rem; border-radius: 4px; display: flex; gap: 1rem; }
+        .code-line .line-num { color: #6e7681; user-select: none; width: 20px; text-align: right; }
+        .code-line.active { background: rgba(167, 139, 250, 0.2); border-left: 2px solid var(--primary); }
+        
+        .build-stats { display: flex; gap: 2rem; margin-top: 1.5rem; padding: 1rem; background: rgba(16, 185, 129, 0.1); border-radius: 8px; border: 1px solid rgba(16, 185, 129, 0.2); opacity: 0; transition: opacity 0.5s; }
+        .build-stats.show { opacity: 1; }
+        
+        /* Tab 3: Compare */
+        .compare-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+        .compare-card { cursor: pointer; transition: transform 0.3s, box-shadow 0.3s; }
+        .compare-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.5); border-color: rgba(255,255,255,0.2); }
+        .compare-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+        .compare-icon { width: 40px; height: 40px; border-radius: 8px; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
+        .compare-details { display: none; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+        .compare-card.expanded .compare-details { display: block; animation: fadeIn 0.3s ease; }
+        
+        .tag { display: inline-block; padding: 0.2rem 0.6rem; border-radius: 12px; font-size: 0.75rem; font-weight: 600; background: rgba(255,255,255,0.1); margin-right: 0.5rem; margin-bottom: 0.5rem; }
+        
+        /* Tab 4: Health */
+        .probe-controls { display: flex; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+        select, input { background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: var(--text-main); padding: 0.75rem 1rem; border-radius: 8px; font-family: inherit; font-size: 1rem; outline: none; }
+        select:focus, input:focus { border-color: var(--primary); }
+        input { flex: 1; min-width: 250px; }
+        
+        .quick-endpoints { display: flex; gap: 0.5rem; margin-bottom: 2rem; flex-wrap: wrap; }
+        .quick-btn { background: transparent; border: 1px solid var(--border); color: var(--text-muted); padding: 0.4rem 0.8rem; border-radius: 6px; font-size: 0.85rem; cursor: pointer; }
+        .quick-btn:hover { background: rgba(255,255,255,0.05); color: var(--text-main); }
+        
+        .response-panel { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+        @media(min-width: 800px) { .response-panel { grid-template-columns: 1fr 2fr; } }
+        
+        .status-badge { display: inline-block; padding: 0.25rem 0.75rem; border-radius: 4px; font-weight: 600; font-size: 1.2rem; }
+        .status-200 { background: rgba(16, 185, 129, 0.2); color: var(--emerald); }
+        .status-503 { background: rgba(239, 68, 68, 0.2); color: #ef4444; }
+        .status-wait { background: rgba(245, 158, 11, 0.2); color: #f59e0b; }
+        
+        .history-table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+        .history-table th, .history-table td { padding: 0.75rem; text-align: left; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+        .history-table th { color: var(--text-muted); font-weight: 500; }
+        
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        :focus-visible {
+            outline: 3px solid #f4c86a;
+            outline-offset: 3px;
+        }
+
+        @media (max-width: 760px) {
+            body {
+                overflow-x: hidden;
+            }
+
+            nav {
+                gap: 1rem;
+                padding: 1rem;
+            }
+
+            .container {
+                width: 100%;
+                padding: 1rem;
+            }
+
+            .tabs {
+                width: 100%;
+                gap: 0;
+                padding-bottom: 2px;
+            }
+
+            .tab-btn {
+                min-height: 48px;
+                padding: 0.8rem 1rem;
+            }
+
+            .pipeline-layout,
+            .build-layout,
+            .response-panel {
+                min-width: 0;
+            }
+
+            .pipeline-stages {
+                width: 100%;
+                max-width: 100%;
+            }
+
+            .build-layout {
+                grid-template-columns: 1fr;
+                height: auto;
+            }
+
+            .code-panel {
+                min-width: 0;
+                min-height: 360px;
+                max-height: 520px;
+            }
+
+            .build-stats {
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+
+            .compare-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .compare-details > div[style*="grid-template-columns"] {
+                grid-template-columns: 1fr !important;
+            }
+
+            .card,
+            pre,
+            code,
+            input,
+            select {
+                min-width: 0;
+                max-width: 100%;
+            }
+
+            .probe-controls > * {
+                width: 100%;
+                flex: auto;
+            }
+
+            .history-table {
+                min-width: 620px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            nav {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .logo {
+                font-size: 1.05rem;
+            }
+
+            .stage {
+                min-width: 105px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="/css/glass-labs.css?v=20260730-4">
+    <link rel="stylesheet" href="/css/site-unified.css?v=20260806-2">
+  <link rel="stylesheet" href="/css/future.css?v=20261011-1">
+</head>
+<body>
+    <nav>
+        <h1 class="logo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--primary);"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+            LegacyOps<span>2026</span>
+        </h1>
+        <div>
+            <button class="btn btn-outline" style="padding: 0.4rem 1rem; font-size: 0.9rem;">Docs</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('pipeline')">CI/CD Pipeline</button>
+            <button class="tab-btn" onclick="switchTab('build')">Build Simulator</button>
+            <button class="tab-btn" onclick="switchTab('compare')">Env Compare</button>
+            <button class="tab-btn" onclick="switchTab('health')">Health Probe</button>
+        </div>
+
+        <!-- Tab 1: Pipeline -->
+        <div id="pipeline" class="tab-content active">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                <h2>Deployment Pipeline</h2>
+                <div style="display: flex; gap: 1rem; align-items: center;">
+                    <span style="color: var(--text-muted); font-family: monospace;">Time: <span id="pipe-time">00:00</span></span>
+                    <button class="btn" onclick="runPipeline()" id="run-pipe-btn">▶ Run Pipeline</button>
+                </div>
+            </div>
+            
+            <div class="card" style="margin-bottom: 2rem;">
+                <div class="pipeline-stages">
+                    <div class="stage" id="stage-1">
+                        <div class="stage-icon">📦</div>
+                        <div class="stage-name">Checkout</div>
+                        <div class="stage-duration">-</div>
+                    </div>
+                    <div class="stage" id="stage-2">
+                        <div class="stage-icon">⚙️</div>
+                        <div class="stage-name">Setup Buildx</div>
+                        <div class="stage-duration">-</div>
+                    </div>
+                    <div class="stage" id="stage-3">
+                        <div class="stage-icon">🔑</div>
+                        <div class="stage-name">Login GHCR</div>
+                        <div class="stage-duration">-</div>
+                    </div>
+                    <div class="stage" id="stage-4">
+                        <div class="stage-icon">🏗️</div>
+                        <div class="stage-name">Build & Push</div>
+                        <div class="stage-duration">-</div>
+                    </div>
+                    <div class="stage" id="stage-5">
+                        <div class="stage-icon">🚀</div>
+                        <div class="stage-name">Verify K3s</div>
+                        <div class="stage-duration">-</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="pipeline-layout">
+                <div class="card">
+                    <h3 style="margin-bottom: 1rem; font-size: 1rem; color: var(--text-muted);">Pipeline Logs</h3>
+                    <div class="terminal" id="pipe-logs">
+                        <div class="terminal-line info">Waiting for pipeline trigger...</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3 style="margin-bottom: 1rem; font-size: 1rem; color: var(--text-muted);">github-ci-cd-pipeline.yml</h3>
+                    <pre style="color: #c9d1d9; background: #0d1117; padding: 1rem; border-radius: 8px; overflow-x: auto; font-size: 0.8rem; height: 300px; border: 1px solid var(--border);"><code>name: CI/CD
+on:
+  push:
+    branches: [ main ]
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+        
+      - name: Login to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          
+      - name: Build and push
+        uses: docker/build-push-action@v5
+        with:
+          push: true
+          tags: ghcr.io/lakshaywalia666/legacyops-backend:latest
+          
+      - name: Deploy to K3s
+        run: kubectl rollout restart deploy</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 2: Build -->
+        <div id="build" class="tab-content">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                <h2>Container Build</h2>
+                <button class="btn" onclick="runBuild()" id="run-build-btn">🔨 Start Build</button>
+            </div>
+            
+            <div style="height: 4px; background: var(--border); border-radius: 2px; margin-bottom: 1.5rem; overflow: hidden;">
+                <div id="build-progress" style="height: 100%; width: 0%; background: var(--cyan); transition: width 0.3s ease;"></div>
+            </div>
+            
+            <div class="build-layout">
+                <div class="code-panel" id="dockerfile-panel">
+                    <div class="code-line" id="df-1"><span class="line-num">1</span><span style="color:#ff7b72; margin-right: 8px;">FROM</span> node:20-alpine</div>
+                    <div class="code-line" id="df-2"><span class="line-num">2</span><span style="color:#ff7b72; margin-right: 8px;">WORKDIR</span> /app</div>
+                    <div class="code-line" id="df-3"><span class="line-num">3</span><span style="color:#ff7b72; margin-right: 8px;">COPY</span> package*.json ./</div>
+                    <div class="code-line" id="df-4"><span class="line-num">4</span><span style="color:#ff7b72; margin-right: 8px;">RUN</span> npm ci --production</div>
+                    <div class="code-line" id="df-5"><span class="line-num">5</span><span style="color:#ff7b72; margin-right: 8px;">COPY</span> src/ ./src/</div>
+                    <div class="code-line" id="df-6"><span class="line-num">6</span><span style="color:#ff7b72; margin-right: 8px;">EXPOSE</span> 3000</div>
+                    <div class="code-line" id="df-7"><span class="line-num">7</span><span style="color:#ff7b72; margin-right: 8px;">USER</span> node</div>
+                    <div class="code-line" id="df-8"><span class="line-num">8</span><span style="color:#ff7b72; margin-right: 8px;">CMD</span> ["node", "src/server.js"]</div>
+                </div>
+                
+                <div class="terminal" id="build-logs" style="height: 100%;">
+                    <div class="terminal-line info">Ready to build image...</div>
+                </div>
+            </div>
+            
+            <div class="build-stats" id="build-stats">
+                <div>
+                    <div style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase;">Final Image Size</div>
+                    <div style="font-size: 1.5rem; font-weight: 700; color: var(--emerald);">127 MB</div>
+                    <div style="font-size: 0.85rem; color: var(--emerald);">▼ Optimized from 1.2 GB base</div>
+                </div>
+                <div>
+                    <div style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase;">Layers</div>
+                    <div style="font-size: 1.5rem; font-weight: 700;">12</div>
+                    <div style="font-size: 0.85rem; color: var(--text-muted);">4 cached layers used</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 3: Compare -->
+        <div id="compare" class="tab-content">
+            <h2 style="margin-bottom: 1.5rem;">Deployment Architectures</h2>
+            
+            <div class="compare-grid">
+                <!-- Docker Compose -->
+                <div class="card compare-card" onclick="this.classList.toggle('expanded')">
+                    <div class="compare-header">
+                        <div class="compare-icon">🐳</div>
+                        <div>
+                            <h3 style="font-size: 1.2rem;">Docker Compose</h3>
+                            <div style="color: var(--text-muted); font-size: 0.9rem;">Single-host orchestration</div>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="tag">Complexity: ⭐</span>
+                        <span class="tag">Local Dev</span>
+                        <span class="tag">Simple Apps</span>
+                    </div>
+                    
+                    <div class="compare-details">
+                        <div style="margin-bottom: 1rem;">
+                            <strong>Command:</strong>
+                            <pre style="background: rgba(0,0,0,0.3); padding: 0.5rem; border-radius: 4px; margin-top: 0.25rem;"><code>docker compose up -d</code></pre>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; font-size: 0.9rem;">
+                            <div>
+                                <strong style="color: var(--emerald);">Pros</strong>
+                                <ul style="padding-left: 1.2rem; color: var(--text-muted);">
+                                    <li>Easy to write</li>
+                                    <li>Native to Docker</li>
+                                    <li>Great for local dev</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <strong style="color: #ef4444;">Cons</strong>
+                                <ul style="padding-left: 1.2rem; color: var(--text-muted);">
+                                    <li>No HA / self-healing</li>
+                                    <li>Single node bound</li>
+                                    <li>Limited scaling</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <strong>compose.yml</strong>
+                        <pre style="background: rgba(0,0,0,0.3); padding: 0.75rem; border-radius: 4px; margin-top: 0.25rem; font-size: 0.8rem; overflow-x: auto;"><code>services:
+  web:
+    image: app:latest
+    ports:
+      - "80:80"
+  db:
+    image: postgres:15</code></pre>
+                    </div>
+                </div>
+
+                <!-- Kubernetes -->
+                <div class="card compare-card" onclick="this.classList.toggle('expanded')">
+                    <div class="compare-header">
+                        <div class="compare-icon" style="color: #326ce5;">☸️</div>
+                        <div>
+                            <h3 style="font-size: 1.2rem;">Kubernetes (Raw)</h3>
+                            <div style="color: var(--text-muted); font-size: 0.9rem;">Multi-node orchestration</div>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="tag">Complexity: ⭐⭐⭐⭐</span>
+                        <span class="tag">Production</span>
+                        <span class="tag">Enterprise</span>
+                    </div>
+                    
+                    <div class="compare-details">
+                        <div style="margin-bottom: 1rem;">
+                            <strong>Command:</strong>
+                            <pre style="background: rgba(0,0,0,0.3); padding: 0.5rem; border-radius: 4px; margin-top: 0.25rem;"><code>kubectl apply -f k8s/</code></pre>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; font-size: 0.9rem;">
+                            <div>
+                                <strong style="color: var(--emerald);">Pros</strong>
+                                <ul style="padding-left: 1.2rem; color: var(--text-muted);">
+                                    <li>Self-healing</li>
+                                    <li>Auto-scaling</li>
+                                    <li>Industry standard</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <strong style="color: #ef4444;">Cons</strong>
+                                <ul style="padding-left: 1.2rem; color: var(--text-muted);">
+                                    <li>Steep learning curve</li>
+                                    <li>Verbose YAML</li>
+                                    <li>Hard to template</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <strong>deployment.yaml + service.yaml + ingress.yaml</strong>
+                        <pre style="background: rgba(0,0,0,0.3); padding: 0.75rem; border-radius: 4px; margin-top: 0.25rem; font-size: 0.8rem; overflow-x: auto;"><code>apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web-deploy
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: web</code></pre>
+                    </div>
+                </div>
+                
+                <!-- Helm -->
+                <div class="card compare-card" onclick="this.classList.toggle('expanded')">
+                    <div class="compare-header">
+                        <div class="compare-icon" style="color: #0f1689;">⎈</div>
+                        <div>
+                            <h3 style="font-size: 1.2rem;">Helm Charts</h3>
+                            <div style="color: var(--text-muted); font-size: 0.9rem;">Kubernetes package manager</div>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="tag">Complexity: ⭐⭐⭐⭐⭐</span>
+                        <span class="tag">Templated</span>
+                        <span class="tag">Distributable</span>
+                    </div>
+                    
+                    <div class="compare-details">
+                        <div style="margin-bottom: 1rem;">
+                            <strong>Command:</strong>
+                            <pre style="background: rgba(0,0,0,0.3); padding: 0.5rem; border-radius: 4px; margin-top: 0.25rem;"><code>helm install my-app ./chart</code></pre>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; font-size: 0.9rem;">
+                            <div>
+                                <strong style="color: var(--emerald);">Pros</strong>
+                                <ul style="padding-left: 1.2rem; color: var(--text-muted);">
+                                    <li>DRY config</li>
+                                    <li>Versioning/Rollbacks</li>
+                                    <li>Easy sharing</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <strong style="color: #ef4444;">Cons</strong>
+                                <ul style="padding-left: 1.2rem; color: var(--text-muted);">
+                                    <li>Go template syntax</li>
+                                    <li>Hard to debug</li>
+                                    <li>Overkill for simple</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <strong>Chart.yaml + values.yaml</strong>
+                        <pre style="background: rgba(0,0,0,0.3); padding: 0.75rem; border-radius: 4px; margin-top: 0.25rem; font-size: 0.8rem; overflow-x: auto;"><code>replicaCount: 3
+
+image:
+  repository: my-app
+  tag: "1.0.0"
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP</code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 4: Health -->
+        <div id="health" class="tab-content">
+            <h2 style="margin-bottom: 1.5rem;">Health Probe Tester</h2>
+            
+            <div class="card" style="margin-bottom: 2rem;">
+                <div class="probe-controls">
+                    <select id="probe-method" aria-label="HTTP probe method">
+                        <option value="GET">GET</option>
+                        <option value="POST">POST</option>
+                        <option value="HEAD">HEAD</option>
+                    </select>
+                    <input type="text" id="probe-url" aria-label="Probe URL" value="https://api.example.com/health">
+                    <button class="btn" onclick="sendProbe()" id="probe-btn">Send Request</button>
+                    
+                    <select id="probe-scenario" aria-label="Probe response scenario" style="margin-left: auto;">
+                        <option value="healthy">Scenario: Healthy</option>
+                        <option value="degraded">Scenario: Degraded (Slow)</option>
+                        <option value="down">Scenario: Down (503 / Timeout)</option>
+                    </select>
+                </div>
+                
+                <div class="quick-endpoints">
+                    <span style="color: var(--text-muted); font-size: 0.9rem; align-self: center;">Quick fill:</span>
+                    <button class="quick-btn" onclick="document.getElementById('probe-url').value='https://api.example.com/health'">/health</button>
+                    <button class="quick-btn" onclick="document.getElementById('probe-url').value='https://api.example.com/ready'">/ready</button>
+                    <button class="quick-btn" onclick="document.getElementById('probe-url').value='https://api.example.com/metrics'">/metrics</button>
+                    <button class="quick-btn" onclick="document.getElementById('probe-url').value='https://api.example.com/api/v1/status'">/api/v1/status</button>
+                </div>
+                
+                <div class="response-panel">
+                    <div>
+                        <h3 style="font-size: 1rem; color: var(--text-muted); margin-bottom: 1rem;">Status</h3>
+                        <div id="probe-status" class="status-badge" style="background: rgba(255,255,255,0.05); color: var(--text-muted);">---</div>
+                        
+                        <h3 style="font-size: 1rem; color: var(--text-muted); margin-bottom: 0.5rem; margin-top: 1.5rem;">Meta</h3>
+                        <div style="font-size: 0.9rem;">
+                            <div style="display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid var(--border);">
+                                <span style="color: var(--text-muted);">Time:</span>
+                                <span id="probe-time">0 ms</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid var(--border);">
+                                <span style="color: var(--text-muted);">Content-Type:</span>
+                                <span id="probe-type">-</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 style="font-size: 1rem; color: var(--text-muted); margin-bottom: 1rem;">Response Body</h3>
+                        <pre style="background: #0d1117; padding: 1rem; border-radius: 8px; border: 1px solid var(--border); min-height: 150px; color: #e6edf3;" id="probe-body">// Response will appear here</pre>
+                    </div>
+                </div>
+            </div>
+            
+            <h3 style="font-size: 1.1rem; margin-bottom: 1rem;">Recent Requests</h3>
+            <div class="card" style="padding: 0; overflow-x: auto;">
+                <table class="history-table" id="history-table">
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Method</th>
+                            <th>Endpoint</th>
+                            <th>Status</th>
+                            <th>Duration</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- History rows -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            
+            document.querySelector(`.tab-btn[onclick="switchTab('${tabId}')"]`).classList.add('active');
+            document.getElementById(tabId).classList.add('active');
+        }
+
+        // --- Tab 1: Pipeline ---
+        async function runPipeline() {
+            const btn = document.getElementById('run-pipe-btn');
+            if (btn.disabled) return;
+            
+            btn.disabled = true;
+            btn.innerHTML = 'Running...';
+            
+            const logs = document.getElementById('pipe-logs');
+            logs.innerHTML = '';
+            
+            const timeEl = document.getElementById('pipe-time');
+            let startTime = Date.now();
+            let timerInt = setInterval(() => {
+                let diff = Math.floor((Date.now() - startTime) / 1000);
+                let m = String(Math.floor(diff / 60)).padStart(2, '0');
+                let s = String(diff % 60).padStart(2, '0');
+                timeEl.innerText = `${m}:${s}`;
+            }, 1000);
+
+            const stages = [
+                { id: 1, name: 'Checkout', duration: 1000, logs: ['[command]/usr/bin/git version', 'git version 2.43.0', 'Cloning repository...', 'Checked out commit a1b2c3d4'] },
+                { id: 2, name: 'Setup Buildx', duration: 1500, logs: ['Creating builder instance...', 'Booting builder...', 'Buildx version 0.12.1'] },
+                { id: 3, name: 'Login GHCR', duration: 800, logs: ['Authenticating with ghcr.io...', 'Login Succeeded'] },
+                { id: 4, name: 'Build & Push', duration: 2500, logs: ['#1 [internal] load build definition', '#2 [internal] load metadata for node:20-alpine', '#3 [1/4] FROM docker.io/library/node:20-alpine', '#4 exporting to image', 'pushing layers...', 'DONE 2.1s'] },
+                { id: 5, name: 'Verify K3s', duration: 1200, logs: ['kubectl rollout restart deployment web', 'deployment.apps/web restarted', 'Waiting for rollout to finish: 1 old replicas are pending termination...', 'deployment "web" successfully rolled out'] }
+            ];
+
+            // Reset stages
+            document.querySelectorAll('.stage').forEach(el => {
+                el.classList.remove('active', 'completed');
+                el.querySelector('.stage-duration').innerText = '-';
+                // Reset icon to text based on ID (rough map)
+                const icons = ['📦', '⚙️', '🔑', '🏗️', '🚀'];
+                const idx = parseInt(el.id.split('-')[1]) - 1;
+                el.querySelector('.stage-icon').innerText = icons[idx];
+            });
+
+            for (let stage of stages) {
+                let stageEl = document.getElementById(`stage-${stage.id}`);
+                stageEl.classList.add('active');
+                
+                logs.innerHTML += `<div class="terminal-line cmd">==> Running: ${stage.name}</div>`;
+                logs.scrollTop = logs.scrollHeight;
+                
+                for(let logLine of stage.logs) {
+                    await new Promise(r => setTimeout(r, stage.duration / stage.logs.length));
+                    logs.innerHTML += `<div class="terminal-line">${logLine}</div>`;
+                    logs.scrollTop = logs.scrollHeight;
+                }
+                
+                stageEl.classList.remove('active');
+                stageEl.classList.add('completed');
+                stageEl.querySelector('.stage-duration').innerText = `${(stage.duration/1000).toFixed(1)}s`;
+                stageEl.querySelector('.stage-icon').innerText = '✓';
+                
+                logs.innerHTML += `<div class="terminal-line success">✓ ${stage.name} completed</div><br>`;
+                logs.scrollTop = logs.scrollHeight;
+            }
+
+            clearInterval(timerInt);
+            btn.disabled = false;
+            btn.innerHTML = '▶ Run Pipeline';
+            logs.innerHTML += `<div class="terminal-line success" style="font-weight:bold;">Pipeline completed successfully in ${timeEl.innerText}</div>`;
+            logs.scrollTop = logs.scrollHeight;
+        }
+
+        // --- Tab 2: Build ---
+        async function runBuild() {
+            const btn = document.getElementById('run-build-btn');
+            if(btn.disabled) return;
+            btn.disabled = true;
+            
+            document.getElementById('build-stats').classList.remove('show');
+            const logs = document.getElementById('build-logs');
+            logs.innerHTML = '';
+            const progress = document.getElementById('build-progress');
+            progress.style.width = '0%';
+            
+            document.querySelectorAll('.code-line').forEach(el => el.classList.remove('active'));
+
+            const steps = [
+                { id: 'df-1', logs: ['Step 1/12 : FROM node:20-alpine', ' ---> Pulling from library/node... done', ' ---> 8a7b6c5d4e3f'] },
+                { id: 'df-2', logs: ['Step 2/12 : WORKDIR /app', ' ---> Running in a3b2c1d4e5f6', ' ---> Removing intermediate container a3b2c1d4e5f6', ' ---> 1b2c3d4e5f6a'] },
+                { id: 'df-3', logs: ['Step 3/12 : COPY package*.json ./', ' ---> Using cache', ' ---> 2c3d4e5f6a7b', ' ---> 2.1 MB'] },
+                { id: 'df-4', logs: ['Step 4/12 : RUN npm ci --production', ' ---> Running in 3d4e5f6a7b8c', ' ---> Installing 847 packages...', ' ---> ✓ Done in 12.3s', ' ---> 4e5f6a7b8c9d'] },
+                { id: 'df-5', logs: ['Step 5/12 : COPY src/ ./src/', ' ---> 5f6a7b8c9d0e'] },
+                { id: 'df-6', logs: ['Step 6/12 : EXPOSE 3000', ' ---> Running in 6a7b8c9d0e1f', ' ---> 7b8c9d0e1f2a'] },
+                { id: 'df-7', logs: ['Step 7/12 : USER node', ' ---> Running in 8c9d0e1f2a3b', ' ---> 9d0e1f2a3b4c'] },
+                { id: 'df-8', logs: ['Step 12/12 : CMD ["node", "src/server.js"]', ' ---> Running in 0e1f2a3b4c5d', ' ---> a1b2c3d4e5f6', 'Successfully built abc123def456', 'Successfully tagged ghcr.io/lakshaywalia666/legacyops-backend:latest'] },
+            ];
+
+            for (let i=0; i<steps.length; i++) {
+                const step = steps[i];
+                document.querySelectorAll('.code-line').forEach(el => el.classList.remove('active'));
+                document.getElementById(step.id).classList.add('active');
+                
+                for(let line of step.logs) {
+                    let className = line.startsWith('Successfully') ? 'success' : '';
+                    logs.innerHTML += `<div class="terminal-line ${className}">${line}</div>`;
+                    logs.scrollTop = logs.scrollHeight;
+                    await new Promise(r => setTimeout(r, 100 + Math.random() * 200));
+                }
+                
+                progress.style.width = `${((i+1)/steps.length)*100}%`;
+            }
+            
+            document.querySelectorAll('.code-line').forEach(el => el.classList.remove('active'));
+            setTimeout(() => {
+                document.getElementById('build-stats').classList.add('show');
+                btn.disabled = false;
+            }, 500);
+        }
+
+        // --- Tab 4: Health ---
+        async function sendProbe() {
+            const btn = document.getElementById('probe-btn');
+            if(btn.disabled) return;
+            
+            const url = document.getElementById('probe-url').value;
+            const method = document.getElementById('probe-method').value;
+            const scenario = document.getElementById('probe-scenario').value;
+            
+            const statusEl = document.getElementById('probe-status');
+            const timeEl = document.getElementById('probe-time');
+            const typeEl = document.getElementById('probe-type');
+            const bodyEl = document.getElementById('probe-body');
+            
+            btn.disabled = true;
+            statusEl.className = 'status-badge status-wait';
+            statusEl.innerText = 'WAIT...';
+            bodyEl.innerText = 'Request in flight...';
+            timeEl.innerText = '-';
+            typeEl.innerText = '-';
+            
+            let delay, status, statusText, bodyStr, timeMs;
+            
+            if (scenario === 'healthy') {
+                delay = 100 + Math.random() * 150;
+                status = 200;
+                statusText = '200 OK';
+                bodyStr = JSON.stringify({ status: 'UP', version: '2.4.1', uptime: '14d 5h 22m', activeConnections: Math.floor(Math.random()*1000) }, null, 2);
+            } else if (scenario === 'degraded') {
+                delay = 2000 + Math.random() * 1000;
+                status = 200;
+                statusText = '200 OK (Slow)';
+                bodyStr = JSON.stringify({ status: 'DEGRADED', reason: 'High CPU Load', version: '2.4.1' }, null, 2);
+            } else {
+                delay = 500 + Math.random() * 500;
+                status = 503;
+                statusText = '503 Service Unavailable';
+                bodyStr = JSON.stringify({ error: 'Service Unavailable', message: 'Upstream connection timeout' }, null, 2);
+            }
+            
+            await new Promise(r => setTimeout(r, delay));
+            timeMs = Math.floor(delay);
+            
+            statusEl.className = `status-badge ${status === 200 ? 'status-200' : 'status-503'}`;
+            statusEl.innerText = statusText;
+            timeEl.innerText = `${timeMs} ms`;
+            typeEl.innerText = 'application/json';
+            bodyEl.innerText = bodyStr;
+            
+            // Add to history
+            const tbody = document.querySelector('#history-table tbody');
+            const row = document.createElement('tr');
+            const now = new Date();
+            row.innerHTML = `
+                <td>${now.getHours().toString().padStart(2,'0')}:${now.getMinutes().toString().padStart(2,'0')}:${now.getSeconds().toString().padStart(2,'0')}</td>
+                <td><span class="tag">${method}</span></td>
+                <td>${url}</td>
+                <td><span style="color: ${status === 200 ? 'var(--emerald)' : '#ef4444'}">${status}</span></td>
+                <td>${timeMs}ms</td>
+            `;
+            tbody.insertBefore(row, tbody.firstChild);
+            if(tbody.children.length > 5) tbody.removeChild(tbody.lastChild);
+            
+            btn.disabled = false;
+        }
+    </script>
+</body>
+</html>

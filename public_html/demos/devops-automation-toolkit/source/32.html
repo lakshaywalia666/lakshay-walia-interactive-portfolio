@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><title>github-actions/67-deploy-kubernetes.yml</title><style>body{background:#101416;color:#e5e7eb;padding:30px;font:14px/1.7 monospace}pre{white-space:pre-wrap}</style><h1>github-actions/67-deploy-kubernetes.yml</h1><pre>name: Deploy Kubernetes
+on:
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/setup-kubectl@v4
+      - run: kubectl apply -f k8s/
+</pre>

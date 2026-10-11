@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><title>github-actions/66-deploy-docker-compose.yml</title><style>body{background:#101416;color:#e5e7eb;padding:30px;font:14px/1.7 monospace}pre{white-space:pre-wrap}</style><h1>github-actions/66-deploy-docker-compose.yml</h1><pre>name: Deploy Docker Compose
+on:
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy compose files
+        run: echo &quot;Add rsync/scp deployment here&quot;
+</pre>

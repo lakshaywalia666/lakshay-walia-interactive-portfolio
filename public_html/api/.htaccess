@@ -1,0 +1,9 @@
+Options -Indexes
+
+<FilesMatch "^contact-config(\.example)?\.php$">
+  Require all denied
+</FilesMatch>
+
+<FilesMatch "\.(?:log|ini|sql|bak)$">
+  Require all denied
+</FilesMatch>

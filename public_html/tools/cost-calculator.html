@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="/js/site-preferences.js?v=20261011-1"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lakshay Walia | Cloud Cost vs. Reliability Architecture Calculator</title>
+    <meta name="description" content="An interactive engineering estimator for exploring how traffic, uptime, hosting, database, and backup choices affect cloud cost and reliability.">
+    <link rel="canonical" href="https://lakshaywalia.com/tools/cost-calculator.html">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #04060a;
+            --surface: #0b111c;
+            --surface-light: #162032;
+            --cyan: #00f0ff;
+            --emerald: #10b981;
+            --amber: #f59e0b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #1e293b;
+            --glow: rgba(0, 240, 255, 0.15);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+        
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navbar */
+        nav {
+            padding: 1.5rem 2rem;
+            background: rgba(11, 17, 28, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover { color: var(--cyan); }
+
+        .container {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        /* Header */
+        header { text-align: center; margin-bottom: 3rem; grid-column: 1 / -1; }
+        header h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(to right, var(--cyan), var(--emerald));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+        header p { color: var(--text-muted); font-size: 1.1rem; }
+
+        /* Left Panel - Inputs */
+        .panel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .input-group { margin-bottom: 2rem; }
+        .input-group label.group-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--cyan);
+            font-size: 1.1rem;
+        }
+
+        /* Slider */
+        input[type=range] {
+            width: 100%;
+            margin-bottom: 0.5rem;
+            accent-color: var(--cyan);
+        }
+        .slider-value { text-align: right; font-weight: 600; color: var(--amber); }
+
+        /* Radio Options */
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: var(--surface-light);
+        }
+
+        .option-label:hover { border-color: var(--cyan); }
+        
+        input[type="radio"] { margin-right: 1rem; accent-color: var(--cyan); width: 1.2rem; height: 1.2rem; }
+        input[type="radio"]:checked + .option-text { color: var(--cyan); font-weight: 600; }
+        input[type="radio"]:checked ~ .option-label { border-color: var(--cyan); box-shadow: 0 0 10px var(--glow); }
+
+        /* Right Panel - Output */
+        .output-panel {
+            background: linear-gradient(145deg, var(--surface), #080c14);
+            border: 1px solid var(--border);
+            position: sticky;
+            top: 6rem;
+            height: fit-content;
+        }
+
+        .tier-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--emerald);
+            border: 1px solid var(--emerald);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .cost-display {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: baseline;
+            gap: 0.5rem;
+        }
+        
+        .cost-display span { font-size: 1.2rem; color: var(--text-muted); font-weight: 400; }
+
+        .breakdown {
+            margin: 1.5rem 0;
+            padding: 1.5rem;
+            background: rgba(0,0,0,0.2);
+            border-radius: 8px;
+        }
+
+        .breakdown-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            color: var(--text-muted);
+        }
+
+        .rationale { margin-bottom: 2rem; }
+        .rationale h4 { color: var(--amber); margin-bottom: 1rem; font-size: 1.1rem; }
+        .rationale ul { list-style: none; padding-left: 0; }
+        .rationale li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.75rem;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+        .rationale li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--cyan);
+        }
+
+        .topology {
+            margin: 2rem 0;
+            padding: 2rem;
+            background: var(--surface-light);
+            border-radius: 8px;
+            text-align: center;
+            border: 1px dashed var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .topology-node {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: var(--surface);
+            border: 1px solid var(--cyan);
+            border-radius: 8px;
+            color: var(--cyan);
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin: 0.5rem;
+            box-shadow: 0 0 15px var(--glow);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 10px var(--glow); }
+            50% { box-shadow: 0 0 20px rgba(0, 240, 255, 0.4); }
+            100% { box-shadow: 0 0 10px var(--glow); }
+        }
+
+        .btn-cta {
+            display: block;
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--cyan), #0077ff);
+            color: #fff;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px var(--glow);
+        }
+
+        @media (max-width: 900px) {
+            .container { grid-template-columns: 1fr; }
+            .output-panel { position: static; }
+        }
+    </style>
+    <link rel="stylesheet" href="/css/glass-labs.css?v=20260730-4">
+    <link rel="stylesheet" href="/css/site-unified.css?v=20260806-2">
+  <link rel="stylesheet" href="/css/future.css?v=20261011-1">
+</head>
+<body>
+    <nav>
+        <a href="../index.html">← Back to Portfolio</a>
+        <div style="font-size: 0.9rem; color: var(--text-muted);">Cloud Architecture Calculator</div>
+    </nav>
+
+    <div class="container">
+        <header>
+            <h1>Cloud Architecture & Cost Calculator</h1>
+            <p>Design your ideal infrastructure and instantly estimate costs & reliability.</p>
+        </header>
+
+        <!-- Left Panel: Inputs -->
+        <div class="panel">
+            <div class="input-group">
+                <label class="group-label" for="traffic">Expected Daily Traffic / Requests</label>
+                <input type="range" id="traffic" min="1000" max="10000000" step="10000" value="100000" oninput="updateCalculator()">
+                <div class="slider-value" id="trafficVal">100,000 req/day</div>
+            </div>
+
+            <div class="input-group">
+                <label class="group-label">Required Uptime SLA Target</label>
+                <div class="options-grid">
+                    <label class="option-label">
+                        <input type="radio" name="sla" value="99.0" checked onchange="updateCalculator()">
+                        <span class="option-text">99.0% Basic (Tolerates brief downtime)</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="sla" value="99.9" onchange="updateCalculator()">
+                        <span class="option-text">99.9% Professional (Business Standard)</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="sla" value="99.99" onchange="updateCalculator()">
+                        <span class="option-text">99.99% Enterprise Mission-Critical</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label class="group-label">Hosting Preference</label>
+                <div class="options-grid">
+                    <label class="option-label">
+                        <input type="radio" name="hosting" value="aws" checked onchange="updateCalculator()">
+                        <span class="option-text">AWS Cloud (Scalable, Enterprise)</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="hosting" value="vps" onchange="updateCalculator()">
+                        <span class="option-text">Hostinger Business VPS (Cost-Effective)</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="hosting" value="k3s" onchange="updateCalculator()">
+                        <span class="option-text">Hybrid Self-Hosted K3s (Control & Performance)</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label class="group-label">Database & Caching</label>
+                <div class="options-grid">
+                    <label class="option-label">
+                        <input type="radio" name="db" value="sqlite" checked onchange="updateCalculator()">
+                        <span class="option-text">SQLite (Simplicity, Low traffic)</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="db" value="pg" onchange="updateCalculator()">
+                        <span class="option-text">Single PostgreSQL</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="db" value="ha" onchange="updateCalculator()">
+                        <span class="option-text">HA Multi-AZ PostgreSQL + Redis Cluster</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label class="group-label">Backup & Disaster Recovery</label>
+                <div class="options-grid">
+                    <label class="option-label">
+                        <input type="radio" name="backup" value="local" checked onchange="updateCalculator()">
+                        <span class="option-text">Daily local backups</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="backup" value="s3" onchange="updateCalculator()">
+                        <span class="option-text">30-day automated S3</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="backup" value="immutable" onchange="updateCalculator()">
+                        <span class="option-text">1-year immutable multi-region S3</span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Panel: Output -->
+        <div class="panel output-panel">
+            <div class="tier-badge" id="tierBadge">Tier 1: Minimalist Setup</div>
+            
+            <div class="cost-display">
+                <span style="color:var(--text-main)">$</span><span id="totalCost" style="color:var(--text-main); font-size: 3rem;">35</span> 
+                <span id="hostingLabel">/ mo on AWS</span>
+            </div>
+
+            <div class="breakdown">
+                <div class="breakdown-item"><span>Compute</span><span id="costCompute">$15</span></div>
+                <div class="breakdown-item"><span>Database</span><span id="costDb">$10</span></div>
+                <div class="breakdown-item"><span>Bandwidth</span><span id="costBw">$5</span></div>
+                <div class="breakdown-item"><span>Storage & Backups</span><span id="costStorage">$5</span></div>
+            </div>
+
+            <div class="topology" id="topologyVisual">
+                <div class="topology-node">Load Balancer</div><br>
+                <div class="topology-node" style="border-color: var(--emerald); color: var(--emerald);">App Node</div>
+                <div class="topology-node" style="border-color: var(--amber); color: var(--amber);">SQLite DB</div>
+            </div>
+
+            <div class="rationale">
+                <h4>Why Lakshay Would Build It This Way:</h4>
+                <ul id="rationaleList">
+                    <li>Cost-efficient for starting out.</li>
+                    <li>Simple to manage and deploy.</li>
+                    <li>Easily containerized for future scaling.</li>
+                </ul>
+            </div>
+
+            <a href="/#contact" class="btn-cta">💎 Book Consultation for This Architecture</a>
+        </div>
+    </div>
+
+    <script>
+        function updateCalculator() {
+            // Get inputs
+            const traffic = parseInt(document.getElementById('traffic').value);
+            document.getElementById('trafficVal').innerText = traffic.toLocaleString() + ' req/day';
+            
+            const sla = document.querySelector('input[name="sla"]:checked').value;
+            const hosting = document.querySelector('input[name="hosting"]:checked').value;
+            const db = document.querySelector('input[name="db"]:checked').value;
+            const backup = document.querySelector('input[name="backup"]:checked').value;
+
+            // Base pricing logic (simulated for demo purposes)
+            let computeBase = 0, dbBase = 0, bwBase = 0, storageBase = 0;
+            let hostName = "AWS";
+
+            // Hosting logic
+            if (hosting === 'aws') { computeBase = 20; hostName = "AWS"; }
+            else if (hosting === 'vps') { computeBase = 10; hostName = "Hostinger VPS"; }
+            else if (hosting === 'k3s') { computeBase = 40; hostName = "Hybrid K3s"; }
+
+            // Traffic scaling
+            const trafficMultiplier = Math.max(1, traffic / 500000);
+            computeBase *= trafficMultiplier;
+            bwBase = (traffic / 100000) * (hosting === 'aws' ? 2 : 0.5);
+
+            // SLA logic
+            if (sla === '99.9') computeBase *= 2; 
+            else if (sla === '99.99') computeBase *= 3; 
+
+            // DB logic
+            if (db === 'sqlite') dbBase = 0;
+            else if (db === 'pg') dbBase = 30;
+            else if (db === 'ha') dbBase = 120;
+
+            // Backup logic
+            if (backup === 'local') storageBase = 5;
+            else if (backup === 's3') storageBase = 15;
+            else if (backup === 'immutable') storageBase = 50;
+
+            // Total
+            const total = computeBase + dbBase + bwBase + storageBase;
+
+            // Update UI
+            document.getElementById('totalCost').innerText = Math.round(total).toLocaleString();
+            document.getElementById('hostingLabel').innerText = '/ mo on ' + hostName;
+            
+            document.getElementById('costCompute').innerText = '$' + Math.round(computeBase).toLocaleString();
+            document.getElementById('costDb').innerText = '$' + Math.round(dbBase).toLocaleString();
+            document.getElementById('costBw').innerText = '$' + Math.round(bwBase).toLocaleString();
+            document.getElementById('costStorage').innerText = '$' + Math.round(storageBase).toLocaleString();
+
+            // Tier & Rationale
+            let tier = "Tier 1: Minimalist Setup";
+            let rationale = [];
+            let topologyHtml = '';
+
+            if (sla === '99.99' || db === 'ha') {
+                tier = "Tier 3: High-Availability Self-Healing Kubernetes Cluster";
+                rationale = [
+                    "Zero downtime deployments and automatic self-healing.",
+                    "Multi-AZ redundancy protects against data center outages.",
+                    "Enterprise-grade performance handling massive spikes in traffic.",
+                    "Immutable backups prevent ransomware and accidental deletions."
+                ];
+                topologyHtml = `
+                    <div class="topology-node">Global Anycast LB</div><br>
+                    <div class="topology-node" style="border-color: var(--emerald); color: var(--emerald);">K8s Node 1</div>
+                    <div class="topology-node" style="border-color: var(--emerald); color: var(--emerald);">K8s Node 2</div><br>
+                    <div class="topology-node" style="border-color: var(--amber); color: var(--amber);">PgSQL Master</div>
+                    <div class="topology-node" style="border-color: var(--amber); color: var(--amber);">PgSQL Replica</div>
+                `;
+            } else if (sla === '99.9' || traffic > 1000000 || db === 'pg') {
+                tier = "Tier 2: Scalable Load-Balanced Architecture";
+                rationale = [
+                    "Separation of concerns (App and DB on different instances).",
+                    "Load balancing allows for horizontal scaling during traffic peaks.",
+                    "Automated daily snapshots ensure data integrity.",
+                    "Optimal balance between cost and professional reliability."
+                ];
+                topologyHtml = `
+                    <div class="topology-node">Load Balancer</div><br>
+                    <div class="topology-node" style="border-color: var(--emerald); color: var(--emerald);">App Instance A</div>
+                    <div class="topology-node" style="border-color: var(--emerald); color: var(--emerald);">App Instance B</div><br>
+                    <div class="topology-node" style="border-color: var(--amber); color: var(--amber);">Managed DB</div>
+                `;
+            } else {
+                tier = "Tier 1: Cost-Optimized Monolith";
+                rationale = [
+                    "Maximum cost savings for early-stage products.",
+                    "Simplified deployment pipeline with minimal moving parts.",
+                    "Local backups are sufficient for non-critical data.",
+                    "Architecture can easily be migrated to Tier 2 when growth demands it."
+                ];
+                topologyHtml = `
+                    <div class="topology-node">DNS / Proxy</div><br>
+                    <div class="topology-node" style="border-color: var(--emerald); color: var(--emerald);">Monolith App</div><br>
+                    <div class="topology-node" style="border-color: var(--amber); color: var(--amber);">Local DB/Storage</div>
+                `;
+            }
+
+            document.getElementById('tierBadge').innerText = tier;
+            document.getElementById('rationaleList').innerHTML = rationale.map(r => `<li>${r}</li>`).join('');
+            document.getElementById('topologyVisual').innerHTML = topologyHtml;
+        }
+
+        // Initialize
+        updateCalculator();
+    </script>
+</body>
+</html>

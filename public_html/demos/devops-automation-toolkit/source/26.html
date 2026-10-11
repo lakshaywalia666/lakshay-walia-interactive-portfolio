@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><title>github-actions/61-ci-node-app.yml</title><style>body{background:#101416;color:#e5e7eb;padding:30px;font:14px/1.7 monospace}pre{white-space:pre-wrap}</style><h1>github-actions/61-ci-node-app.yml</h1><pre>name: CI Node App
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm test --if-present
+      - run: npm run build --if-present
+</pre>

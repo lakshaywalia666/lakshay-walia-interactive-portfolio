@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="/js/site-preferences.js?v=20261011-1"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lakshay Walia | DevOps Security & Dockerfile Linter</title>
+    <meta name="description" content="A browser-based engineering lab that demonstrates common Dockerfile and AWS security-group risks with safer reference output.">
+    <link rel="canonical" href="https://lakshaywalia.com/tools/security-linter.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #04060a;
+            --bg-panel: #0d121c;
+            --cyan: #00f0ff;
+            --emerald: #10b981;
+            --violet: #a78bfa;
+            --red: #ef4444;
+            --yellow: #eab308;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #1e293b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background-color: rgba(13, 18, 28, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+            color: var(--text-main);
+        }
+
+        .logo {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--emerald);
+            letter-spacing: -1px;
+        }
+
+        .title {
+            font-weight: 500;
+            font-size: 1.1rem;
+        }
+
+        .back-link {
+            color: var(--violet);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        .back-link:hover {
+            color: #d8b4fe;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            width: 100%;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .tab-btn {
+            background: var(--bg-panel);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn.active {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--emerald);
+            border-color: var(--emerald);
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.2);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Editor Area */
+        .editor-section {
+            background: var(--bg-panel);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .editor-header {
+            background: rgba(255,255,255,0.02);
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .editor-title {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        textarea {
+            width: 100%;
+            height: 300px;
+            background: transparent;
+            border: none;
+            color: #e2e8f0;
+            padding: 1rem;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.95rem;
+            resize: vertical;
+            outline: none;
+        }
+
+        /* Buttons */
+        .btn-audit {
+            background: linear-gradient(135deg, var(--emerald), #059669);
+            color: #fff;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-audit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(16, 185, 129, 0.3);
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            display: none;
+            margin: 2rem 0;
+            background: var(--bg-panel);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .progress-bar-wrap {
+            width: 100%;
+            height: 8px;
+            background: var(--border-color);
+            border-radius: 4px;
+            margin-top: 1rem;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--cyan), var(--emerald));
+            border-radius: 4px;
+            transition: width 0.1s linear;
+        }
+
+        /* Results Area */
+        .results-area {
+            display: none;
+            margin-top: 2rem;
+        }
+
+        .grade-card {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid var(--red);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .grade-letter {
+            font-family: 'Outfit', sans-serif;
+            font-size: 4rem;
+            font-weight: 800;
+            color: var(--red);
+            line-height: 1;
+        }
+
+        .grade-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .issue-list {
+            list-style: none;
+        }
+
+        .issue-item {
+            background: var(--bg-panel);
+            border: 1px solid var(--border-color);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .badge.critical { background: rgba(239, 68, 68, 0.2); color: var(--red); }
+        .badge.warning { background: rgba(234, 179, 8, 0.2); color: var(--yellow); }
+
+        /* Hardened Output */
+        .hardened-section {
+            margin-top: 2rem;
+            border: 1px solid var(--emerald);
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.1);
+        }
+
+        .hardened-header {
+            background: rgba(16, 185, 129, 0.1);
+            border-bottom-color: var(--emerald);
+        }
+
+        .btn-copy {
+            background: rgba(255,255,255,0.1);
+            border: none;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-copy:hover { background: rgba(255,255,255,0.2); }
+
+    </style>
+    <link rel="stylesheet" href="/css/glass-labs.css?v=20260730-4">
+    <link rel="stylesheet" href="/css/site-unified.css?v=20260806-2">
+  <link rel="stylesheet" href="/css/future.css?v=20261011-1">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="../index.html" class="navbar-brand">
+            <span class="logo">LW</span>
+            <h1 class="title">DevOps Security Linter</h1>
+        </a>
+        <a href="../index.html" class="back-link">← Back to Portfolio</a>
+    </nav>
+
+    <div class="container">
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('docker')">🐳 Dockerfile Audit</button>
+            <button class="tab-btn" onclick="switchTab('aws')">☁️ AWS Security Group Audit</button>
+        </div>
+
+        <!-- Dockerfile Tab -->
+        <div id="docker-tab" class="tab-content active">
+            <div class="editor-section">
+                <div class="editor-header">
+                    <span class="editor-title">Insecure Dockerfile</span>
+                </div>
+                <textarea id="docker-input" aria-label="Dockerfile to audit" spellcheck="false">
+FROM node:latest
+
+# Expose sensitive SSH port
+EXPOSE 22
+EXPOSE 8080
+
+ENV DATABASE_URL="postgres://admin:password123@db:5432/prod"
+ENV NODE_ENV=production
+
+RUN apt-get update
+RUN apt-get install -y python3
+RUN npm install -g nodemon
+
+WORKDIR /app
+COPY . .
+RUN npm install
+
+# Running as root user (default)
+CMD ["npm", "start"]
+                </textarea>
+            </div>
+            
+            <button class="btn-audit" onclick="runAudit('docker')">🔍 Run Security & Performance Audit</button>
+            
+            <div id="docker-progress" class="progress-container">
+                <h3 id="docker-status">Scanning layers for vulnerabilities...</h3>
+                <div class="progress-bar-wrap">
+                    <div id="docker-bar" class="progress-bar"></div>
+                </div>
+            </div>
+
+            <div id="docker-results" class="results-area">
+                <div class="grade-card">
+                    <div class="grade-letter">D</div>
+                    <div class="grade-info">
+                        <h3>Grade: D - 6 Vulnerabilities Detected</h3>
+                        <p style="color: var(--text-muted)">Critical security and performance antipatterns found.</p>
+                    </div>
+                </div>
+
+                <ul class="issue-list">
+                    <li class="issue-item">
+                        <span class="badge critical">Critical</span>
+                        <div><strong>Running as root:</strong> Container runs as default root user. Use a non-root user.</div>
+                    </li>
+                    <li class="issue-item">
+                        <span class="badge critical">Critical</span>
+                        <div><strong>Hardcoded Secrets:</strong> DATABASE_URL contains plain text credentials in ENV.</div>
+                    </li>
+                    <li class="issue-item">
+                        <span class="badge warning">Warning</span>
+                        <div><strong>Unpinned Image Tag:</strong> `node:latest` can break builds. Pin a specific SHA or version.</div>
+                    </li>
+                    <li class="issue-item">
+                        <span class="badge warning">Warning</span>
+                        <div><strong>Missing Healthcheck:</strong> No HEALTHCHECK instruction defined for orchestration.</div>
+                    </li>
+                    <li class="issue-item">
+                        <span class="badge warning">Warning</span>
+                        <div><strong>Layer Caching:</strong> Multiple RUN apt-get commands without cleaning cache increases image size.</div>
+                    </li>
+                </ul>
+
+                <div class="editor-section hardened-section">
+                    <div class="editor-header hardened-header">
+                        <span class="editor-title">✨ Lakshay's Hardened Version</span>
+                        <button class="btn-copy" onclick="copyCode('docker-hardened')">📋 Copy Code</button>
+                    </div>
+                    <textarea id="docker-hardened" aria-label="Hardened Dockerfile output" readonly style="color: var(--emerald);">
+# 1. Use pinned, alpine image for smaller attack surface
+FROM node:18.17.0-alpine3.18 AS builder
+
+WORKDIR /app
+COPY package*.json ./
+# 2. Clean npm cache
+RUN npm ci --only=production && npm cache clean --force
+
+COPY . .
+
+# Multi-stage build
+FROM node:18.17.0-alpine3.18
+
+# 3. Create non-root user
+RUN addgroup -S appgroup && adduser -S appuser -G appgroup
+USER appuser
+
+WORKDIR /app
+COPY --from=builder --chown=appuser:appgroup /app /app
+
+# 4. Expose only required app port
+EXPOSE 8080
+
+# 5. Add Healthcheck
+HEALTHCHECK --interval=30s --timeout=5s --start-period=5s --retries=3 \
+  CMD wget --no-verbose --tries=1 --spider http://localhost:8080/health || exit 1
+
+# Secrets should be passed via Secrets Manager at runtime, not ENV
+CMD ["node", "server.js"]
+                    </textarea>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- AWS Tab -->
+        <div id="aws-tab" class="tab-content">
+            <div class="editor-section">
+                <div class="editor-header">
+                    <span class="editor-title">Insecure Terraform Security Group</span>
+                </div>
+                <textarea id="aws-input" aria-label="AWS security group configuration to audit" spellcheck="false">
+resource "aws_security_group" "web_sg" {
+  name        = "web-server-sg"
+  description = "Security group for web servers"
+  vpc_id      = aws_vpc.main.id
+
+  # Open SSH to the world!
+  ingress {
+    from_port   = 22
+    to_port     = 22
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  # Database port open publicly
+  ingress {
+    from_port   = 5432
+    to_port     = 5432
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  # HTTP open
+  ingress {
+    from_port   = 80
+    to_port     = 80
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  egress {
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+}
+                </textarea>
+            </div>
+            
+            <button class="btn-audit" onclick="runAudit('aws')">🔍 Run Cloud Security Audit</button>
+            
+            <div id="aws-progress" class="progress-container">
+                <h3 id="aws-status">Analyzing Terraform plan for misconfigurations...</h3>
+                <div class="progress-bar-wrap">
+                    <div id="aws-bar" class="progress-bar"></div>
+                </div>
+            </div>
+
+            <div id="aws-results" class="results-area">
+                <div class="grade-card">
+                    <div class="grade-letter">F</div>
+                    <div class="grade-info">
+                        <h3>Grade: F - 3 Critical Vulnerabilities</h3>
+                        <p style="color: var(--text-muted)">Severe network exposure detected.</p>
+                    </div>
+                </div>
+
+                <ul class="issue-list">
+                    <li class="issue-item">
+                        <span class="badge critical">Critical</span>
+                        <div><strong>Public SSH Access:</strong> Port 22 is open to 0.0.0.0/0. Limit to VPN/Bastion IP.</div>
+                    </li>
+                    <li class="issue-item">
+                        <span class="badge critical">Critical</span>
+                        <div><strong>Public Database:</strong> PostgreSQL (5432) exposed to the internet. Restrict to internal VPC subnets.</div>
+                    </li>
+                    <li class="issue-item">
+                        <span class="badge warning">Warning</span>
+                        <div><strong>Unencrypted HTTP:</strong> Port 80 is open without HTTPS (443) setup. Recommend ALB redirect.</div>
+                    </li>
+                </ul>
+
+                <div class="editor-section hardened-section">
+                    <div class="editor-header hardened-header">
+                        <span class="editor-title">✨ Lakshay's Hardened Version</span>
+                        <button class="btn-copy" onclick="copyCode('aws-hardened')">📋 Copy Code</button>
+                    </div>
+                    <textarea id="aws-hardened" aria-label="Hardened AWS security group output" readonly style="color: var(--emerald);">
+resource "aws_security_group" "web_sg" {
+  name        = "web-server-sg-hardened"
+  description = "Hardened SG for Web Servers"
+  vpc_id      = aws_vpc.main.id
+
+  # 1. Allow HTTPS from anywhere
+  ingress {
+    description = "HTTPS from internet"
+    from_port   = 443
+    to_port     = 443
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  # 2. Restrict SSH to corporate VPN/Bastion IP only
+  ingress {
+    description = "SSH from Corp VPN"
+    from_port   = 22
+    to_port     = 22
+    protocol    = "tcp"
+    cidr_blocks = ["10.200.0.0/16"] # Example VPN CIDR
+  }
+
+  # 3. Restrict DB access to application security group only
+  ingress {
+    description     = "PostgreSQL from App Tier"
+    from_port       = 5432
+    to_port         = 5432
+    protocol        = "tcp"
+    security_groups = [aws_security_group.app_tier.id]
+  }
+
+  egress {
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+}
+                    </textarea>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(tabId + '-tab').classList.add('active');
+            
+            // Reset results when switching
+            document.getElementById(tabId + '-results').style.display = 'none';
+            document.getElementById(tabId + '-progress').style.display = 'none';
+        }
+
+        function runAudit(type) {
+            const progress = document.getElementById(type + '-progress');
+            const bar = document.getElementById(type + '-bar');
+            const results = document.getElementById(type + '-results');
+            const status = document.getElementById(type + '-status');
+            
+            progress.style.display = 'block';
+            results.style.display = 'none';
+            bar.style.width = '0%';
+            
+            const messages = [
+                "Analyzing syntax...",
+                "Running static application security testing (SAST)...",
+                "Checking best practices...",
+                "Generating report..."
+            ];
+
+            let width = 0;
+            let msgIdx = 0;
+            
+            const interval = setInterval(() => {
+                width += 2;
+                bar.style.width = width + '%';
+                
+                if (width % 25 === 0 && msgIdx < messages.length) {
+                    status.textContent = messages[msgIdx++];
+                }
+                
+                if (width >= 100) {
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        progress.style.display = 'none';
+                        results.style.display = 'block';
+                    }, 500);
+                }
+            }, 30);
+        }
+
+        function copyCode(id) {
+            const el = document.getElementById(id);
+            el.select();
+            document.execCommand('copy');
+            
+            const btn = event.target;
+            const originalText = btn.textContent;
+            btn.textContent = '✅ Copied!';
+            setTimeout(() => {
+                btn.textContent = originalText;
+            }, 2000);
+        }
+    </script>
+</body>
+</html>

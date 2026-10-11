@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <script src="/js/site-preferences.js?v=20261011-1"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Engineering Lab — Lakshay Walia</title>
+  <meta name="description" content="Interactive cloud, DevOps, reliability, and architecture experiments built by Lakshay Walia. Every item is clearly labeled as a simulation or engineering lab.">
+  <link rel="canonical" href="https://lakshaywalia.com/lab.html">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:title" content="Engineering Lab — Lakshay Walia">
+  <meta property="og:description" content="Interactive architecture, security, reliability, and deployment experiments.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lakshaywalia.com/lab.html">
+  <meta property="og:image" content="https://lakshaywalia.com/og.png">
+  <link rel="stylesheet" href="/css/styles.css?v=20260730-14">
+  <link rel="stylesheet" href="/css/site-unified.css?v=20260806-2">
+  <script defer src="/js/main.js?v=20261011-1"></script>
+  <link rel="stylesheet" href="/css/future.css?v=20261011-1">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header" data-site-header>
+    <div class="shell nav-shell">
+      <a class="brand" href="/" aria-label="Lakshay Walia home">
+        <span class="brand-mark" aria-hidden="true">LW</span>
+        <span class="brand-copy"><strong>Lakshay Walia</strong><small>Cloud, DevOps & AI Engineer</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation" data-menu-toggle><span></span><span></span><span></span></button>
+      <nav class="site-nav" id="site-nav" aria-label="Primary navigation" data-site-nav><a href="/#work">Work</a><a href="/projects.html">Projects</a><a href="/#about">About</a><a href="/writing/">Writing</a><a href="/lab.html" aria-current="page">Lab</a><a href="/#contact">Contact</a><a href="/resume.html">Résumé</a></nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="subpage-hero">
+      <div class="shell">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Engineering lab</span></nav>
+        <p class="section-kicker">Engineering lab</p>
+        <h1>Learn by operating the system.</h1>
+        <p>These are interactive simulations and browser-based utilities—not production monitoring or client environments. They demonstrate how I think about architecture, delivery, security, and failure recovery.</p>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="shell">
+        <div class="section-heading">
+          <div><p class="section-kicker">Utilities</p><h2>Tools with a practical job.</h2></div>
+          <p>Run a focused audit, compare architecture trade-offs, or generate a handover artifact.</p>
+        </div>
+        <div class="lab-grid">
+          <article class="lab-card">
+            <span>Interactive utility · Best on tablet or desktop</span>
+            <h2>Architecture Builder</h2>
+            <p>Arrange cloud components and inspect generated Docker Compose or Terraform scaffolding.</p>
+            <a class="button button-primary" href="/tools/architecture-builder.html">Open builder</a>
+          </article>
+          <article class="lab-card">
+            <span>Local browser audit</span>
+            <h2>Security Linter</h2>
+            <p>Review sample Dockerfile and AWS security-group configurations for common risks.</p>
+            <a class="button button-primary" href="/tools/security-linter.html">Run linter</a>
+          </article>
+          <article class="lab-card">
+            <span>Architecture estimator</span>
+            <h2>Cost & Reliability Calculator</h2>
+            <p>Explore how traffic, availability, hosting, data, and backup choices affect a reference design.</p>
+            <a class="button button-primary" href="/tools/cost-calculator.html">Open calculator</a>
+          </article>
+          <article class="lab-card">
+            <span>Incident-response simulation</span>
+            <h2>3:00 AM SRE Scenario</h2>
+            <p>Work through an on-call incident and compare speed, safety, and recovery decisions.</p>
+            <a class="button button-primary" href="/tools/sre-game.html">Start scenario</a>
+          </article>
+          <article class="lab-card">
+            <span>Discovery questionnaire</span>
+            <h2>Cloud Health Diagnostic</h2>
+            <p>Answer a short architecture questionnaire and receive a prioritized improvement summary.</p>
+            <a class="button button-primary" href="/tools/client-quiz.html">Start diagnostic</a>
+          </article>
+          <article class="lab-card">
+            <span>Sanitized document sample</span>
+            <h2>Operator Handover</h2>
+            <p>Browse a condensed handover report covering deployment, recovery, health checks, and sign-off.</p>
+            <a class="button button-primary" href="/tools/handover-report.html">View handover</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section page-section-alt">
+      <div class="shell">
+        <div class="section-heading">
+          <div><p class="section-kicker">Project demos</p><h2>Explore the working applications.</h2></div>
+          <p>Actual application previews use isolated sample data. Each project explains its verified scope and hosting needs.</p>
+        </div>
+        <div class="lab-grid">
+          <article class="lab-card"><span>Project collection</span><h2>All 21 projects</h2><p>Browse application screenshots, static interactive demos, source walkthroughs and private repository links.</p><a class="button button-primary" href="/projects.html">Browse projects</a></article>
+          <article class="lab-card"><span>Registry application</span><h2>FieldOps Form Platform</h2><p>Explore the recovered person registry and form-management application, combined from the two supplied parts.</p><a class="button button-secondary" href="/demo.html?project=fieldops-form-platform">Open preview</a></article>
+          <article class="lab-card"><span>Education management</span><h2>EduCenter Management Platform</h2><p>Review the actual student, course, batch and enrollment workflows connected to the application backend.</p><a class="button button-secondary" href="/demo.html?project=educenter-management-platform">Open preview</a></article>
+          <article class="lab-card"><span>CI/CD simulation</span><h2>RetailOps Delivery Lab</h2><p>Compare Compose, Kubernetes, and Helm release paths with simulated build and probe results.</p><a class="button button-secondary" href="/sample-code/legacyops-2026/demo/index.html">Open simulation</a></article>
+          <article class="lab-card"><span>Infrastructure lab</span><h2>AWS & Homelab</h2><p>Inspect infrastructure planning, bootstrap logic, cost assumptions, and readiness checklists.</p><a class="button button-secondary" href="/sample-code/aws-terraform-lab/demo/index.html">Open lab</a></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-bottom"><span>© <span data-year>2026</span> Lakshay Walia</span><a href="/#contact">Discuss a project →</a></div>
+  </footer>
+</body>
+</html>

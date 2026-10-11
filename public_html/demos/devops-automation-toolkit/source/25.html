@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><title>docker-compose/50-compose-local-dev-template/docker-compose.yml</title><style>body{background:#101416;color:#e5e7eb;padding:30px;font:14px/1.7 monospace}pre{white-space:pre-wrap}</style><h1>docker-compose/50-compose-local-dev-template/docker-compose.yml</h1><pre>services:
+  postgres:
+    image: postgres:16-alpine
+    ports: [&quot;5432:5432&quot;]
+    environment:
+      POSTGRES_DB: devdb
+      POSTGRES_USER: dev
+      POSTGRES_PASSWORD: ${DEMO_DB_PASSWORD:?Set DEMO_DB_PASSWORD}
+  redis:
+    image: redis:7-alpine
+    ports: [&quot;6379:6379&quot;]
+</pre>

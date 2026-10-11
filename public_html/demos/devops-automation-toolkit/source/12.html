@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><title>ansible/177-ansible-homelab-bootstrap.yml</title><style>body{background:#101416;color:#e5e7eb;padding:30px;font:14px/1.7 monospace}pre{white-space:pre-wrap}</style><h1>ansible/177-ansible-homelab-bootstrap.yml</h1><pre>- hosts: homelab
+  become: true
+  tasks:
+    - apt:
+        name: [git, curl, vim, htop]
+        update_cache: true
+        state: present
+    - debug:
+        msg: &quot;Continue with Docker, K3s, Argo CD, monitoring, Jenkins.&quot;
+</pre>

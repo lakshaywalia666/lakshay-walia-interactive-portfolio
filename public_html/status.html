@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <script src="/js/site-preferences.js?v=20261011-1"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Status UI Demo — Lakshay Walia Engineering Lab</title>
+  <meta name="description" content="A clearly labeled status-page interface demonstration showing how service health, verification, maintenance, and ownership can be communicated.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://lakshaywalia.com/status.html">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/styles.css?v=20260730-14">
+  <script defer src="/js/main.js?v=20261011-1"></script>
+  <style>
+    .demo-notice{margin-top:28px;padding:18px 20px;border:1px solid rgba(244,200,106,.36);border-radius:14px;background:rgba(244,200,106,.09);color:#f8dfa7;font-size:.9rem}
+    .status-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+    .status-card{padding:27px;border:1px solid var(--line-light);border-radius:20px;background:var(--paper-bright)}
+    .status-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+    .status-card h2{margin:0;font-size:1.25rem}.status-card p{margin:10px 0 0;color:var(--paper-muted-text);font-size:.88rem}
+    .status-pill{padding:5px 9px;border:1px solid rgba(13,126,87,.25);border-radius:999px;background:rgba(13,126,87,.08);color:#096346;font-size:.68rem;font-weight:800}
+    .uptime-demo{display:grid;grid-template-columns:repeat(30,1fr);gap:4px;margin-top:25px}.uptime-demo i{height:28px;border-radius:3px;background:#4eb98b}.uptime-demo i:nth-child(18){background:#e9b94f}
+    .status-legend{display:flex;gap:18px;margin-top:12px;color:#66727c;font-size:.7rem}.status-legend span{display:flex;align-items:center;gap:6px}.status-legend i{width:8px;height:8px;border-radius:2px;background:#4eb98b}.status-legend span:last-child i{background:#e9b94f}
+    .verification-list{display:grid;gap:12px;margin:0;padding:0;list-style:none}.verification-list li{display:grid;grid-template-columns:1fr auto;gap:20px;padding:16px 0;border-bottom:1px solid var(--line-light);font-size:.88rem}.verification-list small{display:block;color:#68747e}.verification-list strong{color:#096346}
+    @media(max-width:720px){.status-grid{grid-template-columns:1fr}.uptime-demo{gap:3px}.uptime-demo i{height:22px}}
+  </style>
+  <link rel="stylesheet" href="/css/glass-labs.css?v=20260730-4">
+  <link rel="stylesheet" href="/css/site-unified.css?v=20260806-2">
+  <link rel="stylesheet" href="/css/future.css?v=20261011-1">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header" data-site-header>
+    <div class="shell nav-shell">
+      <a class="brand" href="/" aria-label="Lakshay Walia home"><span class="brand-mark" aria-hidden="true">LW</span><span class="brand-copy"><strong>Lakshay Walia</strong><small>Cloud, DevOps & AI Engineer</small></span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation" data-menu-toggle><span></span><span></span><span></span></button>
+      <nav class="site-nav" id="site-nav" aria-label="Primary navigation" data-site-nav><a href="/#work">Work</a><a href="/projects.html">Projects</a><a href="/#about">About</a><a href="/writing/">Writing</a><a href="/lab.html">Lab</a><a href="/#contact">Contact</a><a href="/resume.html">Résumé</a></nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="subpage-hero">
+      <div class="shell">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/lab.html">Lab</a><span>/</span><span>Status UI demo</span></nav>
+        <p class="section-kicker">Interface demonstration</p>
+        <h1>Status communication without false certainty.</h1>
+        <p>This page demonstrates a status-page layout. It is not connected to production infrastructure and does not report live uptime.</p>
+        <div class="demo-notice"><strong>Demonstration data:</strong> all service states, checks, and history below are illustrative. A real implementation would be generated from monitored endpoints and show a verified “last checked” timestamp.</div>
+      </div>
+    </section>
+    <section class="page-section">
+      <div class="shell">
+        <div class="section-heading"><div><p class="section-kicker">Service groups</p><h2>A calm operational summary.</h2></div><p>Health labels should say what was checked, when it was checked, and who owns the next action.</p></div>
+        <div class="status-grid">
+          <article class="status-card"><div class="status-card-head"><div><h2>K3s cluster</h2><p>Control-plane and worker readiness demonstration.</p></div><span class="status-pill">Simulated healthy</span></div><div class="uptime-demo" aria-label="Illustrative 30-day status history"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="status-legend"><span><i></i>Example healthy day</span><span><i></i>Example maintenance</span></div></article>
+          <article class="status-card"><div class="status-card-head"><div><h2>Container platform</h2><p>Service health and dependency checks demonstration.</p></div><span class="status-pill">Simulated healthy</span></div><div class="uptime-demo" aria-label="Illustrative 30-day status history"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="status-legend"><span><i></i>Example healthy day</span><span><i></i>Example maintenance</span></div></article>
+          <article class="status-card"><div class="status-card-head"><div><h2>GitOps controller</h2><p>Reconciliation and application-health demonstration.</p></div><span class="status-pill">Simulated healthy</span></div><div class="uptime-demo" aria-label="Illustrative 30-day status history"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="status-legend"><span><i></i>Example healthy day</span><span><i></i>Example maintenance</span></div></article>
+          <article class="status-card"><div class="status-card-head"><div><h2>Public endpoints</h2><p>TLS, DNS, and HTTP response demonstration.</p></div><span class="status-pill">Simulated healthy</span></div><div class="uptime-demo" aria-label="Illustrative 30-day status history"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="status-legend"><span><i></i>Example healthy day</span><span><i></i>Example maintenance</span></div></article>
+        </div>
+      </div>
+    </section>
+    <section class="page-section page-section-alt">
+      <div class="shell case-intro-grid">
+        <article class="prose"><h2>What a real status page should include</h2><p>“Operational” without evidence is weak. A useful implementation should identify the monitored component, check type, last verified time, incident history, maintenance state, and owner.</p><p>For private systems, the public page may show only high-level service groups while detailed dashboards and logs remain access controlled.</p></article>
+        <aside class="fact-card"><h2>Example verification contract</h2><ul class="verification-list"><li><span>Public API<small>HTTPS GET /health</small></span><strong>200</strong></li><li><span>Readiness<small>Dependency-aware check</small></span><strong>Ready</strong></li><li><span>TLS certificate<small>Expiry threshold</small></span><strong>&gt; 30 days</strong></li><li><span>Backup job<small>Last verified restore point</small></span><strong>Current</strong></li></ul></aside>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="shell footer-bottom"><span>© <span data-year>2026</span> Lakshay Walia</span><a href="/lab.html">Back to lab →</a></div></footer>
+</body>
+</html>

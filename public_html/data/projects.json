@@ -1,0 +1,562 @@
+[
+  {
+    "id": "resilienceops-control-plane",
+    "name": "ResilienceOps",
+    "description": "Policy-gated resilience, security evidence and developer control plane.",
+    "category": "platform cloud ai-security",
+    "technologies": [
+      "Python",
+      "SQLite",
+      "OPA",
+      "GitOps"
+    ],
+    "steps": [
+      "Correlate incident evidence",
+      "Evaluate policy and request approval",
+      "Inspect the audit and recovery trail"
+    ],
+    "scope": "The real local control plane. No cloud or cluster changes are performed by this demo.",
+    "kind": "application",
+    "localDemoUrl": "http://127.0.0.1:9013/",
+    "publicDemoUrl": null,
+    "githubUrl": "https://github.com/lakshaywalia666/resilienceops-control-plane",
+    "screenshots": [
+      {
+        "url": "/assets/project-previews/resilienceops-control-plane.png",
+        "caption": "Actual application · sample data"
+      }
+    ]
+  },
+  {
+    "id": "lw-erp",
+    "name": "LW ERP",
+    "description": "Laravel inventory, sales, purchases, accounting and business administration.",
+    "category": "applications",
+    "technologies": [
+      "Laravel",
+      "PHP",
+      "MySQL",
+      "Blade"
+    ],
+    "steps": [
+      "Open the business dashboard",
+      "Explore inventory and sales",
+      "Review accounting and administration"
+    ],
+    "scope": "The actual ERP with an isolated sample database.",
+    "kind": "application",
+    "localDemoUrl": "http://127.0.0.1:9025/demo",
+    "publicDemoUrl": null,
+    "githubUrl": "https://github.com/lakshaywalia666/lw-erp",
+    "screenshots": [
+      {
+        "url": "/assets/project-previews/lw-erp.png",
+        "caption": "Actual application · sample data"
+      }
+    ]
+  },
+  {
+    "id": "titan-ai-control-plane",
+    "name": "TITAN AI Control Plane",
+    "description": "AI-native control plane, governed agents and developer portal.",
+    "category": "platform ai-security",
+    "technologies": [
+      "Python",
+      "React",
+      "Governed AI",
+      "Control plane"
+    ],
+    "steps": [
+      "Connect to the local control plane",
+      "Create a project and desired resource",
+      "Reconcile and inspect its audit trail"
+    ],
+    "scope": "The actual developer portal and local APIs. Cloud execution remains disabled.",
+    "kind": "application",
+    "localDemoUrl": "http://127.0.0.1:9022/",
+    "publicDemoUrl": null,
+    "githubUrl": "https://github.com/lakshaywalia666/titan-ai-control-plane",
+    "screenshots": [
+      {
+        "url": "/assets/project-previews/titan-ai-control-plane.png",
+        "caption": "Actual application · sample data"
+      }
+    ]
+  },
+  {
+    "id": "fieldops-form-platform",
+    "name": "FieldOps Form Platform",
+    "description": "Customized KoboToolbox forms, person registry, linking, team permissions, and operations dashboards.",
+    "category": "platform applications",
+    "technologies": [
+      "Django",
+      "KoboToolbox",
+      "PostgreSQL",
+      "Form linking"
+    ],
+    "steps": [
+      "Open the person registry command center",
+      "Explore linked forms and team workflows",
+      "Create a fictional registry record"
+    ],
+    "scope": "The recovered custom registry and form-management application, using fictional data. The external form-filling engine is not configured in this demo.",
+    "kind": "application",
+    "localDemoUrl": "http://127.0.0.1:9035/demo/",
+    "publicDemoUrl": null,
+    "githubUrl": "https://github.com/lakshaywalia666/fieldops-form-platform",
+    "screenshots": [
+      {
+        "url": "/assets/project-previews/fieldops-form-platform.png",
+        "caption": "Actual application · sample data"
+      },
+      {
+        "url": "/assets/project-previews/fieldops-person-record.png",
+        "caption": "Registry record · fictional resident"
+      }
+    ]
+  },
+  {
+    "id": "queuecare-clinic-queue",
+    "name": "QueueCare Clinic Queue",
+    "description": "Contactless clinic token booking, doctor queue control, and Prometheus metrics.",
+    "category": "applications cloud",
+    "technologies": [
+      "Python",
+      "Flask",
+      "SQLite",
+      "Prometheus"
+    ],
+    "steps": [
+      "Book a fictional patient token in the patient view",
+      "Call the next patient from the doctor dashboard",
+      "Review the live queue and metrics"
+    ],
+    "scope": "The actual clinic queue application, isolated from the original clinic database.",
+    "kind": "application",
+    "localDemoUrl": "http://127.0.0.1:9033/doctor",
+    "publicDemoUrl": null,
+    "githubUrl": "https://github.com/lakshaywalia666/queuecare-clinic-queue",
+    "screenshots": [
+      {
+        "url": "/assets/project-previews/queuecare-clinic-queue.png",
+        "caption": "Actual application · sample data"
+      }
+    ]
+  },
+  {
+    "id": "educenter-management-platform",
+    "name": "EduCenter Management Platform",
+    "description": "Education management across students, courses, fees and attendance.",
+    "category": "applications cloud",
+    "technologies": [
+      "Next.js",
+      "FastAPI",
+      "PostgreSQL"
+    ],
+    "steps": [
+      "Add a student and course",
+      "Create a batch and enrollment",
+      "Review attendance, fees and analytics"
+    ],
+    "scope": "The real frontend connected to its FastAPI backend and sample database.",
+    "kind": "application",
+    "localDemoUrl": "http://127.0.0.1:9016/",
+    "publicDemoUrl": null,
+    "githubUrl": "https://github.com/lakshaywalia666/educenter-management-platform",
+    "screenshots": [
+      {
+        "url": "/assets/project-previews/educenter-management-platform.png",
+        "caption": "Actual application · sample data"
+      }
+    ]
+  },
+  {
+    "id": "calmspace-focus-studio",
+    "name": "CalmSpace Focus Studio",
+    "description": "Browser tools for breathing, focus, sound, drawing, and playful breaks.",
+    "category": "applications tools",
+    "technologies": [
+      "HTML",
+      "JavaScript",
+      "Canvas",
+      "GitOps"
+    ],
+    "steps": [
+      "Choose a focus or calming tool",
+      "Try breathing, drawing, or sound controls",
+      "Explore its container and GitOps delivery files"
+    ],
+    "scope": "The original browser tools, also available as a static interactive demo.",
+    "kind": "application",
+    "localDemoUrl": "http://127.0.0.1:9034/",
+    "publicDemoUrl": "/demos/calmspace-focus-studio/",
+    "githubUrl": "https://github.com/lakshaywalia666/calmspace-focus-studio",
+    "screenshots": [
+      {
+        "url": "/assets/project-previews/calmspace-focus-studio.png",
+        "caption": "Actual application · sample data"
+      },
+      {
+        "url": "/assets/project-previews/calmspace-breathing.png",
+        "caption": "Breathing session · actual countdown"
+      }
+    ]
+  },
+  {
+    "id": "cloudpos-retail-platform",
+    "name": "CloudPOS Retail Platform",
+    "description": "Flask point-of-sale application with PostgreSQL and cloud-native delivery.",
+    "category": "applications cloud",
+    "technologies": [
+      "Flask",
+      "SQLAlchemy",
+      "QR codes"
+    ],
+    "steps": [
+      "Explore the seeded product inventory",
+      "Make a sample checkout",
+      "Inspect customers and sales analytics"
+    ],
+    "scope": "The actual POS application with fictional demo inventory.",
+    "kind": "application",
+    "localDemoUrl": "http://127.0.0.1:9011/demo-login",
+    "publicDemoUrl": null,
+    "githubUrl": "https://github.com/lakshaywalia666/cloudpos-retail-platform",
+    "screenshots": [
+      {
+        "url": "/assets/project-previews/cloudpos-retail-platform.png",
+        "caption": "Actual application · sample data"
+      }
+    ]
+  },
+  {
+    "id": "retailops-delivery-lab",
+    "name": "RetailOps Delivery Lab",
+    "description": "Retail application modernized through Docker, CI/CD and Kubernetes.",
+    "category": "applications cloud",
+    "technologies": [
+      "React",
+      "FastAPI",
+      "PostgreSQL",
+      "Redis"
+    ],
+    "steps": [
+      "Explore the retail frontend",
+      "Create and inspect application records",
+      "Check backend health and persistence"
+    ],
+    "scope": "The supplied full-stack application. Deployment manifests are available in its repository.",
+    "kind": "application",
+    "localDemoUrl": "http://127.0.0.1:9018/",
+    "publicDemoUrl": null,
+    "githubUrl": "https://github.com/lakshaywalia666/retailops-delivery-lab",
+    "screenshots": [
+      {
+        "url": "/assets/project-previews/retailops-delivery-lab.png",
+        "caption": "Actual application · sample data"
+      }
+    ]
+  },
+  {
+    "id": "cloudmart-order-pipeline",
+    "name": "CloudMart Order Pipeline",
+    "description": "FastAPI orders, PostgreSQL persistence, Redis queue and background processing.",
+    "category": "applications cloud",
+    "technologies": [
+      "FastAPI",
+      "PostgreSQL",
+      "Redis",
+      "Worker"
+    ],
+    "steps": [
+      "Inspect products through the API",
+      "Submit an order",
+      "Watch the worker change its status"
+    ],
+    "scope": "Interactive API documentation for the real order-processing backend.",
+    "kind": "application",
+    "localDemoUrl": "http://127.0.0.1:9014/docs",
+    "publicDemoUrl": null,
+    "githubUrl": "https://github.com/lakshaywalia666/cloudmart-order-pipeline",
+    "screenshots": [
+      {
+        "url": "/assets/project-previews/cloudmart-order-pipeline.png",
+        "caption": "Actual application · sample data"
+      }
+    ]
+  },
+  {
+    "id": "aimforge-3d-trainer",
+    "name": "AimForge 3D Trainer",
+    "description": "Playable Three.js aim trainer served by Flask.",
+    "category": "tools applications",
+    "technologies": [
+      "Three.js",
+      "Flask",
+      "WebGL"
+    ],
+    "steps": [
+      "Start the 3D scene",
+      "Move with WASD and aim with the mouse",
+      "Shoot targets and track your score"
+    ],
+    "scope": "The actual game. Mouse pointer capture requires opening it in its own tab.",
+    "kind": "application",
+    "localDemoUrl": "http://127.0.0.1:9012/",
+    "publicDemoUrl": "/demos/aimforge-3d-trainer/",
+    "githubUrl": "https://github.com/lakshaywalia666/aimforge-3d-trainer",
+    "screenshots": [
+      {
+        "url": "/assets/project-previews/aimforge-3d-trainer.png",
+        "caption": "Actual WebGL scene · start screen"
+      }
+    ]
+  },
+  {
+    "id": "gtsc-gemstone-suite",
+    "name": "GTSC Gemstone Suite",
+    "description": "Gemstone report creation, verification and business website.",
+    "category": "applications",
+    "technologies": [
+      "PHP",
+      "MySQL",
+      "Report verification"
+    ],
+    "steps": [
+      "Look up report DEMO-001",
+      "Inspect its gemstone details and status",
+      "Explore the report creator"
+    ],
+    "scope": "The actual report application using a fictional demonstration certificate.",
+    "kind": "application",
+    "localDemoUrl": "http://127.0.0.1:9023/",
+    "publicDemoUrl": null,
+    "githubUrl": "https://github.com/lakshaywalia666/gtsc-gemstone-suite",
+    "screenshots": [
+      {
+        "url": "/assets/project-previews/gtsc-gemstone-suite.png",
+        "caption": "Actual application · sample data"
+      }
+    ]
+  },
+  {
+    "id": "khayalgali-publishing-studio",
+    "name": "KhayalGali Publishing Studio",
+    "description": "PHP writing and publishing website with author dashboard.",
+    "category": "applications",
+    "technologies": [
+      "PHP",
+      "PDO",
+      "MySQL",
+      "Publishing"
+    ],
+    "steps": [
+      "Read a sample journal entry",
+      "Open the writer dashboard",
+      "Publish a new entry and review it"
+    ],
+    "scope": "The actual publishing application with sample articles, separate from the production site.",
+    "kind": "application",
+    "localDemoUrl": "http://127.0.0.1:9024/",
+    "publicDemoUrl": null,
+    "githubUrl": "https://github.com/lakshaywalia666/khayalgali-publishing-studio",
+    "screenshots": [
+      {
+        "url": "/assets/project-previews/khayalgali-publishing-studio.png",
+        "caption": "Actual application · sample data"
+      },
+      {
+        "url": "/assets/project-previews/khayalgali-writer-dashboard.png",
+        "caption": "Writer dashboard · fictional articles"
+      }
+    ]
+  },
+  {
+    "id": "jmd-gold-office",
+    "name": "JMD Gold Office",
+    "description": "PHP gold-buying office, customer, billing and branch workflows.",
+    "category": "applications",
+    "technologies": [
+      "PHP",
+      "Customer workflows",
+      "Billing"
+    ],
+    "steps": [
+      "Explore the business landing page",
+      "Review the office workflow description",
+      "Inspect the supplied source"
+    ],
+    "scope": "The supplied business landing page is runnable. The private office database setup was not included.",
+    "kind": "application",
+    "localDemoUrl": "http://127.0.0.1:9026/",
+    "publicDemoUrl": null,
+    "githubUrl": "https://github.com/lakshaywalia666/jmd-gold-office",
+    "screenshots": [
+      {
+        "url": "/assets/project-previews/jmd-gold-office.png",
+        "caption": "Actual business landing page"
+      }
+    ]
+  },
+  {
+    "id": "homelab-operations-platform",
+    "name": "HomeLab Operations Platform",
+    "description": "Self-hosted Docker, K3s, GitOps, registry and monitoring platform.",
+    "category": "platform cloud",
+    "technologies": [
+      "Node.js",
+      "Express",
+      "Docker",
+      "K3s"
+    ],
+    "steps": [
+      "Open the reference workload",
+      "Check its health endpoint",
+      "Explore the infrastructure delivery files"
+    ],
+    "scope": "A live reference workload from the repository; the full homelab is not provisioned here.",
+    "kind": "application",
+    "localDemoUrl": "http://127.0.0.1:9019/demo",
+    "publicDemoUrl": null,
+    "githubUrl": "https://github.com/lakshaywalia666/homelab-operations-platform",
+    "screenshots": [
+      {
+        "url": "/assets/project-previews/homelab-operations-platform.png",
+        "caption": "Live reference workload · Docker"
+      }
+    ]
+  },
+  {
+    "id": "gitops-cluster-lab",
+    "name": "GitOps Cluster Lab",
+    "description": "Bare-metal K3s and Argo CD bootstrap with a real Python demo app.",
+    "category": "cloud",
+    "technologies": [
+      "Python",
+      "Flask",
+      "GitOps",
+      "K3s"
+    ],
+    "steps": [
+      "Open the Python reference service",
+      "See its actual container identity",
+      "Explore the GitOps configuration"
+    ],
+    "scope": "The repository’s reference application running in Docker; this does not claim a live Kubernetes cluster.",
+    "kind": "application",
+    "localDemoUrl": "http://127.0.0.1:9020/",
+    "publicDemoUrl": null,
+    "githubUrl": "https://github.com/lakshaywalia666/gitops-cluster-lab",
+    "screenshots": [
+      {
+        "url": "/assets/project-previews/gitops-cluster-lab.png",
+        "caption": "Live reference workload · Docker"
+      }
+    ]
+  },
+  {
+    "id": "astracloud-developer-platform",
+    "name": "AstraCloud Developer Platform",
+    "description": "Self-service developer-platform foundations and GitOps templates.",
+    "category": "platform cloud",
+    "technologies": [
+      "Backstage templates",
+      "Terraform",
+      "GitOps"
+    ],
+    "steps": [
+      "Browse the actual platform templates",
+      "Inspect infrastructure configuration",
+      "Review the documented delivery plan"
+    ],
+    "scope": "Source walkthrough of the platform foundation. Infrastructure is not provisioned.",
+    "kind": "source",
+    "localDemoUrl": "http://127.0.0.1:9027/",
+    "publicDemoUrl": "/demos/astracloud-developer-platform/",
+    "githubUrl": "https://github.com/lakshaywalia666/astracloud-developer-platform",
+    "screenshots": []
+  },
+  {
+    "id": "ubuntu-homelab-bootstrap",
+    "name": "Ubuntu Homelab Bootstrap",
+    "description": "Reviewable Ubuntu, Docker and K3s installation automation.",
+    "category": "cloud tools",
+    "technologies": [
+      "Bash",
+      "Ubuntu",
+      "Bootstrap"
+    ],
+    "steps": [
+      "Read the actual bootstrap script",
+      "Review its prerequisites",
+      "Inspect the setup sequence"
+    ],
+    "scope": "Source walkthrough. The host installation script is not executed.",
+    "kind": "source",
+    "localDemoUrl": "http://127.0.0.1:9028/",
+    "publicDemoUrl": "/demos/ubuntu-homelab-bootstrap/",
+    "githubUrl": "https://github.com/lakshaywalia666/ubuntu-homelab-bootstrap",
+    "screenshots": []
+  },
+  {
+    "id": "secure-server-bootstrap",
+    "name": "Secure Server Bootstrap",
+    "description": "Linux server setup covering runtimes, security, monitoring and backups.",
+    "category": "cloud tools",
+    "technologies": [
+      "Bash",
+      "Linux",
+      "Server hardening"
+    ],
+    "steps": [
+      "Read the supplied server setup",
+      "Review security configuration",
+      "Inspect deployment prerequisites"
+    ],
+    "scope": "Source walkthrough. No system configuration is changed.",
+    "kind": "source",
+    "localDemoUrl": "http://127.0.0.1:9029/",
+    "publicDemoUrl": "/demos/secure-server-bootstrap/",
+    "githubUrl": "https://github.com/lakshaywalia666/secure-server-bootstrap",
+    "screenshots": []
+  },
+  {
+    "id": "devops-automation-toolkit",
+    "name": "DevOps Automation Toolkit",
+    "description": "Linux, Docker, Kubernetes and infrastructure automation library.",
+    "category": "tools cloud",
+    "technologies": [
+      "Bash",
+      "Ansible",
+      "Docker",
+      "Kubernetes"
+    ],
+    "steps": [
+      "Browse the real automation library",
+      "Inspect a script or template",
+      "Review its documented purpose"
+    ],
+    "scope": "Source walkthrough of the supplied automation scripts.",
+    "kind": "source",
+    "localDemoUrl": "http://127.0.0.1:9030/",
+    "publicDemoUrl": "/demos/devops-automation-toolkit/",
+    "githubUrl": "https://github.com/lakshaywalia666/devops-automation-toolkit",
+    "screenshots": []
+  },
+  {
+    "id": "research-workbench",
+    "name": "Research Workbench",
+    "description": "Research workspace; implementation is not present in the supplied transfer.",
+    "category": "ai-security",
+    "technologies": [
+      "Research workspace"
+    ],
+    "steps": [],
+    "scope": "The supplied transfer contains no runnable implementation.",
+    "kind": "unavailable",
+    "localDemoUrl": null,
+    "publicDemoUrl": null,
+    "githubUrl": "https://github.com/lakshaywalia666/research-workbench",
+    "screenshots": []
+  }
+]

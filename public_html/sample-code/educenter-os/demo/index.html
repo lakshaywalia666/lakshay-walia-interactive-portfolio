@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="/js/site-preferences.js?v=20261011-1"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduCenter Management Platform Demo | Lakshay Walia</title>
+    <meta name="description" content="An interactive engineering simulation of a cloud-native education platform, K3s workloads, Argo CD synchronization, and AWS-style infrastructure.">
+    <link rel="canonical" href="https://lakshaywalia.com/sample-code/educenter-os/demo/">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        :root {
+            --bg: #04060a;
+            --surface: #0a0e17;
+            --surface-hover: #121a2f;
+            --cyan: #00f0ff;
+            --emerald: #10b981;
+            --violet: #a78bfa;
+            --text: #e2e8f0;
+            --text-muted: #94a3b8;
+            --border: rgba(255, 255, 255, 0.1);
+            --glass-bg: rgba(10, 14, 23, 0.6);
+            --glass-border: rgba(255, 255, 255, 0.05);
+        }
+        
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* Top Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--cyan), var(--violet));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #fff;
+        }
+
+        .title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+
+        .back-link {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .back-link:hover {
+            color: var(--cyan);
+        }
+
+        /* Tabs */
+        .tabs-container {
+            padding: 1rem 2rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            gap: 1rem;
+            overflow-x: auto;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            padding: 0.5rem 1rem;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .tab-btn:hover {
+            color: var(--text);
+            background: var(--surface-hover);
+        }
+
+        .tab-btn.active {
+            color: var(--cyan);
+        }
+
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1rem;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--cyan);
+            box-shadow: 0 0 10px var(--cyan);
+        }
+
+        /* Content Area */
+        .content-area {
+            flex: 1;
+            position: relative;
+            padding: 2rem;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease forwards;
+            height: 100%;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Glassmorphism utility */
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+        }
+
+        /* === TAB 1: Student Dashboard === */
+        #tab-student {
+            position: relative;
+            height: 80vh;
+        }
+
+        #login-screen {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            transition: opacity 0.5s, visibility 0.5s;
+        }
+        
+        .login-box {
+            padding: 3rem;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .login-box h2 {
+            margin-bottom: 2rem;
+            font-weight: 600;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            background: rgba(0,0,0,0.2);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--text);
+            font-family: inherit;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: var(--cyan);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 0.75rem;
+            background: var(--cyan);
+            color: #000;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 240, 255, 0.4);
+        }
+
+        #app-screen {
+            display: flex;
+            height: 100%;
+            gap: 2rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.5s;
+        }
+
+        .sidebar {
+            width: 250px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .nav-item {
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s, color 0.3s;
+            color: var(--text-muted);
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background: var(--surface-hover);
+            color: var(--cyan);
+        }
+
+        .main-dash {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            overflow-y: auto;
+            padding-right: 1rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .stat-card {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .stat-card .label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .stat-card .value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--cyan);
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .course-card {
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--cyan);
+        }
+
+        .course-card h3 {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 6px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 3px;
+            margin-top: 1rem;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: var(--emerald);
+            border-radius: 3px;
+            transition: width 1s ease-out;
+        }
+
+        /* Course Detail View */
+        #course-detail {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .back-btn {
+            background: none;
+            border: none;
+            color: var(--cyan);
+            cursor: pointer;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .chart-container {
+            height: 200px;
+            display: flex;
+            align-items: flex-end;
+            gap: 2rem;
+            padding: 2rem 0 0;
+            border-bottom: 1px solid var(--border);
+            margin-top: 2rem;
+        }
+
+        .bar-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            height: 100%;
+            justify-content: flex-end;
+        }
+
+        .bar {
+            width: 40px;
+            background: var(--violet);
+            border-radius: 4px 4px 0 0;
+            transition: height 1s ease;
+            position: relative;
+        }
+
+        .bar::after {
+            content: attr(data-value);
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+        
+        .bar-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* === TAB 2: Argo CD Simulator === */
+        #tab-argo .argo-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        
+        .argo-apps {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .argo-app {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 1.5rem;
+            transition: border-color 0.3s;
+        }
+
+        .app-info {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .app-status {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .status-dot.healthy { background: var(--emerald); box-shadow: 0 0 8px var(--emerald); }
+        .status-dot.out-of-sync { background: #eab308; box-shadow: 0 0 8px #eab308; }
+        .status-dot.progressing { background: var(--cyan); box-shadow: 0 0 8px var(--cyan); animation: pulse 1s infinite; }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); opacity: 0.5; }
+            50% { transform: scale(1.2); opacity: 1; }
+            100% { transform: scale(0.95); opacity: 0.5; }
+        }
+
+        .sync-btn {
+            background: #eab308;
+            color: #000;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .sync-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(234, 179, 8, 0.4);
+        }
+        
+        .sync-btn:disabled {
+            background: var(--text-muted);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .yaml-diff {
+            display: none;
+            margin-top: 1rem;
+            padding: 1rem;
+            background: #000;
+            font-family: monospace;
+            font-size: 0.9rem;
+            border-radius: 6px;
+        }
+
+        .diff-old { color: #ef4444; }
+        .diff-new { color: var(--emerald); }
+
+        .resource-tree {
+            margin-top: 2rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 2rem;
+            overflow-x: auto;
+            padding: 1rem 0;
+        }
+
+        .tree-node {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            position: relative;
+        }
+        
+        .tree-node::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: -2rem;
+            width: 2rem;
+            height: 2px;
+            background: var(--border);
+        }
+        
+        .tree-node:last-child::after {
+            display: none;
+        }
+
+        .node-box {
+            padding: 0.75rem 1.5rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.25rem;
+            min-width: 120px;
+        }
+
+        .node-box .kind { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; }
+        .node-box .name { font-size: 0.9rem; font-weight: 500; }
+
+        .pods-container {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .pod-node {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.5rem 1rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 0.8rem;
+        }
+
+        /* === TAB 3: Grafana === */
+        .grafana-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        
+        .time-selector {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .time-btn {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+        
+        .time-btn.active {
+            background: var(--surface-hover);
+            color: var(--cyan);
+            border-color: var(--cyan);
+        }
+
+        .charts-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .chart-card {
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            height: 250px;
+        }
+
+        .chart-title {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        canvas {
+            width: 100%;
+            height: 100%;
+            background: transparent;
+        }
+
+        /* === TAB 4: AWS VPC Map === */
+        #tab-vpc {
+            display: flex;
+            flex-direction: column;
+            height: 80vh;
+        }
+
+        .vpc-container {
+            flex: 1;
+            position: relative;
+            background: #020408;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            padding: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .tooltip {
+            position: absolute;
+            background: var(--glass-bg);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--border);
+            padding: 0.75rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.2s;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+            max-width: 200px;
+        }
+        
+        .tooltip h4 { color: var(--cyan); margin-bottom: 0.5rem; }
+        
+        /* Utility */
+        .text-cyan { color: var(--cyan); }
+        .text-emerald { color: var(--emerald); }
+        .text-violet { color: var(--violet); }
+    </style>
+    <link rel="stylesheet" href="/css/glass-labs.css?v=20260730-4">
+    <link rel="stylesheet" href="/css/site-unified.css?v=20260806-2">
+  <link rel="stylesheet" href="/css/future.css?v=20261011-1">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-brand">
+            <div class="logo">LW</div>
+            <div class="title">EduCenter Management Platform <span style="font-weight: 300; color: var(--text-muted);">| Cloud-Native Platform</span></div>
+        </div>
+        <a href="/" class="back-link">← Back to Portfolio</a>
+    </nav>
+
+    <!-- Tabs -->
+    <div class="tabs-container">
+        <button class="tab-btn active" onclick="switchTab('student')">Student Dashboard</button>
+        <button class="tab-btn" onclick="switchTab('argo')">Argo CD Simulator</button>
+        <button class="tab-btn" onclick="switchTab('grafana')">Grafana Metrics</button>
+        <button class="tab-btn" onclick="switchTab('vpc')">AWS VPC Map</button>
+    </div>
+
+    <!-- Content Area -->
+    <div class="content-area">
+        
+        <!-- TAB 1: Student Dashboard -->
+        <div id="tab-student" class="tab-content active">
+            <!-- Login -->
+            <div id="login-screen">
+                <div class="glass login-box">
+                    <h2>Welcome to EduCenter</h2>
+                    <form id="login-form">
+                        <div class="input-group">
+                            <label>Student ID or Email</label>
+                            <input type="text" aria-label="Student email" autocomplete="username" placeholder="student@educenter.edu" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Password</label>
+                            <input type="password" aria-label="Student password" autocomplete="current-password" placeholder="••••••••" required>
+                        </div>
+                        <button type="submit" class="btn">Sign In</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- App -->
+            <div id="app-screen">
+                <div class="glass sidebar">
+                    <div class="nav-item active">Dashboard</div>
+                    <div class="nav-item">My Courses</div>
+                    <div class="nav-item">Assignments</div>
+                    <div class="nav-item">Grades</div>
+                    <div class="nav-item" style="margin-top: auto; color: #ef4444;" onclick="logout()">Logout</div>
+                </div>
+                
+                <div class="main-dash" id="main-dash-view">
+                    <div>
+                        <h1 style="font-size: 1.8rem; margin-bottom: 0.5rem;">Welcome back, Alex</h1>
+                        <p style="color: var(--text-muted);">Here's your academic overview for Fall 2026.</p>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="glass stat-card">
+                            <span class="label">Courses Enrolled</span>
+                            <span class="value">6</span>
+                        </div>
+                        <div class="glass stat-card">
+                            <span class="label">Assignments Due</span>
+                            <span class="value">3</span>
+                        </div>
+                        <div class="glass stat-card">
+                            <span class="label">Current GPA</span>
+                            <span class="value">3.7</span>
+                        </div>
+                        <div class="glass stat-card">
+                            <span class="label">Attendance</span>
+                            <span class="value">94%</span>
+                        </div>
+                    </div>
+
+                    <h2 style="margin-top: 1rem;">My Courses</h2>
+                    <div class="courses-grid">
+                        <div class="glass course-card" onclick="openCourse('Cloud Computing', 78)">
+                            <h3>Cloud Computing</h3>
+                            <span style="font-size: 0.85rem; color: var(--text-muted);">Prof. Smith</span>
+                            <div class="progress-container">
+                                <div class="progress-bar" style="width: 0%;" data-target="78%"></div>
+                            </div>
+                            <div style="text-align: right; font-size: 0.8rem; margin-top: 0.5rem;">78%</div>
+                        </div>
+                        <div class="glass course-card" onclick="openCourse('DevOps Engineering', 92)">
+                            <h3>DevOps Engineering</h3>
+                            <span style="font-size: 0.85rem; color: var(--text-muted);">Prof. Johnson</span>
+                            <div class="progress-container">
+                                <div class="progress-bar" style="width: 0%;" data-target="92%"></div>
+                            </div>
+                            <div style="text-align: right; font-size: 0.8rem; margin-top: 0.5rem;">92%</div>
+                        </div>
+                        <div class="glass course-card" onclick="openCourse('Data Structures', 65)">
+                            <h3>Data Structures</h3>
+                            <span style="font-size: 0.85rem; color: var(--text-muted);">Prof. Lee</span>
+                            <div class="progress-container">
+                                <div class="progress-bar" style="width: 0%;" data-target="65%"></div>
+                            </div>
+                            <div style="text-align: right; font-size: 0.8rem; margin-top: 0.5rem;">65%</div>
+                        </div>
+                        <div class="glass course-card" onclick="openCourse('Web Development', 88)">
+                            <h3>Web Development</h3>
+                            <span style="font-size: 0.85rem; color: var(--text-muted);">Prof. Davis</span>
+                            <div class="progress-container">
+                                <div class="progress-bar" style="width: 0%;" data-target="88%"></div>
+                            </div>
+                            <div style="text-align: right; font-size: 0.8rem; margin-top: 0.5rem;">88%</div>
+                        </div>
+                        <div class="glass course-card" onclick="openCourse('Databases', 71)">
+                            <h3>Databases</h3>
+                            <span style="font-size: 0.85rem; color: var(--text-muted);">Prof. Miller</span>
+                            <div class="progress-container">
+                                <div class="progress-bar" style="width: 0%;" data-target="71%"></div>
+                            </div>
+                            <div style="text-align: right; font-size: 0.8rem; margin-top: 0.5rem;">71%</div>
+                        </div>
+                        <div class="glass course-card" onclick="openCourse('Operating Systems', 85)">
+                            <h3>Operating Systems</h3>
+                            <span style="font-size: 0.85rem; color: var(--text-muted);">Prof. Wilson</span>
+                            <div class="progress-container">
+                                <div class="progress-bar" style="width: 0%;" data-target="85%"></div>
+                            </div>
+                            <div style="text-align: right; font-size: 0.8rem; margin-top: 0.5rem;">85%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="main-dash" id="course-detail">
+                    <button class="back-btn" onclick="closeCourse()">← Back to Dashboard</button>
+                    <h1 id="detail-title" style="font-size: 1.8rem;">Course Title</h1>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 1rem;">
+                        <div class="glass" style="padding: 1.5rem;">
+                            <h3>Weekly Schedule</h3>
+                            <ul style="list-style: none; margin-top: 1rem; display: flex; flex-direction: column; gap: 0.75rem;">
+                                <li style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem;">
+                                    <span style="color: var(--text-muted);">Monday</span>
+                                    <span>10:00 AM - 11:30 AM (Lecture)</span>
+                                </li>
+                                <li style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem;">
+                                    <span style="color: var(--text-muted);">Wednesday</span>
+                                    <span>10:00 AM - 11:30 AM (Lecture)</span>
+                                </li>
+                                <li style="display: flex; justify-content: space-between;">
+                                    <span style="color: var(--text-muted);">Friday</span>
+                                    <span>2:00 PM - 4:00 PM (Lab)</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="glass" style="padding: 1.5rem;">
+                            <h3>Grade Breakdown</h3>
+                            <div class="chart-container" id="grade-chart">
+                                <!-- Bars inserted by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 2: Argo CD Simulator -->
+        <div id="tab-argo" class="tab-content">
+            <div class="argo-header">
+                <h2>Argo CD <span class="text-muted" style="font-weight: 300;">| Applications</span></h2>
+                <div style="font-size: 0.85rem; color: var(--text-muted);">Cluster: in-cluster</div>
+            </div>
+
+            <div class="argo-apps">
+                <div class="glass argo-app">
+                    <div class="app-info">
+                        <div>
+                            <div style="font-weight: 600; font-size: 1.1rem;">educenter-frontend</div>
+                            <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.25rem;">project: default | path: manifests/frontend</div>
+                        </div>
+                    </div>
+                    <div class="app-status">
+                        <div class="status-dot healthy"></div>
+                        <span class="text-emerald">Healthy</span>
+                        <span style="color: var(--border);">|</span>
+                        <span class="text-emerald">Synced</span>
+                    </div>
+                </div>
+
+                <div class="glass argo-app" id="api-app" style="border-color: #eab308;">
+                    <div class="app-info">
+                        <div>
+                            <div style="font-weight: 600; font-size: 1.1rem;">educenter-api</div>
+                            <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.25rem;">project: default | path: manifests/api</div>
+                        </div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 1.5rem;">
+                        <div class="app-status" id="api-status">
+                            <div class="status-dot out-of-sync"></div>
+                            <span style="color: #eab308;">Healthy</span>
+                            <span style="color: var(--border);">|</span>
+                            <span style="color: #eab308;">OutOfSync</span>
+                        </div>
+                        <button class="sync-btn" id="sync-api-btn" onclick="triggerSync()">SYNC</button>
+                    </div>
+                </div>
+                
+                <div class="yaml-diff" id="api-diff">
+                    <div>deployment.yaml</div>
+                    <div class="diff-old">- image: educenter/api:v1.2.4</div>
+                    <div class="diff-new">+ image: educenter/api:v1.2.5</div>
+                </div>
+
+                <div class="glass argo-app">
+                    <div class="app-info">
+                        <div>
+                            <div style="font-weight: 600; font-size: 1.1rem;">educenter-db</div>
+                            <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.25rem;">project: default | path: manifests/db</div>
+                        </div>
+                    </div>
+                    <div class="app-status">
+                        <div class="status-dot healthy"></div>
+                        <span class="text-emerald">Healthy</span>
+                        <span style="color: var(--border);">|</span>
+                        <span class="text-emerald">Synced</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 2rem; margin-bottom: 1rem;">Resource Tree: educenter-api</h3>
+            <div class="resource-tree">
+                <div class="tree-node">
+                    <div class="node-box">
+                        <span class="kind">Application</span>
+                        <span class="name">educenter-api</span>
+                    </div>
+                </div>
+                <div class="tree-node">
+                    <div class="node-box">
+                        <span class="kind">Deployment</span>
+                        <span class="name">api-deployment</span>
+                    </div>
+                </div>
+                <div class="tree-node">
+                    <div class="node-box">
+                        <span class="kind">ReplicaSet</span>
+                        <span class="name">api-rs-6d45f</span>
+                    </div>
+                </div>
+                <div class="tree-node" style="align-items: flex-start;">
+                    <div class="pods-container" id="pods-list">
+                        <div class="pod-node">
+                            <div class="status-dot healthy"></div>
+                            <div>
+                                <div style="font-weight:500;">api-pod-xyz1</div>
+                                <div style="font-size:0.7rem; color:var(--text-muted);">Running | Restarts: 0 | Age: 4d</div>
+                            </div>
+                        </div>
+                        <div class="pod-node">
+                            <div class="status-dot healthy"></div>
+                            <div>
+                                <div style="font-weight:500;">api-pod-xyz2</div>
+                                <div style="font-size:0.7rem; color:var(--text-muted);">Running | Restarts: 0 | Age: 4d</div>
+                            </div>
+                        </div>
+                        <div class="pod-node">
+                            <div class="status-dot healthy"></div>
+                            <div>
+                                <div style="font-weight:500;">api-pod-xyz3</div>
+                                <div style="font-size:0.7rem; color:var(--text-muted);">Running | Restarts: 0 | Age: 4d</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="margin-top: 2rem; font-size: 0.85rem; color: var(--text-muted);">
+                <div style="margin-bottom: 0.5rem; font-weight: 500; color: var(--text);">Sync History</div>
+                <div id="sync-history-log">
+                    [2026-07-25 14:32:10] Sync successful to revision 8f2a9b (v1.2.4)
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 3: Grafana Metrics -->
+        <div id="tab-grafana" class="tab-content">
+            <div class="grafana-header">
+                <h2>Platform Telemetry <span class="text-muted" style="font-weight: 300;">| Live Metrics</span></h2>
+                <div class="time-selector">
+                    <button class="time-btn active">Last 5m</button>
+                    <button class="time-btn">Last 15m</button>
+                    <button class="time-btn">Last 1h</button>
+                </div>
+            </div>
+
+            <div class="charts-grid">
+                <div class="glass chart-card">
+                    <div class="chart-title">HTTP Request Rate (req/sec)</div>
+                    <canvas id="chart-req"></canvas>
+                </div>
+                <div class="glass chart-card">
+                    <div class="chart-title">Response Latency (ms)</div>
+                    <canvas id="chart-lat"></canvas>
+                </div>
+                <div class="glass chart-card">
+                    <div class="chart-title">Cluster CPU Usage (%)</div>
+                    <canvas id="chart-cpu"></canvas>
+                </div>
+                <div class="glass chart-card">
+                    <div class="chart-title">Memory Usage (MB)</div>
+                    <canvas id="chart-mem"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 4: AWS VPC Map -->
+        <div id="tab-vpc" class="tab-content">
+            <h2>AWS Architecture <span class="text-muted" style="font-weight: 300;">| educenter-prod</span></h2>
+            <p style="color: var(--text-muted); margin-bottom: 2rem;">Hover over components to view details. Animated lines show request data flow.</p>
+            
+            <div class="vpc-container">
+                <svg id="vpc-svg" width="800" height="500" viewBox="0 0 800 500">
+                    <defs>
+                        <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="var(--cyan)" />
+                            <stop offset="100%" stop-color="var(--violet)" />
+                        </linearGradient>
+                        <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                            <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--cyan)" />
+                        </marker>
+                    </defs>
+
+                    <!-- Internet -->
+                    <g class="hoverable" data-info="Internet\nPublic Traffic Source">
+                        <circle cx="50" cy="150" r="30" fill="none" stroke="var(--cyan)" stroke-width="2" stroke-dasharray="4 4" />
+                        <text x="50" y="155" text-anchor="middle" fill="var(--cyan)" font-size="12">WEB</text>
+                    </g>
+
+                    <!-- VPC Box -->
+                    <rect x="150" y="50" width="550" height="400" fill="rgba(255,255,255,0.02)" stroke="var(--border)" stroke-width="2" rx="8" />
+                    <text x="160" y="70" fill="var(--text-muted)" font-size="12" font-weight="600">VPC (10.0.0.0/16)</text>
+
+                    <!-- Public Subnet -->
+                    <rect x="170" y="90" width="200" height="340" fill="rgba(16, 185, 129, 0.05)" stroke="rgba(16, 185, 129, 0.3)" stroke-width="1" stroke-dasharray="5 5" rx="4" />
+                    <text x="180" y="110" fill="var(--emerald)" font-size="10">Public Subnet (10.0.1.0/24)</text>
+
+                    <g class="hoverable" data-info="Internet Gateway\nAllows access to internet">
+                        <rect x="150" y="130" width="40" height="40" fill="var(--surface)" stroke="var(--emerald)" stroke-width="2" rx="4" />
+                        <text x="170" y="155" text-anchor="middle" fill="var(--text)" font-size="10">IGW</text>
+                    </g>
+                    
+                    <g class="hoverable" data-info="Nginx Load Balancer\nDistributes incoming traffic\nElastic IP: 203.0.113.5">
+                        <rect x="230" y="180" width="100" height="60" fill="var(--surface)" stroke="var(--emerald)" stroke-width="2" rx="4" />
+                        <text x="280" y="215" text-anchor="middle" fill="var(--text)" font-size="12">ALB / Nginx</text>
+                    </g>
+
+                    <g class="hoverable" data-info="NAT Gateway\nOutbound internet for private instances">
+                        <rect x="230" y="280" width="100" height="40" fill="var(--surface)" stroke="var(--text-muted)" stroke-width="1" rx="4" />
+                        <text x="280" y="305" text-anchor="middle" fill="var(--text)" font-size="10">NAT GW</text>
+                    </g>
+
+                    <!-- Private Subnet (K3s) -->
+                    <rect x="390" y="90" width="290" height="180" fill="rgba(0, 240, 255, 0.05)" stroke="rgba(0, 240, 255, 0.3)" stroke-width="1" stroke-dasharray="5 5" rx="4" />
+                    <text x="400" y="110" fill="var(--cyan)" font-size="10">Private Subnet (10.0.2.0/24)</text>
+
+                    <g class="hoverable" data-info="K3s Master Node\nControl Plane\nSG: Allow 6443 from internal">
+                        <rect x="420" y="130" width="100" height="50" fill="var(--surface)" stroke="var(--cyan)" stroke-width="2" rx="4" />
+                        <text x="470" y="160" text-anchor="middle" fill="var(--text)" font-size="12">K3s Master</text>
+                    </g>
+
+                    <g class="hoverable" data-info="K3s Worker 1\nRuns App Pods\nSG: Allow 80,443 from ALB">
+                        <rect x="420" y="200" width="100" height="50" fill="var(--surface)" stroke="var(--cyan)" stroke-width="1" rx="4" />
+                        <text x="470" y="230" text-anchor="middle" fill="var(--text)" font-size="12">Worker 1</text>
+                    </g>
+
+                    <g class="hoverable" data-info="K3s Worker 2\nRuns App Pods\nSG: Allow 80,443 from ALB">
+                        <rect x="550" y="200" width="100" height="50" fill="var(--surface)" stroke="var(--cyan)" stroke-width="1" rx="4" />
+                        <text x="600" y="230" text-anchor="middle" fill="var(--text)" font-size="12">Worker 2</text>
+                    </g>
+
+                    <!-- DB Subnet -->
+                    <rect x="390" y="290" width="290" height="140" fill="rgba(167, 139, 250, 0.05)" stroke="rgba(167, 139, 250, 0.3)" stroke-width="1" stroke-dasharray="5 5" rx="4" />
+                    <text x="400" y="310" fill="var(--violet)" font-size="10">Data Subnet (10.0.3.0/24)</text>
+
+                    <g class="hoverable" data-info="PostgreSQL RDS\nPrimary Database\nSG: Allow 5432 from Private Subnet">
+                        <circle cx="470" cy="370" r="35" fill="var(--surface)" stroke="var(--violet)" stroke-width="2" />
+                        <text x="470" y="375" text-anchor="middle" fill="var(--text)" font-size="12">PostgreSQL</text>
+                    </g>
+
+                    <g class="hoverable" data-info="Redis Cluster\nCaching Layer\nSG: Allow 6379 from Private Subnet">
+                        <circle cx="600" cy="370" r="30" fill="var(--surface)" stroke="var(--violet)" stroke-width="1" />
+                        <text x="600" y="375" text-anchor="middle" fill="var(--text)" font-size="12">Redis</text>
+                    </g>
+                    
+                    <!-- S3 Outside VPC -->
+                    <g class="hoverable" data-info="S3 Bucket\nAutomated DB Backups">
+                        <path d="M 720 120 L 780 120 L 770 170 L 730 170 Z" fill="var(--surface)" stroke="#eab308" stroke-width="2" />
+                        <text x="750" y="150" text-anchor="middle" fill="var(--text)" font-size="10">S3</text>
+                    </g>
+
+                    <!-- Data Flow Lines -->
+                    <!-- Web to IGW -->
+                    <path class="flow-line" d="M 80 150 L 150 150" fill="none" stroke="var(--cyan)" stroke-width="2" stroke-dasharray="5,5" />
+                    <!-- IGW to ALB -->
+                    <path class="flow-line" d="M 190 150 C 230 150, 280 160, 280 180" fill="none" stroke="var(--cyan)" stroke-width="2" stroke-dasharray="5,5" />
+                    <!-- ALB to Workers -->
+                    <path class="flow-line" d="M 330 210 L 420 225" fill="none" stroke="var(--cyan)" stroke-width="2" stroke-dasharray="5,5" />
+                    <path class="flow-line" d="M 330 210 L 550 225" fill="none" stroke="var(--cyan)" stroke-width="2" stroke-dasharray="5,5" />
+                    <!-- Workers to DB -->
+                    <path class="flow-line" d="M 470 250 L 470 335" fill="none" stroke="var(--violet)" stroke-width="2" stroke-dasharray="5,5" />
+                    <!-- NAT to S3 (approx) -->
+                    <path class="flow-line" d="M 330 300 C 650 300, 750 250, 750 170" fill="none" stroke="#eab308" stroke-width="1" stroke-dasharray="5,5" />
+
+                    <style>
+                        .flow-line {
+                            animation: dash 20s linear infinite;
+                        }
+                        @keyframes dash {
+                            to { stroke-dashoffset: -400; }
+                        }
+                        .hoverable { cursor: pointer; }
+                        .hoverable:hover rect, .hoverable:hover circle, .hoverable:hover path {
+                            filter: drop-shadow(0 0 8px rgba(255,255,255,0.3));
+                        }
+                    </style>
+                </svg>
+            </div>
+            
+            <div id="vpc-tooltip" class="tooltip"></div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // --- Navigation ---
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(`tab-${tabId}`).classList.add('active');
+            
+            if(tabId === 'grafana') {
+                initGrafana();
+            }
+        }
+
+        // --- Tab 1: Dashboard Logic ---
+        const loginForm = document.getElementById('login-form');
+        const loginScreen = document.getElementById('login-screen');
+        const appScreen = document.getElementById('app-screen');
+        
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            loginScreen.style.opacity = '0';
+            setTimeout(() => {
+                loginScreen.style.visibility = 'hidden';
+                appScreen.style.visibility = 'visible';
+                appScreen.style.opacity = '1';
+                animateProgressBars();
+            }, 500);
+        });
+
+        function logout() {
+            appScreen.style.opacity = '0';
+            setTimeout(() => {
+                appScreen.style.visibility = 'hidden';
+                loginScreen.style.visibility = 'visible';
+                loginScreen.style.opacity = '1';
+                // Reset progress bars
+                document.querySelectorAll('.progress-bar').forEach(bar => {
+                    bar.style.width = '0%';
+                });
+            }, 500);
+        }
+
+        function animateProgressBars() {
+            setTimeout(() => {
+                document.querySelectorAll('.progress-bar').forEach(bar => {
+                    bar.style.width = bar.getAttribute('data-target');
+                });
+            }, 100);
+        }
+
+        function openCourse(title, score) {
+            document.getElementById('main-dash-view').style.display = 'none';
+            const detailView = document.getElementById('course-detail');
+            detailView.style.display = 'flex';
+            document.getElementById('detail-title').innerText = title;
+            
+            // Build chart
+            const chart = document.getElementById('grade-chart');
+            chart.innerHTML = '';
+            
+            const categories = [
+                { label: 'Quiz 1', val: Math.min(100, score + 5) },
+                { label: 'Assign 1', val: Math.min(100, score - 2) },
+                { label: 'Midterm', val: score },
+                { label: 'Project', val: Math.min(100, score + 12) }
+            ];
+
+            categories.forEach((cat, idx) => {
+                const wrapper = document.createElement('div');
+                wrapper.className = 'bar-wrapper';
+                
+                const bar = document.createElement('div');
+                bar.className = 'bar';
+                bar.setAttribute('data-value', `${cat.val}%`);
+                bar.style.height = '0%';
+                
+                const label = document.createElement('div');
+                label.className = 'bar-label';
+                label.innerText = cat.label;
+                
+                wrapper.appendChild(bar);
+                wrapper.appendChild(label);
+                chart.appendChild(wrapper);
+
+                setTimeout(() => {
+                    bar.style.height = `${cat.val}%`;
+                }, 100 + (idx * 150));
+            });
+        }
+
+        function closeCourse() {
+            document.getElementById('course-detail').style.display = 'none';
+            document.getElementById('main-dash-view').style.display = 'flex';
+        }
+
+        // --- Tab 2: Argo CD Logic ---
+        function triggerSync() {
+            const btn = document.getElementById('sync-api-btn');
+            const statusBox = document.getElementById('api-status');
+            const diffBox = document.getElementById('api-diff');
+            const appBox = document.getElementById('api-app');
+            const podList = document.getElementById('pods-list');
+            const log = document.getElementById('sync-history-log');
+            
+            btn.disabled = true;
+            btn.innerText = 'SYNCING...';
+            diffBox.style.display = 'block';
+            
+            statusBox.innerHTML = `
+                <div class="status-dot progressing"></div>
+                <span class="text-cyan">Progressing</span>
+                <span style="color: var(--border);">|</span>
+                <span class="text-cyan">Syncing</span>
+            `;
+
+            // Pod rolling update animation
+            setTimeout(() => {
+                podList.innerHTML = `
+                    <div class="pod-node" style="border-color: var(--cyan);">
+                        <div class="status-dot progressing"></div>
+                        <div>
+                            <div style="font-weight:500;">api-pod-new1</div>
+                            <div style="font-size:0.7rem; color:var(--text-muted);">ContainerCreating | Restarts: 0 | Age: 2s</div>
+                        </div>
+                    </div>
+                    <div class="pod-node" style="opacity: 0.5;">
+                        <div class="status-dot out-of-sync"></div>
+                        <div>
+                            <div style="font-weight:500;">api-pod-xyz1</div>
+                            <div style="font-size:0.7rem; color:var(--text-muted);">Terminating | Restarts: 0 | Age: 4d</div>
+                        </div>
+                    </div>
+                `;
+            }, 1500);
+
+            setTimeout(() => {
+                appBox.style.borderColor = 'var(--border)';
+                btn.innerText = 'SYNCED';
+                btn.style.background = 'var(--emerald)';
+                btn.style.color = '#fff';
+                diffBox.style.display = 'none';
+
+                statusBox.innerHTML = `
+                    <div class="status-dot healthy"></div>
+                    <span class="text-emerald">Healthy</span>
+                    <span style="color: var(--border);">|</span>
+                    <span class="text-emerald">Synced</span>
+                `;
+
+                podList.innerHTML = `
+                    <div class="pod-node">
+                        <div class="status-dot healthy"></div>
+                        <div>
+                            <div style="font-weight:500;">api-pod-new1</div>
+                            <div style="font-size:0.7rem; color:var(--text-muted);">Running | Restarts: 0 | Age: 5s</div>
+                        </div>
+                    </div>
+                    <div class="pod-node">
+                        <div class="status-dot healthy"></div>
+                        <div>
+                            <div style="font-weight:500;">api-pod-new2</div>
+                            <div style="font-size:0.7rem; color:var(--text-muted);">Running | Restarts: 0 | Age: 3s</div>
+                        </div>
+                    </div>
+                    <div class="pod-node">
+                        <div class="status-dot healthy"></div>
+                        <div>
+                            <div style="font-weight:500;">api-pod-new3</div>
+                            <div style="font-size:0.7rem; color:var(--text-muted);">Running | Restarts: 0 | Age: 1s</div>
+                        </div>
+                    </div>
+                `;
+                
+                const now = new Date();
+                const timeStr = now.toISOString().split('T')[0] + ' ' + now.toTimeString().split(' ')[0];
+                log.innerHTML = `[${timeStr}] Sync successful to revision 9c4d2e (v1.2.5)<br>` + log.innerHTML;
+                
+            }, 4000);
+        }
+
+        // --- Tab 3: Grafana Canvas Logic ---
+        let grafanaInterval;
+        const chartsData = {
+            req: Array(20).fill(200),
+            lat: Array(20).fill(30),
+            cpu: Array(20).fill(45),
+            mem: Array(20).fill(400)
+        };
+
+        function drawChart(id, data, type, color) {
+            const canvas = document.getElementById(id);
+            if(!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width = canvas.parentElement.clientWidth - 32;
+            const h = canvas.height = canvas.parentElement.clientHeight - 50;
+
+            ctx.clearRect(0, 0, w, h);
+            
+            // Grid
+            ctx.strokeStyle = 'rgba(255,255,255,0.05)';
+            ctx.lineWidth = 1;
+            for(let i=0; i<5; i++) {
+                ctx.beginPath();
+                ctx.moveTo(0, h - (i * h/4));
+                ctx.lineTo(w, h - (i * h/4));
+                ctx.stroke();
+            }
+
+            // Path
+            const max = Math.max(...data) * 1.2;
+            const min = type === 'line' ? 0 : Math.min(...data) * 0.8;
+            const range = max - min;
+            
+            const points = data.map((val, i) => ({
+                x: (i / (data.length - 1)) * w,
+                y: h - ((val - min) / range) * h
+            }));
+
+            ctx.beginPath();
+            ctx.moveTo(points[0].x, points[0].y);
+            for(let i=1; i<points.length; i++) {
+                // Smooth curve approximation
+                const xc = (points[i].x + points[i-1].x) / 2;
+                const yc = (points[i].y + points[i-1].y) / 2;
+                ctx.quadraticCurveTo(points[i-1].x, points[i-1].y, xc, yc);
+            }
+            ctx.lineTo(points[points.length-1].x, points[points.length-1].y);
+
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            if(type === 'area') {
+                ctx.lineTo(w, h);
+                ctx.lineTo(0, h);
+                ctx.fillStyle = color.replace(')', ', 0.2)').replace('rgb', 'rgba');
+                ctx.fill();
+            }
+        }
+
+        function initGrafana() {
+            if(grafanaInterval) clearInterval(grafanaInterval);
+            
+            grafanaInterval = setInterval(() => {
+                // Update data
+                chartsData.req.shift();
+                chartsData.req.push(150 + Math.random() * 100);
+                
+                chartsData.lat.shift();
+                chartsData.lat.push(Math.random() > 0.9 ? 150 + Math.random() * 50 : 20 + Math.random() * 30);
+                
+                chartsData.cpu.shift();
+                chartsData.cpu.push(30 + Math.random() * 30);
+                
+                chartsData.mem.shift();
+                const lastMem = chartsData.mem[chartsData.mem.length-1];
+                chartsData.mem.push(Math.min(600, lastMem + (Math.random() * 10 - 4)));
+
+                // Draw
+                drawChart('chart-req', chartsData.req, 'line', 'rgb(0, 240, 255)');
+                drawChart('chart-lat', chartsData.lat, 'line', 'rgb(234, 179, 8)');
+                drawChart('chart-cpu', chartsData.cpu, 'area', 'rgb(16, 185, 129)');
+                drawChart('chart-mem', chartsData.mem, 'area', 'rgb(167, 139, 250)');
+            }, 1000);
+        }
+
+        // --- Tab 4: VPC Map Hover ---
+        const tooltip = document.getElementById('vpc-tooltip');
+        document.querySelectorAll('.hoverable').forEach(el => {
+            el.addEventListener('mousemove', (e) => {
+                const info = el.getAttribute('data-info').split('\\n');
+                let html = `<h4>${info[0]}</h4>`;
+                for(let i=1; i<info.length; i++) html += `<div>${info[i]}</div>`;
+                
+                tooltip.innerHTML = html;
+                tooltip.style.opacity = '1';
+                
+                // Position
+                const containerRect = document.querySelector('.vpc-container').getBoundingClientRect();
+                tooltip.style.left = (e.clientX - containerRect.left + 15) + 'px';
+                tooltip.style.top = (e.clientY - containerRect.top + 15) + 'px';
+            });
+            
+            el.addEventListener('mouseleave', () => {
+                tooltip.style.opacity = '0';
+            });
+        });
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="/js/site-preferences.js?v=20261011-1"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lakshay Walia | Draw-to-Code Cloud Architecture Builder</title>
+    <meta name="description" content="An interactive engineering lab for arranging cloud components and inspecting generated Docker Compose and Terraform scaffolding.">
+    <link rel="canonical" href="https://lakshaywalia.com/tools/architecture-builder.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #04060a;
+            --bg-panel: #0d121c;
+            --cyan: #00f0ff;
+            --emerald: #10b981;
+            --violet: #a78bfa;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #1e293b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background-color: rgba(13, 18, 28, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 100;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+            color: var(--text-main);
+        }
+
+        .logo {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--cyan);
+            letter-spacing: -1px;
+        }
+
+        .title {
+            font-weight: 500;
+            font-size: 1.1rem;
+        }
+
+        .back-link {
+            color: var(--violet);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        .back-link:hover {
+            color: #d8b4fe;
+        }
+
+        /* Layout */
+        .main-container {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        /* Palette */
+        .palette {
+            width: 250px;
+            background-color: var(--bg-panel);
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            padding: 1rem;
+            overflow-y: auto;
+        }
+
+        .palette h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .component-item {
+            background-color: rgba(30, 41, 59, 0.5);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 0.8rem;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .component-item:hover {
+            border-color: var(--cyan);
+            background-color: rgba(0, 240, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* Canvas */
+        .canvas-area {
+            flex: 1;
+            position: relative;
+            background-image: 
+                radial-gradient(circle at 2px 2px, rgba(148, 163, 184, 0.1) 1px, transparent 0);
+            background-size: 30px 30px;
+            overflow: hidden;
+        }
+
+        .controls {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            display: flex;
+            gap: 0.5rem;
+            z-index: 10;
+        }
+
+        .btn {
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .btn:hover {
+            background: rgba(255,255,255,0.05);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, rgba(0, 240, 255, 0.2), rgba(167, 139, 250, 0.2));
+            border-color: var(--cyan);
+            color: var(--cyan);
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, rgba(0, 240, 255, 0.3), rgba(167, 139, 250, 0.3));
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
+        }
+
+        .btn-emerald {
+            border-color: var(--emerald);
+            color: var(--emerald);
+        }
+
+        /* Node */
+        .node {
+            position: absolute;
+            background: var(--bg-panel);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1rem;
+            min-width: 150px;
+            cursor: grab;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            user-select: none;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        
+        .node:active {
+            cursor: grabbing;
+        }
+
+        .node:hover {
+            border-color: var(--violet);
+            box-shadow: 0 0 15px rgba(167, 139, 250, 0.3);
+            z-index: 20;
+        }
+
+        .node-title {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.5rem;
+        }
+
+        .node-props {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .node-delete {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            opacity: 0.5;
+        }
+        .node-delete:hover {
+            opacity: 1;
+            color: #ef4444;
+        }
+
+        /* Code Panel */
+        .code-panel {
+            width: 400px;
+            background-color: var(--bg-panel);
+            border-left: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .code-tabs {
+            display: flex;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .code-tab {
+            flex: 1;
+            text-align: center;
+            padding: 1rem;
+            cursor: pointer;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .code-tab.active {
+            color: var(--cyan);
+            border-bottom-color: var(--cyan);
+            background: rgba(0, 240, 255, 0.05);
+        }
+
+        .code-content {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.85rem;
+            color: #e2e8f0;
+            white-space: pre;
+        }
+
+        .code-content::-webkit-scrollbar,
+        .palette::-webkit-scrollbar {
+            width: 6px;
+        }
+        .code-content::-webkit-scrollbar-thumb,
+        .palette::-webkit-scrollbar-thumb {
+            background-color: var(--border-color);
+            border-radius: 3px;
+        }
+
+        /* SVG Lines */
+        #svg-lines {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .connection-line {
+            stroke: var(--violet);
+            stroke-width: 2;
+            fill: none;
+            stroke-dasharray: 5,5;
+            animation: dash 20s linear infinite;
+        }
+
+        @keyframes dash {
+            to {
+                stroke-dashoffset: -1000;
+            }
+        }
+
+        :focus-visible {
+            outline: 3px solid #f4c86a;
+            outline-offset: 3px;
+        }
+
+        @media (max-width: 840px) {
+            body {
+                height: auto;
+                min-height: 100vh;
+                overflow: auto;
+            }
+
+            .navbar {
+                padding: 0.8rem 1rem;
+                gap: 1rem;
+            }
+
+            .navbar-brand {
+                gap: 0.65rem;
+            }
+
+            .title {
+                max-width: 190px;
+                font-size: 0.95rem;
+                line-height: 1.2;
+            }
+
+            .back-link {
+                min-height: 44px;
+                display: inline-flex;
+                align-items: center;
+                text-align: right;
+            }
+
+            .main-container {
+                display: flex;
+                flex-direction: column;
+                overflow: visible;
+            }
+
+            .palette {
+                width: 100%;
+                display: flex;
+                flex-direction: row;
+                gap: 0.55rem;
+                padding: 0.8rem;
+                overflow-x: auto;
+                border-right: 0;
+                border-bottom: 1px solid var(--border-color);
+            }
+
+            .palette h3 {
+                min-width: max-content;
+                display: flex;
+                align-items: center;
+                margin: 0 0.4rem 0 0;
+            }
+
+            .component-item {
+                min-width: max-content;
+                min-height: 44px;
+                margin: 0;
+                color: var(--text-main);
+            }
+
+            .canvas-area {
+                flex: none;
+                width: 100%;
+                height: 520px;
+                min-height: 520px;
+            }
+
+            .controls {
+                position: relative;
+                top: auto;
+                right: auto;
+                display: flex;
+                flex-wrap: wrap;
+                padding: 0.75rem;
+                background: rgba(4, 6, 10, 0.86);
+            }
+
+            .btn {
+                min-height: 44px;
+            }
+
+            .code-panel {
+                width: 100%;
+                height: 440px;
+                min-height: 440px;
+                border-top: 1px solid var(--border-color);
+                border-left: 0;
+            }
+
+            .code-tab {
+                min-height: 48px;
+                padding: 0.8rem 0.55rem;
+            }
+
+            .code-content {
+                overflow: auto;
+                font-size: 0.78rem;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .navbar .logo {
+                font-size: 1.1rem;
+            }
+
+            .title {
+                max-width: 145px;
+                font-size: 0.82rem;
+            }
+
+            .back-link {
+                font-size: 0.78rem;
+            }
+
+            .canvas-area {
+                height: 460px;
+                min-height: 460px;
+            }
+
+            .code-panel {
+                height: 380px;
+                min-height: 380px;
+            }
+        }
+        
+    </style>
+    <link rel="stylesheet" href="/css/glass-labs.css?v=20260730-4">
+    <link rel="stylesheet" href="/css/site-unified.css?v=20260806-2">
+  <link rel="stylesheet" href="/css/future.css?v=20261011-1">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="../index.html" class="navbar-brand">
+            <span class="logo">LW</span>
+            <h1 class="title">Draw-to-Code Architecture Builder</h1>
+        </a>
+        <a href="../index.html" class="back-link">← Back to Portfolio</a>
+    </nav>
+
+    <main class="main-container">
+        <div class="palette">
+            <h3>Components</h3>
+            <!-- Palette items -->
+            <button type="button" class="component-item" data-type="aws-ec2">🖥️ AWS EC2</button>
+            <button type="button" class="component-item" data-type="k3s-node">☸️ K3s Node</button>
+            <button type="button" class="component-item" data-type="rds-postgres">🐘 RDS PostgreSQL</button>
+            <button type="button" class="component-item" data-type="redis">⚡ Redis Cache</button>
+            <button type="button" class="component-item" data-type="nginx">🌐 Nginx Proxy</button>
+            <button type="button" class="component-item" data-type="docker">🐳 Docker Container</button>
+            <button type="button" class="component-item" data-type="argocd">🐙 Argo CD</button>
+            <button type="button" class="component-item" data-type="s3-bucket">🪣 S3 Bucket</button>
+            <button type="button" class="component-item" data-type="celery">⚙️ Celery Worker</button>
+        </div>
+
+        <div class="canvas-area" id="canvas">
+            <div class="controls">
+                <button class="btn btn-emerald" id="btn-sample">📂 Load Sample Stack</button>
+                <button class="btn" id="btn-clear">🗑️ Clear Canvas</button>
+                <button class="btn btn-primary" id="btn-download">⚡ Download Code</button>
+            </div>
+            <svg id="svg-lines"></svg>
+            <div id="nodes-container"></div>
+        </div>
+
+        <div class="code-panel">
+            <div class="code-tabs">
+                <button class="code-tab active" data-target="compose">docker-compose.yml</button>
+                <button class="code-tab" data-target="terraform">main.tf</button>
+            </div>
+            <div class="code-content" id="code-output"></div>
+        </div>
+    </main>
+
+    <script>
+        const canvas = document.getElementById('canvas');
+        const nodesContainer = document.getElementById('nodes-container');
+        const codeOutput = document.getElementById('code-output');
+        const svgLines = document.getElementById('svg-lines');
+        
+        let nodes = [];
+        let connections = [];
+        let activeTab = 'compose';
+        let nodeIdCounter = 0;
+
+        let isDragging = false;
+        let dragNode = null;
+        let startX, startY, initialX, initialY;
+
+        // Add component from palette
+        document.querySelectorAll('.component-item').forEach(item => {
+            item.addEventListener('click', () => {
+                const type = item.getAttribute('data-type');
+                const title = item.textContent;
+                addNode(type, title, 100 + (nodes.length * 20), 100 + (nodes.length * 20));
+            });
+        });
+
+        function addNode(type, title, x, y, id = null) {
+            const nodeId = id || `node_${nodeIdCounter++}`;
+            const cleanTitle = title.replace(/[^a-zA-Z0-9\s]/g, '').trim().replace(/\s+/g, '-').toLowerCase();
+            
+            const nodeData = {
+                id: nodeId,
+                type,
+                title: cleanTitle,
+                originalTitle: title,
+                x,
+                y,
+                port: type.includes('postgres') ? 5432 : (type.includes('redis') ? 6379 : (type.includes('nginx') ? 80 : 8080))
+            };
+            nodes.push(nodeData);
+            renderNode(nodeData);
+            generateCode();
+            return nodeId;
+        }
+
+        function renderNode(nodeData) {
+            const el = document.createElement('div');
+            el.className = 'node';
+            el.id = nodeData.id;
+            el.style.left = nodeData.x + 'px';
+            el.style.top = nodeData.y + 'px';
+            
+            el.innerHTML = `
+                <div class="node-delete" onclick="deleteNode('${nodeData.id}')">✖</div>
+                <div class="node-title">${nodeData.originalTitle}</div>
+                <div class="node-props">
+                    Port: ${nodeData.port}<br>
+                    ID: ${nodeData.title}
+                </div>
+            `;
+
+            // Dragging logic
+            el.addEventListener('mousedown', (e) => {
+                if(e.target.className === 'node-delete') return;
+                isDragging = true;
+                dragNode = el;
+                startX = e.clientX;
+                startY = e.clientY;
+                initialX = nodeData.x;
+                initialY = nodeData.y;
+                el.style.zIndex = 30;
+            });
+
+            nodesContainer.appendChild(el);
+        }
+
+        window.addEventListener('mousemove', (e) => {
+            if (!isDragging || !dragNode) return;
+            const dx = e.clientX - startX;
+            const dy = e.clientY - startY;
+            const newX = initialX + dx;
+            const newY = initialY + dy;
+            
+            dragNode.style.left = newX + 'px';
+            dragNode.style.top = newY + 'px';
+            
+            const nodeData = nodes.find(n => n.id === dragNode.id);
+            if(nodeData) {
+                nodeData.x = newX;
+                nodeData.y = newY;
+            }
+            drawConnections();
+        });
+
+        window.addEventListener('mouseup', () => {
+            if (dragNode) {
+                dragNode.style.zIndex = 20;
+            }
+            isDragging = false;
+            dragNode = null;
+        });
+
+        window.deleteNode = function(id) {
+            nodes = nodes.filter(n => n.id !== id);
+            connections = connections.filter(c => c.from !== id && c.to !== id);
+            const el = document.getElementById(id);
+            if(el) el.remove();
+            drawConnections();
+            generateCode();
+        };
+
+        function addConnection(fromId, toId) {
+            connections.push({from: fromId, to: toId});
+            drawConnections();
+            generateCode();
+        }
+
+        function drawConnections() {
+            svgLines.innerHTML = '';
+            connections.forEach(conn => {
+                const fromNode = nodes.find(n => n.id === conn.from);
+                const toNode = nodes.find(n => n.id === conn.to);
+                
+                if(fromNode && toNode) {
+                    const x1 = fromNode.x + 75; // Approx center
+                    const y1 = fromNode.y + 40;
+                    const x2 = toNode.x + 75;
+                    const y2 = toNode.y + 40;
+                    
+                    const line = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                    line.setAttribute('class', 'connection-line');
+                    const d = `M ${x1} ${y1} C ${(x1+x2)/2} ${y1}, ${(x1+x2)/2} ${y2}, ${x2} ${y2}`;
+                    line.setAttribute('d', d);
+                    svgLines.appendChild(line);
+                }
+            });
+        }
+
+        // Code Generation
+        function generateCode() {
+            if (activeTab === 'compose') {
+                codeOutput.textContent = generateDockerCompose();
+            } else {
+                codeOutput.textContent = generateTerraform();
+            }
+        }
+
+        function generateDockerCompose() {
+            if(nodes.length === 0) return "# Add components to generate docker-compose.yml\nversion: '3.8'\nservices: {}";
+            
+            let code = "version: '3.8'\n\nservices:\n";
+            nodes.forEach(node => {
+                code += `  ${node.title}:\n`;
+                if(node.type.includes('postgres')) {
+                    code += `    image: postgres:14-alpine\n`;
+                    code += `    environment:\n      - POSTGRES_PASSWORD=secret\n`;
+                } else if(node.type.includes('redis')) {
+                    code += `    image: redis:alpine\n`;
+                } else if(node.type.includes('nginx')) {
+                    code += `    image: nginx:alpine\n`;
+                } else {
+                    code += `    image: ${node.title}-image:latest\n`;
+                }
+                code += `    ports:\n      - "${node.port}:${node.port}"\n`;
+                
+                const deps = connections.filter(c => c.from === node.id).map(c => nodes.find(n => n.id === c.to)?.title);
+                if(deps.length > 0 && deps[0]) {
+                    code += `    depends_on:\n`;
+                    deps.forEach(d => { code += `      - ${d}\n`; });
+                }
+                code += "\n";
+            });
+            return code;
+        }
+
+        function generateTerraform() {
+            if(nodes.length === 0) return "# Add components to generate main.tf\nprovider \"aws\" {\n  region = \"us-east-1\"\n}";
+            
+            let code = "provider \"aws\" {\n  region = \"us-east-1\"\n}\n\n";
+            nodes.forEach(node => {
+                if(node.type.includes('ec2')) {
+                    code += `resource "aws_instance" "${node.title}" {\n  ami           = "ami-0c55b159cbfafe1f0"\n  instance_type = "t3.micro"\n  tags = {\n    Name = "${node.originalTitle}"\n  }\n}\n\n`;
+                } else if(node.type.includes('s3')) {
+                    code += `resource "aws_s3_bucket" "${node.title}" {\n  bucket = "${node.title}-bucket-lw"\n}\n\n`;
+                } else if(node.type.includes('postgres')) {
+                    code += `resource "aws_db_instance" "${node.title}" {\n  allocated_storage = 20\n  engine           = "postgres"\n  instance_class   = "db.t3.micro"\n}\n\n`;
+                } else {
+                    code += `# Terraform resource for ${node.originalTitle} would go here\n# resource "aws_ecs_service" "${node.title}" { ... }\n\n`;
+                }
+            });
+            return code;
+        }
+
+        // Tabs
+        document.querySelectorAll('.code-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.code-tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                activeTab = tab.getAttribute('data-target');
+                generateCode();
+            });
+        });
+
+        // Buttons
+        document.getElementById('btn-clear').addEventListener('click', () => {
+            nodes = [];
+            connections = [];
+            nodesContainer.innerHTML = '';
+            svgLines.innerHTML = '';
+            generateCode();
+        });
+
+        document.getElementById('btn-sample').addEventListener('click', () => {
+            document.getElementById('btn-clear').click();
+            
+            const n1 = addNode('nginx', '🌐 Nginx Proxy', 100, 200);
+            const n2 = addNode('docker', '🐳 Frontend App', 300, 100);
+            const n3 = addNode('docker', '🐳 Backend API', 300, 300);
+            const n4 = addNode('redis', '⚡ Redis Cache', 550, 150);
+            const n5 = addNode('rds-postgres', '🐘 RDS PostgreSQL', 550, 400);
+            const n6 = addNode('s3-bucket', '🪣 S3 Media', 550, 280);
+
+            addConnection(n1, n2);
+            addConnection(n1, n3);
+            addConnection(n3, n4);
+            addConnection(n3, n5);
+            addConnection(n3, n6);
+        });
+
+        document.getElementById('btn-download').addEventListener('click', () => {
+            const content = activeTab === 'compose' ? generateDockerCompose() : generateTerraform();
+            const filename = activeTab === 'compose' ? 'docker-compose.yml' : 'main.tf';
+            const blob = new Blob([content], { type: 'text/plain' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = filename;
+            link.click();
+        });
+
+        // Initialize empty code
+        generateCode();
+
+    </script>
+</body>
+</html>

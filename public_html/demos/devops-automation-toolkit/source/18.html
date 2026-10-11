@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><title>docker-compose/43-compose-logging-stack/docker-compose.yml</title><style>body{background:#101416;color:#e5e7eb;padding:30px;font:14px/1.7 monospace}pre{white-space:pre-wrap}</style><h1>docker-compose/43-compose-logging-stack/docker-compose.yml</h1><pre>services:
+  loki:
+    image: grafana/loki:latest
+    ports: [&quot;3100:3100&quot;]
+  grafana:
+    image: grafana/grafana
+    ports: [&quot;3000:3000&quot;]
+  promtail:
+    image: grafana/promtail:latest
+    volumes:
+      - /var/log:/var/log:ro
+</pre>

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <script src="/js/site-preferences.js?v=20261011-1"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kobo Command Center Case Study — Lakshay Walia</title>
+  <meta name="description" content="How a customized 13-service data platform was turned into a repeatable deployment with generated secrets, health checks, startup automation, recovery guidance, and operator handover.">
+  <link rel="canonical" href="https://lakshaywalia.com/work/kobo-command-center.html">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article"><meta property="og:title" content="Kobo Command Center Case Study"><meta property="og:description" content="From a long manual setup to a repeatable, operator-ready deployment."><meta property="og:url" content="https://lakshaywalia.com/work/kobo-command-center.html"><meta property="og:image" content="https://lakshaywalia.com/og.png">
+  <link rel="stylesheet" href="/css/styles.css?v=20260730-14">
+  <link rel="stylesheet" href="/css/site-unified.css?v=20260806-2">
+  <script defer src="/js/main.js?v=20261011-1"></script>
+  <link rel="stylesheet" href="/css/future.css?v=20261011-1">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header" data-site-header><div class="shell nav-shell"><a class="brand" href="/" aria-label="Lakshay Walia home"><span class="brand-mark" aria-hidden="true">LW</span><span class="brand-copy"><strong>Lakshay Walia</strong><small>Cloud, DevOps & AI Engineer</small></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation" data-menu-toggle><span></span><span></span><span></span></button><nav class="site-nav" id="site-nav" aria-label="Primary navigation" data-site-nav><a href="/#work">Work</a><a href="/projects.html">Projects</a><a href="/#about">About</a><a href="/writing/">Writing</a><a href="/lab.html">Lab</a><a href="/#contact">Contact</a><a href="/resume.html">Résumé</a></nav></div></header>
+  <main id="main">
+    <section class="subpage-hero">
+      <div class="shell">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/#work">Work</a><span>/</span><span>Kobo Command Center</span></nav>
+        <p class="section-kicker">Client delivery · July 2026</p>
+        <h1>Kobo Command Center</h1>
+        <p>A customized data platform packaged as a repeatable 13-service deployment with secure configuration, health-aware startup, recovery guidance, and an operator-focused handover.</p>
+        <div class="article-meta"><span>Docker Compose</span><span>Django</span><span>PostGIS</span><span>Redis</span><span>Linux</span></div>
+      </div>
+    </section>
+    <section class="page-section">
+      <div class="shell case-intro-grid">
+        <article class="prose">
+          <h2>The problem</h2>
+          <p>The platform involved multiple interdependent services, environment variables, storage paths, and startup requirements. A manual install demanded too many repeated decisions and made recovery dependent on the person who performed the original setup.</p>
+          <blockquote>The goal was not merely to start containers. It was to create a delivery path another operator could understand, verify, and recover.</blockquote>
+          <h3>My role</h3>
+          <p>I structured the deployment workflow, environment generation, service health checks, startup behavior, verification steps, backup guidance, and sanitized handover material.</p>
+          <h3>Key constraints</h3>
+          <ul>
+            <li>Thirteen services needed deterministic startup and dependency handling.</li>
+            <li>Secrets could not remain as shared defaults in the deployment package.</li>
+            <li>The system had to survive host restarts without a manual recovery ritual.</li>
+            <li>Operators needed clear checks for “installed,” “healthy,” and “recoverable.”</li>
+          </ul>
+        </article>
+        <aside class="fact-card">
+          <h2>Project facts</h2>
+          <dl class="fact-list">
+            <div><dt>Context</dt><dd>Client data platform</dd></div>
+            <div><dt>Services</dt><dd>13 containerized components</dd></div>
+            <div><dt>Before</dt><dd>~4-hour manual setup</dd></div>
+            <div><dt>After</dt><dd>~12-minute automated path</dd></div>
+            <div><dt>Handover</dt><dd>38-page operator report</dd></div>
+            <div><dt>Code access</dt><dd>Sanitized samples only</dd></div>
+          </dl>
+          <a class="button button-primary button-full" href="/sample-code/kobo-command-center/demo/index.html">Open simulation</a>
+        </aside>
+      </div>
+    </section>
+    <section class="page-section page-section-alt">
+      <div class="shell">
+        <div class="section-heading"><div><p class="section-kicker">Engineering decisions</p><h2>Automation with an operator at the end.</h2></div><p>The installation path was designed together with verification and recovery, not as a separate afterthought.</p></div>
+        <div class="decision-grid">
+          <article class="decision-card"><span>01 · Configuration</span><h3>Generate secrets at install time</h3><p>Environment values are created for the deployment instead of shipping shared production defaults.</p></article>
+          <article class="decision-card"><span>02 · Startup</span><h3>Gate dependencies on health</h3><p>Service order follows actual readiness signals rather than only container creation order.</p></article>
+          <article class="decision-card"><span>03 · Operations</span><h3>Treat system startup as a feature</h3><p>Systemd integration brings the platform back through a documented path after host restart.</p></article>
+          <article class="decision-card"><span>04 · Recovery</span><h3>Make backup steps explicit</h3><p>Data locations, verification, and restore expectations are part of the delivered operator workflow.</p></article>
+          <article class="decision-card"><span>05 · Supply chain</span><h3>Pin what should not drift</h3><p>Images and packaged artifacts are versioned to reduce surprise changes during future installations.</p></article>
+          <article class="decision-card"><span>06 · Handover</span><h3>Document normal and failure paths</h3><p>The report covers health checks, recurring tasks, recovery, and troubleshooting—not only installation.</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="page-section">
+      <div class="shell case-intro-grid">
+        <article class="prose">
+          <h2>Representative deployment structure</h2>
+          <pre><code>services:
+  postgres:
+    image: postgis/postgis:15-3.3
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  application:
+    depends_on:
+      postgres:
+        condition: service_healthy</code></pre>
+          <h3>Outcome</h3>
+          <p>The resulting package reduced repetitive setup work, created a consistent verification path, and gave operators a concrete reference for startup, backup, and recovery. The most valuable result was not the shorter install alone—it was reducing knowledge that existed only in one person’s memory.</p>
+        </article>
+        <aside class="fact-card"><h2>Continue exploring</h2><p>Use the interactive simulation to inspect the delivery flow, then review the related article for the reasoning behind dependency and health design.</p><a class="button button-primary button-full" href="/sample-code/kobo-command-center/demo/index.html">Open simulation</a><a class="button button-secondary button-full" href="/writing/deploying-13-service-stacks.html">Read the article</a></aside>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="shell footer-bottom"><span>© <span data-year>2026</span> Lakshay Walia</span><a href="/#contact">Discuss a similar project →</a></div></footer>
+</body>
+</html>

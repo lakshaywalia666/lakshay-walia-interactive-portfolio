@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><title>docker-compose/48-compose-traefik-reverse-proxy/docker-compose.yml</title><style>body{background:#101416;color:#e5e7eb;padding:30px;font:14px/1.7 monospace}pre{white-space:pre-wrap}</style><h1>docker-compose/48-compose-traefik-reverse-proxy/docker-compose.yml</h1><pre>services:
+  traefik:
+    image: traefik:v3.0
+    command:
+      - --api.dashboard=true
+      - --providers.docker=true
+      - --entrypoints.web.address=:80
+    ports: [&quot;80:80&quot;, &quot;8080:8080&quot;]
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+</pre>

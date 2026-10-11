@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><title>github-actions/71-reusable-k8s-deploy.yml</title><style>body{background:#101416;color:#e5e7eb;padding:30px;font:14px/1.7 monospace}pre{white-space:pre-wrap}</style><h1>github-actions/71-reusable-k8s-deploy.yml</h1><pre>name: Reusable K8s Deploy
+on:
+  workflow_call:
+    inputs:
+      namespace:
+        required: true
+        type: string
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: kubectl -n ${{ inputs.namespace }} apply -f k8s/
+</pre>

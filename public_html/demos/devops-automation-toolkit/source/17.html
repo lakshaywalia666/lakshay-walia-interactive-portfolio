@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><title>docker-compose/42-compose-monitoring-stack/prometheus.yml</title><style>body{background:#101416;color:#e5e7eb;padding:30px;font:14px/1.7 monospace}pre{white-space:pre-wrap}</style><h1>docker-compose/42-compose-monitoring-stack/prometheus.yml</h1><pre>global:
+  scrape_interval: 15s
+scrape_configs:
+  - job_name: node
+    static_configs:
+      - targets: [&quot;node-exporter:9100&quot;]
+</pre>
