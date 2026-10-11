@@ -1,1 +1,1 @@
-// The project collection now links to actual application previews.
+// The project collection now links to working project demos.

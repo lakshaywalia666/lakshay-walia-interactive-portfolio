@@ -19,13 +19,7 @@
     "kind": "application",
     "localDemoUrl": "http://127.0.0.1:9013/",
     "publicDemoUrl": null,
-    "githubUrl": "https://github.com/lakshaywalia666/resilienceops-control-plane",
-    "screenshots": [
-      {
-        "url": "/assets/project-previews/resilienceops-control-plane.png",
-        "caption": "Actual application · sample data"
-      }
-    ]
+    "githubUrl": "https://github.com/lakshaywalia666/resilienceops-control-plane"
   },
   {
     "id": "lw-erp",
@@ -47,13 +41,7 @@
     "kind": "application",
     "localDemoUrl": "http://127.0.0.1:9025/demo",
     "publicDemoUrl": null,
-    "githubUrl": "https://github.com/lakshaywalia666/lw-erp",
-    "screenshots": [
-      {
-        "url": "/assets/project-previews/lw-erp.png",
-        "caption": "Actual application · sample data"
-      }
-    ]
+    "githubUrl": "https://github.com/lakshaywalia666/lw-erp"
   },
   {
     "id": "titan-ai-control-plane",
@@ -75,13 +63,7 @@
     "kind": "application",
     "localDemoUrl": "http://127.0.0.1:9022/",
     "publicDemoUrl": null,
-    "githubUrl": "https://github.com/lakshaywalia666/titan-ai-control-plane",
-    "screenshots": [
-      {
-        "url": "/assets/project-previews/titan-ai-control-plane.png",
-        "caption": "Actual application · sample data"
-      }
-    ]
+    "githubUrl": "https://github.com/lakshaywalia666/titan-ai-control-plane"
   },
   {
     "id": "fieldops-form-platform",
@@ -103,17 +85,7 @@
     "kind": "application",
     "localDemoUrl": "http://127.0.0.1:9035/demo/",
     "publicDemoUrl": null,
-    "githubUrl": "https://github.com/lakshaywalia666/fieldops-form-platform",
-    "screenshots": [
-      {
-        "url": "/assets/project-previews/fieldops-form-platform.png",
-        "caption": "Actual application · sample data"
-      },
-      {
-        "url": "/assets/project-previews/fieldops-person-record.png",
-        "caption": "Registry record · fictional resident"
-      }
-    ]
+    "githubUrl": "https://github.com/lakshaywalia666/fieldops-form-platform"
   },
   {
     "id": "queuecare-clinic-queue",
@@ -135,13 +107,7 @@
     "kind": "application",
     "localDemoUrl": "http://127.0.0.1:9033/doctor",
     "publicDemoUrl": null,
-    "githubUrl": "https://github.com/lakshaywalia666/queuecare-clinic-queue",
-    "screenshots": [
-      {
-        "url": "/assets/project-previews/queuecare-clinic-queue.png",
-        "caption": "Actual application · sample data"
-      }
-    ]
+    "githubUrl": "https://github.com/lakshaywalia666/queuecare-clinic-queue"
   },
   {
     "id": "educenter-management-platform",
@@ -162,13 +128,7 @@
     "kind": "application",
     "localDemoUrl": "http://127.0.0.1:9016/",
     "publicDemoUrl": null,
-    "githubUrl": "https://github.com/lakshaywalia666/educenter-management-platform",
-    "screenshots": [
-      {
-        "url": "/assets/project-previews/educenter-management-platform.png",
-        "caption": "Actual application · sample data"
-      }
-    ]
+    "githubUrl": "https://github.com/lakshaywalia666/educenter-management-platform"
   },
   {
     "id": "calmspace-focus-studio",
@@ -190,17 +150,7 @@
     "kind": "application",
     "localDemoUrl": "http://127.0.0.1:9034/",
     "publicDemoUrl": "/demos/calmspace-focus-studio/",
-    "githubUrl": "https://github.com/lakshaywalia666/calmspace-focus-studio",
-    "screenshots": [
-      {
-        "url": "/assets/project-previews/calmspace-focus-studio.png",
-        "caption": "Actual application · sample data"
-      },
-      {
-        "url": "/assets/project-previews/calmspace-breathing.png",
-        "caption": "Breathing session · actual countdown"
-      }
-    ]
+    "githubUrl": "https://github.com/lakshaywalia666/calmspace-focus-studio"
   },
   {
     "id": "cloudpos-retail-platform",
@@ -221,13 +171,7 @@
     "kind": "application",
     "localDemoUrl": "http://127.0.0.1:9011/demo-login",
     "publicDemoUrl": null,
-    "githubUrl": "https://github.com/lakshaywalia666/cloudpos-retail-platform",
-    "screenshots": [
-      {
-        "url": "/assets/project-previews/cloudpos-retail-platform.png",
-        "caption": "Actual application · sample data"
-      }
-    ]
+    "githubUrl": "https://github.com/lakshaywalia666/cloudpos-retail-platform"
   },
   {
     "id": "retailops-delivery-lab",
@@ -249,13 +193,7 @@
     "kind": "application",
     "localDemoUrl": "http://127.0.0.1:9018/",
     "publicDemoUrl": null,
-    "githubUrl": "https://github.com/lakshaywalia666/retailops-delivery-lab",
-    "screenshots": [
-      {
-        "url": "/assets/project-previews/retailops-delivery-lab.png",
-        "caption": "Actual application · sample data"
-      }
-    ]
+    "githubUrl": "https://github.com/lakshaywalia666/retailops-delivery-lab"
   },
   {
     "id": "cloudmart-order-pipeline",
@@ -277,13 +215,7 @@
     "kind": "application",
     "localDemoUrl": "http://127.0.0.1:9014/docs",
     "publicDemoUrl": null,
-    "githubUrl": "https://github.com/lakshaywalia666/cloudmart-order-pipeline",
-    "screenshots": [
-      {
-        "url": "/assets/project-previews/cloudmart-order-pipeline.png",
-        "caption": "Actual application · sample data"
-      }
-    ]
+    "githubUrl": "https://github.com/lakshaywalia666/cloudmart-order-pipeline"
   },
   {
     "id": "aimforge-3d-trainer",
@@ -304,13 +236,7 @@
     "kind": "application",
     "localDemoUrl": "http://127.0.0.1:9012/",
     "publicDemoUrl": "/demos/aimforge-3d-trainer/",
-    "githubUrl": "https://github.com/lakshaywalia666/aimforge-3d-trainer",
-    "screenshots": [
-      {
-        "url": "/assets/project-previews/aimforge-3d-trainer.png",
-        "caption": "Actual WebGL scene · start screen"
-      }
-    ]
+    "githubUrl": "https://github.com/lakshaywalia666/aimforge-3d-trainer"
   },
   {
     "id": "gtsc-gemstone-suite",
@@ -331,13 +257,7 @@
     "kind": "application",
     "localDemoUrl": "http://127.0.0.1:9023/",
     "publicDemoUrl": null,
-    "githubUrl": "https://github.com/lakshaywalia666/gtsc-gemstone-suite",
-    "screenshots": [
-      {
-        "url": "/assets/project-previews/gtsc-gemstone-suite.png",
-        "caption": "Actual application · sample data"
-      }
-    ]
+    "githubUrl": "https://github.com/lakshaywalia666/gtsc-gemstone-suite"
   },
   {
     "id": "khayalgali-publishing-studio",
@@ -359,17 +279,7 @@
     "kind": "application",
     "localDemoUrl": "http://127.0.0.1:9024/",
     "publicDemoUrl": null,
-    "githubUrl": "https://github.com/lakshaywalia666/khayalgali-publishing-studio",
-    "screenshots": [
-      {
-        "url": "/assets/project-previews/khayalgali-publishing-studio.png",
-        "caption": "Actual application · sample data"
-      },
-      {
-        "url": "/assets/project-previews/khayalgali-writer-dashboard.png",
-        "caption": "Writer dashboard · fictional articles"
-      }
-    ]
+    "githubUrl": "https://github.com/lakshaywalia666/khayalgali-publishing-studio"
   },
   {
     "id": "jmd-gold-office",
@@ -390,13 +300,7 @@
     "kind": "application",
     "localDemoUrl": "http://127.0.0.1:9026/",
     "publicDemoUrl": null,
-    "githubUrl": "https://github.com/lakshaywalia666/jmd-gold-office",
-    "screenshots": [
-      {
-        "url": "/assets/project-previews/jmd-gold-office.png",
-        "caption": "Actual business landing page"
-      }
-    ]
+    "githubUrl": "https://github.com/lakshaywalia666/jmd-gold-office"
   },
   {
     "id": "homelab-operations-platform",
@@ -418,13 +322,7 @@
     "kind": "application",
     "localDemoUrl": "http://127.0.0.1:9019/demo",
     "publicDemoUrl": null,
-    "githubUrl": "https://github.com/lakshaywalia666/homelab-operations-platform",
-    "screenshots": [
-      {
-        "url": "/assets/project-previews/homelab-operations-platform.png",
-        "caption": "Live reference workload · Docker"
-      }
-    ]
+    "githubUrl": "https://github.com/lakshaywalia666/homelab-operations-platform"
   },
   {
     "id": "gitops-cluster-lab",
@@ -446,13 +344,7 @@
     "kind": "application",
     "localDemoUrl": "http://127.0.0.1:9020/",
     "publicDemoUrl": null,
-    "githubUrl": "https://github.com/lakshaywalia666/gitops-cluster-lab",
-    "screenshots": [
-      {
-        "url": "/assets/project-previews/gitops-cluster-lab.png",
-        "caption": "Live reference workload · Docker"
-      }
-    ]
+    "githubUrl": "https://github.com/lakshaywalia666/gitops-cluster-lab"
   },
   {
     "id": "astracloud-developer-platform",
@@ -473,8 +365,7 @@
     "kind": "source",
     "localDemoUrl": "http://127.0.0.1:9027/",
     "publicDemoUrl": "/demos/astracloud-developer-platform/",
-    "githubUrl": "https://github.com/lakshaywalia666/astracloud-developer-platform",
-    "screenshots": []
+    "githubUrl": "https://github.com/lakshaywalia666/astracloud-developer-platform"
   },
   {
     "id": "ubuntu-homelab-bootstrap",
@@ -495,8 +386,7 @@
     "kind": "source",
     "localDemoUrl": "http://127.0.0.1:9028/",
     "publicDemoUrl": "/demos/ubuntu-homelab-bootstrap/",
-    "githubUrl": "https://github.com/lakshaywalia666/ubuntu-homelab-bootstrap",
-    "screenshots": []
+    "githubUrl": "https://github.com/lakshaywalia666/ubuntu-homelab-bootstrap"
   },
   {
     "id": "secure-server-bootstrap",
@@ -517,8 +407,7 @@
     "kind": "source",
     "localDemoUrl": "http://127.0.0.1:9029/",
     "publicDemoUrl": "/demos/secure-server-bootstrap/",
-    "githubUrl": "https://github.com/lakshaywalia666/secure-server-bootstrap",
-    "screenshots": []
+    "githubUrl": "https://github.com/lakshaywalia666/secure-server-bootstrap"
   },
   {
     "id": "devops-automation-toolkit",
@@ -540,8 +429,7 @@
     "kind": "source",
     "localDemoUrl": "http://127.0.0.1:9030/",
     "publicDemoUrl": "/demos/devops-automation-toolkit/",
-    "githubUrl": "https://github.com/lakshaywalia666/devops-automation-toolkit",
-    "screenshots": []
+    "githubUrl": "https://github.com/lakshaywalia666/devops-automation-toolkit"
   },
   {
     "id": "research-workbench",
@@ -556,7 +444,6 @@
     "kind": "unavailable",
     "localDemoUrl": null,
     "publicDemoUrl": null,
-    "githubUrl": "https://github.com/lakshaywalia666/research-workbench",
-    "screenshots": []
+    "githubUrl": "https://github.com/lakshaywalia666/research-workbench"
   }
 ]
