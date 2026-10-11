@@ -1,4 +1,4 @@
-const CACHE_NAME = "lw-portfolio-v40";
+const CACHE_NAME = "lw-portfolio-v41";
 const CORE_ASSETS = [
   "/",
   "/index.html",
@@ -25,7 +25,7 @@ const CORE_ASSETS = [
 ];
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)));
+  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS.map(url => new Request(url, { cache: "reload" })))));
   self.skipWaiting();
 });
 
@@ -45,7 +45,7 @@ self.addEventListener("fetch", (event) => {
 
   if (request.mode === "navigate") {
     event.respondWith(
-      fetch(request)
+      fetch(request, { cache: "no-cache" })
         .then((response) => {
           if (response.ok) {
             const copy = response.clone();
