@@ -38,3 +38,5 @@ Sources checked 11 October 2026:
 - [Supported databases and tools](https://www.hostinger.com/support/which-databases-and-data-tools-are-supported-at-hostinger/)
 - [MariaDB on Web and Cloud hosting](https://www.hostinger.com/support/1583226-which-database-management-system-is-used-at-hostinger/)
 - [Node.js web apps on Business and Cloud](https://www.hostinger.com/support/how-to-deploy-a-nodejs-website-in-hostinger/)
+
+Project/software purchase and custom software enquiry routes use the existing contact form and database. The selected project is validated against the catalog and included in the stored message; no additional SQL schema or payment service is required.

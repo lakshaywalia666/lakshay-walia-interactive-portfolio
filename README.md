@@ -7,3 +7,5 @@ The public portfolio runs on Hostinger Business at lakshaywalia.com. CalmSpace a
 The original application backends still run in the isolated local Docker stack. Local browser editions link to those original apps when opened on localhost. The public browser editions need no backend hosting or SQL database. Only the portfolio contact endpoint uses PHP/MariaDB; its private configuration stays outside public_html and is excluded from Git, Docker and the ZIP.
 
 AimForge supports captured-mouse controls and a keyboard mode with a Fire button. The latter works when embedded browsers cannot capture the mouse.
+
+Visitors can enquire about buying a project or software, or request a custom build. Project cards, original UI galleries and browser editions link to the contact form with a known project selected. Three new enquiry types are validated by PHP. Project identity is checked against the public catalog and stored with the message. These are enquiries; prices, licensing, payment and delivery are discussed separately. Research Workbench links to a custom-build enquiry because no original implementation was supplied.

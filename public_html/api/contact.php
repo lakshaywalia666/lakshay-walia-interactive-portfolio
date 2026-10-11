@@ -77,8 +77,13 @@ $phone = clean_text($_POST['phone'] ?? '', 40);
 $scope = clean_text($_POST['scope'] ?? '', 160);
 $message = clean_text($_POST['message'] ?? '', 5000);
 $sourcePage = clean_text($_POST['source_page'] ?? '/', 255);
+$projectId = clean_text($_POST['project_id'] ?? '', 100);
+$projectName = '';
 
 $allowedScopes = [
+    'Buy an existing project',
+    'Buy software',
+    'Custom software development',
     'Full-time engineering role',
     'Freelance project',
     'Contract or consulting work',
@@ -109,6 +114,20 @@ if (!in_array($scope, $allowedScopes, true)) {
 
 if (mb_strlen($message, 'UTF-8') < 20) {
     respond(422, ['ok' => false, 'message' => 'Please add a little more detail about the project.']);
+}
+
+if ($projectId !== '') {
+    $catalog = json_decode((string) file_get_contents(dirname(__DIR__) . '/data/projects.json'), true);
+    foreach (is_array($catalog) ? $catalog : [] as $project) {
+        if (($project['id'] ?? '') === $projectId) {
+            $projectName = (string) $project['name'];
+            break;
+        }
+    }
+    if ($projectName === '') {
+        respond(422, ['ok' => false, 'message' => 'Please select a project from the collection.']);
+    }
+    $message = 'Project: ' . $projectName . ' (' . $projectId . ")\n\n" . mb_substr($message, 0, 4700, 'UTF-8');
 }
 
 $config = [
