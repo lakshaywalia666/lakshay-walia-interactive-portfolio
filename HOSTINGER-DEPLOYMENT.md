@@ -1,30 +1,24 @@
-# Portfolio upload for Hostinger
+# Portfolio deployed on Hostinger
 
-This site uses HTML, CSS, browser JavaScript, and the existing PHP contact endpoint. It requires no Node server, dependency installation, or build command on your hosting account.
+The portfolio is live at https://lakshaywalia.com/. Deployment is restricted to that domain's own directory. No other websites or account-wide settings were changed.
 
-1. Back up the existing domain files in Hostinger before replacing them.
-2. Open the domain's `public_html` folder in Hostinger File Manager.
-3. Upload `hostinger-public-html.zip` and extract its contents directly into that folder. The archive puts `index.html`, `.htaccess`, `css/`, `js/`, and the other website files at its root. Avoid creating an extra nested `public_html` folder.
-4. Keep your existing `private/contact-config.php` in the sibling `private` folder, outside `public_html`. The upload archive contains no private configuration or credentials.
-5. If the contact backend is not configured yet, follow `public_html/hostinger-setup/CONTACT_FORM_SETUP.txt` and import `database/contact_submissions.sql` into your MySQL database. The config example is in the local `_lakshaywalia.com/private` folder.
-6. Enable HTTPS for the domain. The included `.htaccess` redirects visitors to HTTPS and retains the site's existing security headers.
-7. Visit the site, check the résumé download, and submit one test inquiry on the live Hostinger installation. Confirm the inquiry appears in MySQL and that its notification arrives.
+The website uses static HTML, CSS and browser JavaScript, with PHP 8.3 and MariaDB for contact inquiries. Its WebGL scenes, frosted glass surfaces, bounded opening sequence, section entrances and page-opening feedback run in the browser; no Node server is required for the portfolio.
 
-The local static preview verifies the UI, links, and browser interactions. It does not execute PHP, send email, or validate the Hostinger database configuration.
+The deployment report is `hostinger-deployment-verification.json`. Each deployment first creates a private `public_html-before.tar.gz` backup under the domain's `.codex-deployments` directory. The report records the exact backup path for rollback. The current public files are also packaged as `hostinger-public-html.zip`; extract them directly into this domain's public_html when doing a manual upload.
 
-The original website is saved locally in `.codex-backups/2026-10-10-premium/public_html`. Do not upload this backup or `.codex-work` to the public website.
+The actual contact configuration is outside public_html in the domain's private/contact-config.php, with mode 0600. Credentials are excluded from GitHub, Docker, the ZIP and public website files. The contact schema is ready. An isolated invocation of the actual endpoint stored and retrieved a synthetic inquiry, then removed only that test record. Email was suppressed for that invocation; notification delivery has not been verified.
 
-Your current SIGN 3 role is shown as “DevOps Intern · SIGN 3 / Present.” No internship start date or unprovided responsibilities were added. The previous CCRAS internship uses Jun–Aug 2026, as recorded in your original downloadable résumé.
+The local static Docker preview intentionally returns HTTP 503 for PHP. The hosted contact endpoint runs on PHP and uses the configured database.
 
-Hostinger's supported technologies reference: https://www.hostinger.com/support/which-programming-languages-and-frameworks-are-supported-at-hostinger/
+The SIGN 3 role is shown as DevOps Intern / Present, with no invented internship date or responsibilities. Every project has a paragraph describing its function, implementation and purpose. Cards contain no project screenshots and open demos only after a click.
 
-## Application and SQL plan — prepared locally, not deployed
+## Other application hosting — future work
 
 Hostinger Web and Cloud hosting provide MariaDB, compatible with MySQL drivers, MySQLi and PDO. Use a separate database and user for each application, and keep configuration outside `public_html`. The contact-submissions SQL schema is already included in the upload archive.
 
 | Project | Business hosting fit | Remaining hosting work |
 | --- | --- | --- |
-| Portfolio, CalmSpace, AimForge | Static HTML/CSS/JS; contact endpoint uses PHP + MariaDB | Upload the reviewed archive; configure contact PHP and SQL separately |
+| Portfolio, CalmSpace, AimForge | Static HTML/CSS/JS; contact endpoint uses PHP + MariaDB | Deployed on lakshaywalia.com; contact PHP and SQL configured |
 | GTSC Gemstone Suite | PHP + MySQLi/MariaDB | Separate demo database, import its report table, configure environment/private PHP file |
 | KhayalGali Publishing Studio | PHP + PDO/MariaDB | Separate publishing database, import demo schema, configure private database settings |
 | LW ERP | Laravel + MySQL/MariaDB | Confirm PHP 8.4, extensions, Composer, writable storage, correct Laravel public root and cron/queue requirements |

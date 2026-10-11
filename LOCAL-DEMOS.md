@@ -18,6 +18,6 @@ Verified scope and limits:
 - HomeLab and GitOps show live Docker reference workloads. AstraCloud, Ubuntu Bootstrap, Secure Server Bootstrap and DevOps Toolkit expose supplied source walkthroughs.
 - JMD has a working landing page; its private office database setup was not supplied. Research Workbench contains no runnable implementation.
 - EduCenter's Next.js dependency was updated to 16.4.0. Five high-severity development-tool dependency advisories remain; they are not claimed to be resolved.
-- The static preview does not execute the PHP contact form. Contact submission and notifications require later PHP/MariaDB hosting configuration.
+- The static preview does not execute the PHP contact form. The hosted portfolio contact endpoint uses PHP/MariaDB. Database storage was verified with notifications suppressed; email delivery has not been checked.
 
-No Hostinger account changes or deployment have been made.
+The portfolio has been deployed only to lakshaywalia.com, including its static demos and PHP contact endpoint. The Docker backend applications remain local; their public catalog entries show that public demos are in preparation. No other Hostinger websites were changed.

@@ -3,6 +3,7 @@
     "id": "resilienceops-control-plane",
     "name": "ResilienceOps",
     "description": "Policy-gated resilience, security evidence and developer control plane.",
+    "explanation": "ResilienceOps brings incident evidence, recovery decisions and security checks into one operator console. Python, SQLite and policy gates connect each proposed action to approval and verification. It is designed to make recovery explainable, so an operator can see what happened, why an action is allowed and whether it worked.",
     "category": "platform cloud ai-security",
     "technologies": [
       "Python",
@@ -25,6 +26,7 @@
     "id": "lw-erp",
     "name": "LW ERP",
     "description": "Laravel inventory, sales, purchases, accounting and business administration.",
+    "explanation": "LW ERP organizes inventory, purchases, sales and accounting in a single business workspace. Laravel and a MySQL-compatible database connect the dashboard to stored transactions and administrative workflows. Its purpose is to reduce scattered records and make day-to-day business operations easier to follow.",
     "category": "applications",
     "technologies": [
       "Laravel",
@@ -47,6 +49,7 @@
     "id": "titan-ai-control-plane",
     "name": "TITAN AI Control Plane",
     "description": "AI-native control plane, governed agents and developer portal.",
+    "explanation": "TITAN connects a developer portal with resource management and governed AI services. Its Python control plane records desired state, reconciles resources and keeps an audit trail behind a React interface. It is designed to make automated engineering work reviewable and repeatable; the demo uses local services with cloud execution disabled.",
     "category": "platform ai-security",
     "technologies": [
       "Python",
@@ -69,6 +72,7 @@
     "id": "fieldops-form-platform",
     "name": "FieldOps Form Platform",
     "description": "Customized KoboToolbox forms, person registry, linking, team permissions, and operations dashboards.",
+    "explanation": "FieldOps combines form management with a person registry, linked records and team permissions. The recovered customization extends KoboToolbox with Django models, database migrations and operations views. It is designed to keep field data connected instead of creating isolated records; the demo covers the registry and management tools, with the external form-filling engine still unconfigured.",
     "category": "platform applications",
     "technologies": [
       "Django",
@@ -91,6 +95,7 @@
     "id": "queuecare-clinic-queue",
     "name": "QueueCare Clinic Queue",
     "description": "Contactless clinic token booking, doctor queue control, and Prometheus metrics.",
+    "explanation": "QueueCare lets a patient join a clinic queue and gives the doctor a live token dashboard. Flask serves the patient and doctor views, SQLite stores the queue and QR codes help people open the booking page. It is designed to replace a manually managed waiting list with a clear, contactless queue that can run locally.",
     "category": "applications cloud",
     "technologies": [
       "Python",
@@ -113,6 +118,7 @@
     "id": "educenter-management-platform",
     "name": "EduCenter Management Platform",
     "description": "Education management across students, courses, fees and attendance.",
+    "explanation": "EduCenter brings students, courses, batches, enrollment, attendance and fees into one management interface. A Next.js frontend reads and writes records through FastAPI and PostgreSQL, including the dashboard totals. It is designed to reduce repetitive education administration and keep related records in one place.",
     "category": "applications cloud",
     "technologies": [
       "Next.js",
@@ -134,6 +140,7 @@
     "id": "calmspace-focus-studio",
     "name": "CalmSpace Focus Studio",
     "description": "Browser tools for breathing, focus, sound, drawing, and playful breaks.",
+    "explanation": "CalmSpace is a collection of browser tools for breathing, focus, sound, drawing and short playful breaks. HTML, JavaScript and Canvas power the tools directly in the browser, with a container for consistent delivery. It was shaped as a simple place to choose a useful activity and take a break from a busy screen.",
     "category": "applications tools",
     "technologies": [
       "HTML",
@@ -156,6 +163,7 @@
     "id": "cloudpos-retail-platform",
     "name": "CloudPOS Retail Platform",
     "description": "Flask point-of-sale application with PostgreSQL and cloud-native delivery.",
+    "explanation": "CloudPOS manages product inventory, customers and sales through a point-of-sale interface. Flask and SQLAlchemy save the records, while container and GitOps configuration describe how the application can be delivered. It is designed to connect everyday retail workflows with a repeatable deployment path.",
     "category": "applications cloud",
     "technologies": [
       "Flask",
@@ -177,6 +185,7 @@
     "id": "retailops-delivery-lab",
     "name": "RetailOps Delivery Lab",
     "description": "Retail application modernized through Docker, CI/CD and Kubernetes.",
+    "explanation": "RetailOps pairs a retail dashboard with a backend for products, customers and business records. React talks to FastAPI, PostgreSQL stores the data and the repository includes container and infrastructure delivery files. It is designed as a practical full-stack delivery lab, connecting a working application to its operations setup.",
     "category": "applications cloud",
     "technologies": [
       "React",
@@ -199,6 +208,7 @@
     "id": "cloudmart-order-pipeline",
     "name": "CloudMart Order Pipeline",
     "description": "FastAPI orders, PostgreSQL persistence, Redis queue and background processing.",
+    "explanation": "CloudMart demonstrates how an order moves from an API request to background processing. FastAPI stores products and orders in PostgreSQL, then Redis hands work to a separate worker that updates the order status. It is designed to make an asynchronous service pipeline understandable through real, persisted state changes.",
     "category": "applications cloud",
     "technologies": [
       "FastAPI",
@@ -221,6 +231,7 @@
     "id": "aimforge-3d-trainer",
     "name": "AimForge 3D Trainer",
     "description": "Playable Three.js aim trainer served by Flask.",
+    "explanation": "AimForge is an interactive 3D aiming game with movement, targets and score tracking. Three.js renders the WebGL scene in the browser, while Flask can serve the same application locally. It is designed to explore responsive game interaction and spatial controls; mouse capture works best when the game opens in its own browser tab.",
     "category": "tools applications",
     "technologies": [
       "Three.js",
@@ -242,6 +253,7 @@
     "id": "gtsc-gemstone-suite",
     "name": "GTSC Gemstone Suite",
     "description": "Gemstone report creation, verification and business website.",
+    "explanation": "GTSC connects gemstone report creation with a public report-verification interface. PHP reads certificate details from MySQL and returns the matching report to the visitor. It is designed to make report lookup straightforward and keep the displayed information tied to a stored record; the demo uses a fictional certificate.",
     "category": "applications",
     "technologies": [
       "PHP",
@@ -263,6 +275,7 @@
     "id": "khayalgali-publishing-studio",
     "name": "KhayalGali Publishing Studio",
     "description": "PHP writing and publishing website with author dashboard.",
+    "explanation": "KhayalGali connects a journal reader with a writer's publishing dashboard. PHP and PDO store articles and messages in MySQL, then serve the content through the reading interface. It is designed to keep writing and publication in one focused workflow, with sample articles separated from production content.",
     "category": "applications",
     "technologies": [
       "PHP",
@@ -285,6 +298,7 @@
     "id": "jmd-gold-office",
     "name": "JMD Gold Office",
     "description": "PHP gold-buying office, customer, billing and branch workflows.",
+    "explanation": "JMD Gold Office groups a gold-business landing page with the supplied office-workflow source. PHP serves the public-facing pages, and the source describes customer and billing operations. It is intended to connect the business website with its office work; the available demo covers the landing page because the private office database setup was not supplied.",
     "category": "applications",
     "technologies": [
       "PHP",
@@ -306,6 +320,7 @@
     "id": "homelab-operations-platform",
     "name": "HomeLab Operations Platform",
     "description": "Self-hosted Docker, K3s, GitOps, registry and monitoring platform.",
+    "explanation": "HomeLab collects the infrastructure for a self-hosted engineering environment. Docker, K3s and GitOps configuration describe application delivery, while a Node.js reference workload exposes real application and health responses. It is designed to make a homelab repeatable and inspectable; the demo runs the workload without claiming a provisioned cluster.",
     "category": "platform cloud",
     "technologies": [
       "Node.js",
@@ -328,6 +343,7 @@
     "id": "gitops-cluster-lab",
     "name": "GitOps Cluster Lab",
     "description": "Bare-metal K3s and Argo CD bootstrap with a real Python demo app.",
+    "explanation": "GitOps Cluster Lab explores a declarative delivery path for a bare-metal K3s environment. The repository connects cluster bootstrap and Argo CD configuration to a small Python reference application. It is designed to make Git-based operations easier to study; the demo runs the reference service in Docker, with the cluster setup available as source.",
     "category": "cloud",
     "technologies": [
       "Python",
@@ -350,6 +366,7 @@
     "id": "astracloud-developer-platform",
     "name": "AstraCloud Developer Platform",
     "description": "Self-service developer-platform foundations and GitOps templates.",
+    "explanation": "AstraCloud organizes the foundations of a self-service developer platform. Backstage templates, Terraform, Helm and GitOps files describe how an application can move from a standard starting point toward deployment. It is designed to reduce repeated setup work; its demo is a walkthrough of the supplied platform source, without provisioning infrastructure.",
     "category": "platform cloud",
     "technologies": [
       "Backstage templates",
@@ -371,6 +388,7 @@
     "id": "ubuntu-homelab-bootstrap",
     "name": "Ubuntu Homelab Bootstrap",
     "description": "Reviewable Ubuntu, Docker and K3s installation automation.",
+    "explanation": "Ubuntu Homelab Bootstrap collects the initial setup needed for an Ubuntu-based lab host. Bash scripts make the prerequisites and installation sequence visible, including the container and cluster foundations. It is designed to replace an undocumented manual setup with a reviewable starting point; the website opens the source instead of running changes on a visitor's computer.",
     "category": "cloud tools",
     "technologies": [
       "Bash",
@@ -392,6 +410,7 @@
     "id": "secure-server-bootstrap",
     "name": "Secure Server Bootstrap",
     "description": "Linux server setup covering runtimes, security, monitoring and backups.",
+    "explanation": "Secure Server Bootstrap gathers Linux server setup, runtimes, hardening and monitoring configuration. Its shell scripts put the preparation steps into a sequence that can be inspected before use. It is designed to make the server's starting configuration easier to repeat and review; the demo shows the source and does not change a live host.",
     "category": "cloud tools",
     "technologies": [
       "Bash",
@@ -413,6 +432,7 @@
     "id": "devops-automation-toolkit",
     "name": "DevOps Automation Toolkit",
     "description": "Linux, Docker, Kubernetes and infrastructure automation library.",
+    "explanation": "DevOps Automation Toolkit is a library of Linux, Docker, Kubernetes and infrastructure utilities. Bash, Python, Ansible and workflow templates cover repeatable operational tasks. It is designed to collect useful automation in one navigable workspace, so a task can be inspected and adapted instead of being rebuilt from memory.",
     "category": "tools cloud",
     "technologies": [
       "Bash",
@@ -435,6 +455,7 @@
     "id": "research-workbench",
     "name": "Research Workbench",
     "description": "Research workspace; implementation is not present in the supplied transfer.",
+    "explanation": "Research Workbench reserves a place for research notes and future experiments. The supplied transfer contains no runnable implementation, so it is listed as a workspace rather than a finished application. Its role in the collection is to keep unfinished research clearly separated from the builds that can already be demonstrated.",
     "category": "ai-security",
     "technologies": [
       "Research workspace"

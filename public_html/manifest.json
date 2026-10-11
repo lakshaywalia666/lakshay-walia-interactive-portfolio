@@ -1,5 +1,5 @@
 {
-  "name": "Lakshay Walia — Cloud, DevOps & AI Engineer",
+  "name": "Lakshay Walia \u2014 Cloud, DevOps & AI Engineer",
   "short_name": "Lakshay Walia",
   "description": "A fast, evidence-led portfolio spanning cloud infrastructure, platform delivery, security engineering, and applied AI.",
   "start_url": "/",
@@ -9,7 +9,7 @@
   "theme_color": "#090b0a",
   "icons": [
     {
-      "src": "/favicon.svg",
+      "src": "/favicon.svg?v=20261011-5",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"

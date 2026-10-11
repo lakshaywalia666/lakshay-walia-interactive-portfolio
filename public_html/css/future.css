@@ -357,6 +357,7 @@ html[data-theme="light"] .system-visual[data-system-mode="ai"] { --system-color:
 
 
 
+
 /* Project cards open real demos on click */
 .project-card { min-height:320px; }
 .demo-page-hero .text-link { display:inline-block; margin-bottom:28px; }
