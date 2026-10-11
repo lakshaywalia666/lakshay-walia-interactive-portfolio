@@ -1,4 +1,4 @@
-import {enhanceDiagrams} from './writing-reader.js?v=20261011-15';
+import {enhanceDiagrams} from './writing-reader.js?v=20261011-16';
 export function createWritingEditor({api,status,getCsrf,isAuthenticated}) {
   const $=s=>document.querySelector(s),form=$('#writing-form'),escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   let generation=0,listRequest=0,selectionRequest=0,page=1,total=0,dirty=false,slugEdited=false,media=[];

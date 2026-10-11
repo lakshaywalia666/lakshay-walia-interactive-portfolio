@@ -5,7 +5,7 @@
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const params = new URLSearchParams(location.search);
   const intents = {'buy-project':'Buy an existing project','buy-software':'Buy software','custom-software':'Custom software development','infrastructure':'Infrastructure & cloud setup','source-access':'Source access enquiry'};
-  const catalogPromise = fetch('/data/projects.json?v=20261011-15').then(r => {if (!r.ok) throw Error('Catalog unavailable');return r.json();}).catch(() => []);
+  const catalogPromise = fetch('/data/projects.json?v=20261011-16').then(r => {if (!r.ok) throw Error('Catalog unavailable');return r.json();}).catch(() => []);
   function download(text, name='Lakshay-Walia-project-brief.txt') {
     const url = URL.createObjectURL(new Blob([text], {type:'text/plain;charset=utf-8'}));
     const a = document.createElement('a'); a.href = url; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
@@ -87,7 +87,7 @@
       const chosen=(recommendations[usecase]||[]).map(id=>projects.find(p=>p.id===id)||projects.find(p=>p.id.startsWith(id.split('-').slice(0,2).join('-')))).filter(Boolean);
       const infrastructure=goal==='deploy'||usecase==='infra';const service=infrastructure?'Infrastructure & cloud setup':usecase==='ai'||goal==='automate'?'AI development & workflow automation':goal==='integrate'?'Software integrations':environment==='mobile'?'Mobile app development':goal==='existing'?'Software evaluation & customization':'Custom software development';
       const intent=infrastructure?'infrastructure':goal==='existing'?'buy-software':'custom-software';
-      const url=pid=>`/brief/contact/?intent=${intent}${pid?'&project='+pid:''}&usecase=${usecase}&environment=${environment}`;
+      const url=pid=>`/brief/?intent=${intent}${pid?'&project='+pid:''}&usecase=${usecase}&environment=${environment}`;
       const label=steps[0].options.find(o=>o[0]===usecase)[1], envLabel=steps[2].options.find(o=>o[0]===environment)[1];
       result.innerHTML=`<p class="eyebrow">Your starting point</p><h2>${esc(service)}.</h2><p>For ${esc(label.toLowerCase())}, with ${esc(envLabel.toLowerCase())} as the preferred environment. These projects show related workflows; final fit and scope need a discussion.</p><div class="hero-actions"><a class="button button-primary" href="${esc(url(chosen[0]?.id))}">Build my brief ↗</a><button class="button button-secondary" type="button" data-wizard-restart>Start again</button></div>${chosen.map(p=>`<article><h3>${esc(p.name)}</h3><p>${esc(p.description)}</p><div class="hero-actions"><a class="button button-secondary" href="${esc(p.publicDemoUrl+(p.demoEdition==='browser'?'&tour=1':''))}">Try the demo ↗</a><a class="button button-secondary" href="${esc(p.galleryUrl)}">Original UI / source ↗</a>${p.caseStudyUrl?`<a class="button button-secondary" href="${esc(p.caseStudyUrl)}">Read case study ↗</a>`:''}</div></article>`).join('')}`;
       wizard.hidden=true;result.hidden=false;$('[data-wizard-restart]').addEventListener('click',()=>{index=0;selected.fill(null);render();});$('h2',result).setAttribute('tabindex','-1');$('h2',result).focus();
