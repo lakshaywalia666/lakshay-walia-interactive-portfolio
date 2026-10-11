@@ -84,6 +84,7 @@ $allowedScopes = [
     'Buy an existing project',
     'Buy software',
     'Custom software development',
+    'Infrastructure & cloud setup',
     'Full-time engineering role',
     'Freelance project',
     'Contract or consulting work',

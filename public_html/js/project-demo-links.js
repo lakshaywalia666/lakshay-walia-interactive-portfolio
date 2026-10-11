@@ -2,7 +2,7 @@
   const links = [...document.querySelectorAll("[data-project-demo]")];
   if (!links.length) return;
   const local = ["localhost", "127.0.0.1", "::1"].includes(location.hostname);
-  fetch("/data/projects.json?v=20261011-9")
+  fetch("/data/projects.json?v=20261011-10")
     .then(response => {
       if (!response.ok) throw new Error("Project catalog unavailable");
       return response.json();

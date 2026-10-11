@@ -249,7 +249,7 @@
   }
 
   if ("serviceWorker" in navigator && location.protocol === "https:") {
-    window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js?v=20261011-9", { updateViaCache: "none" }).catch(() => {}), {
+    window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js?v=20261011-10", { updateViaCache: "none" }).catch(() => {}), {
       once: true
     });
   }
