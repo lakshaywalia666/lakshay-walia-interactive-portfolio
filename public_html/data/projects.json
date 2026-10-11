@@ -24,7 +24,23 @@
     "browserDemoUrl": "/demos/browser/?project=resilienceops-control-plane",
     "demoEdition": "browser",
     "demoLabel": "Interactive browser demo",
-    "demoScope": "Browser exercise · Sample state only. No cloud, cluster, server or repository operations are performed."
+    "demoScope": "Browser exercise · Sample state only. No cloud, cluster, server or repository operations are performed.",
+    "galleryUrl": "/gallery/resilienceops-control-plane/",
+    "galleryLabel": "Original UI",
+    "gallery": {
+      "useCase": "For engineering teams that need to connect incident evidence to reviewed recovery actions and an audit trail.",
+      "screens": [
+        {
+          "src": "/images/original-ui/resilienceops-control-plane.png",
+          "title": "Operator console",
+          "caption": "Incident counts, the service catalog and recorded recovery approvals share one console. The capture comes from the local control plane; no production infrastructure is connected.",
+          "alt": "ResilienceOps — Operator console",
+          "width": 1265,
+          "height": 712
+        }
+      ],
+      "captureType": "original local application"
+    }
   },
   {
     "id": "lw-erp",
@@ -51,7 +67,39 @@
     "browserDemoUrl": "/demos/browser/?project=lw-erp",
     "demoEdition": "browser",
     "demoLabel": "Interactive browser demo",
-    "demoScope": "Browser edition · Fictional data · Changes are saved only on your device. The original backend is not running here."
+    "demoScope": "Browser edition · Fictional data · Changes are saved only on your device. The original backend is not running here.",
+    "galleryUrl": "/gallery/lw-erp/",
+    "galleryLabel": "Original UI",
+    "gallery": {
+      "useCase": "For businesses that need inventory, purchasing, billing and customer balances in one operational workspace.",
+      "screens": [
+        {
+          "src": "/images/original-ui/lw-erp.png",
+          "title": "Business dashboard",
+          "caption": "Sales, receipts, customer balances and low-stock indicators bring daily business activity into one Laravel workspace. This isolated demo database starts without transactions.",
+          "alt": "LW ERP — Business dashboard",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "src": "/images/original-ui/lw-erp-billing.jpg",
+          "title": "Sales invoice workspace",
+          "caption": "Customer selection, invoice dates, supply details and tax modes guide bill creation before posting. The screenshot shows the original invoice form, with no customer data entered.",
+          "alt": "LW ERP — Sales invoice workspace",
+          "width": 1265,
+          "height": 791
+        },
+        {
+          "src": "/images/original-ui/lw-erp-accounting.jpg",
+          "title": "Customer accounting",
+          "caption": "Outstanding balances and customer credit sit beside shortcuts for billing and money received. The original sample database has no customers yet.",
+          "alt": "LW ERP — Customer accounting",
+          "width": 1280,
+          "height": 800
+        }
+      ],
+      "captureType": "original local application"
+    }
   },
   {
     "id": "titan-ai-control-plane",
@@ -78,7 +126,23 @@
     "browserDemoUrl": "/demos/browser/?project=titan-ai-control-plane",
     "demoEdition": "browser",
     "demoLabel": "Interactive browser demo",
-    "demoScope": "Browser exercise · Sample state only. No cloud, cluster, server or repository operations are performed."
+    "demoScope": "Browser exercise · Sample state only. No cloud, cluster, server or repository operations are performed.",
+    "galleryUrl": "/gallery/titan-ai-control-plane/",
+    "galleryLabel": "Original UI",
+    "gallery": {
+      "useCase": "For platform teams that want desired-state resource management and visible limits around automated engineering actions.",
+      "screens": [
+        {
+          "src": "/images/original-ui/titan-ai-control-plane.png",
+          "title": "Desired-state command center",
+          "caption": "The original portal displays a sample service, its reconciled generation and an explicit agent autonomy boundary. The connected control plane runs locally with cloud execution disabled.",
+          "alt": "TITAN AI Control Plane — Desired-state command center",
+          "width": 1265,
+          "height": 712
+        }
+      ],
+      "captureType": "original local application"
+    }
   },
   {
     "id": "fieldops-form-platform",
@@ -105,7 +169,31 @@
     "browserDemoUrl": "/demos/browser/?project=fieldops-form-platform",
     "demoEdition": "browser",
     "demoLabel": "Interactive browser demo",
-    "demoScope": "Browser edition · Fictional data · Changes are saved only on your device. The original backend is not running here."
+    "demoScope": "Browser edition · Fictional data · Changes are saved only on your device. The original backend is not running here.",
+    "galleryUrl": "/gallery/fieldops-form-platform/",
+    "galleryLabel": "Original UI",
+    "gallery": {
+      "useCase": "For field operations that need a person registry, connected forms and a view of data quality across teams.",
+      "screens": [
+        {
+          "src": "/images/original-ui/fieldops-form-platform.png",
+          "title": "Registry command center",
+          "caption": "Readiness, registered people, connected forms and relationship coverage help a field team review its operations in one place. Form submissions are not connected to an external collection engine in this local setup.",
+          "alt": "FieldOps Form Platform — Registry command center",
+          "width": 1265,
+          "height": 712
+        },
+        {
+          "src": "/images/original-ui/fieldops-person-record.png",
+          "title": "Connected person portfolio",
+          "caption": "Intake, visits, consent and outcomes are organized around a fictional person record. The timeline is awaiting linked submissions, showing where collected form data would appear.",
+          "alt": "FieldOps Form Platform — Connected person portfolio",
+          "width": 1265,
+          "height": 712
+        }
+      ],
+      "captureType": "original local application"
+    }
   },
   {
     "id": "queuecare-clinic-queue",
@@ -132,7 +220,23 @@
     "browserDemoUrl": "/demos/browser/?project=queuecare-clinic-queue",
     "demoEdition": "browser",
     "demoLabel": "Interactive browser demo",
-    "demoScope": "Browser edition · Fictional data · Changes are saved only on your device. The original backend is not running here."
+    "demoScope": "Browser edition · Fictional data · Changes are saved only on your device. The original backend is not running here.",
+    "galleryUrl": "/gallery/queuecare-clinic-queue/",
+    "galleryLabel": "Original UI",
+    "gallery": {
+      "useCase": "For clinics that need a simple token queue and a clear view of the visit currently being served.",
+      "screens": [
+        {
+          "src": "/images/original-ui/queuecare-clinic-queue.png",
+          "title": "Doctor queue dashboard",
+          "caption": "The serving token, completed visit and next-patient action are visible at a glance. Both patient names are fictional records in the original local SQLite-backed application.",
+          "alt": "QueueCare Clinic Queue — Doctor queue dashboard",
+          "width": 1280,
+          "height": 720
+        }
+      ],
+      "captureType": "original local application"
+    }
   },
   {
     "id": "educenter-management-platform",
@@ -158,7 +262,31 @@
     "browserDemoUrl": "/demos/browser/?project=educenter-management-platform",
     "demoEdition": "browser",
     "demoLabel": "Interactive browser demo",
-    "demoScope": "Browser edition · Fictional data · Changes are saved only on your device. The original backend is not running here."
+    "demoScope": "Browser edition · Fictional data · Changes are saved only on your device. The original backend is not running here.",
+    "galleryUrl": "/gallery/educenter-management-platform/",
+    "galleryLabel": "Original UI",
+    "gallery": {
+      "useCase": "For education centers that need to manage students, courses, batches, attendance and fee records together.",
+      "screens": [
+        {
+          "src": "/images/original-ui/educenter-dashboard.jpg",
+          "title": "Education operations dashboard",
+          "caption": "The original Next.js dashboard retrieves student, course, batch, enrollment and fee summaries from its local API. It contains one fictional student enrollment.",
+          "alt": "EduCenter Management Platform — Education operations dashboard",
+          "width": 1362,
+          "height": 1264
+        },
+        {
+          "src": "/images/original-ui/educenter-students.jpg",
+          "title": "Student registry",
+          "caption": "Student entry and the stored student list share a single management screen. The displayed student and phone number are seeded demonstration data.",
+          "alt": "EduCenter Management Platform — Student registry",
+          "width": 1265,
+          "height": 791
+        }
+      ],
+      "captureType": "original local application"
+    }
   },
   {
     "id": "calmspace-focus-studio",
@@ -182,7 +310,31 @@
     "localDemoUrl": "http://127.0.0.1:9034/",
     "publicDemoUrl": "/demos/calmspace-focus-studio/",
     "githubUrl": "https://github.com/lakshaywalia666/calmspace-focus-studio",
-    "demoLabel": "Interactive demo"
+    "demoLabel": "Interactive demo",
+    "galleryUrl": "/gallery/calmspace-focus-studio/",
+    "galleryLabel": "Original UI",
+    "gallery": {
+      "useCase": "For people who want small browser tools for writing, drawing, breathing rhythms and focused breaks.",
+      "screens": [
+        {
+          "src": "/images/original-ui/calmspace-focus-studio.png",
+          "title": "The tool collection",
+          "caption": "Drawing, writing, calculations and other focus tools are presented in a quiet searchable browser interface.",
+          "alt": "CalmSpace Focus Studio — The tool collection",
+          "width": 1265,
+          "height": 712
+        },
+        {
+          "src": "/images/original-ui/calmspace-breathing-session.jpg",
+          "title": "Breathing interface",
+          "caption": "Selectable rhythms and session controls show the original breathing tool before a session begins. This is a general focus tool, without a clinical claim.",
+          "alt": "CalmSpace Focus Studio — Breathing interface",
+          "width": 1280,
+          "height": 800
+        }
+      ],
+      "captureType": "original local application"
+    }
   },
   {
     "id": "cloudpos-retail-platform",
@@ -208,7 +360,23 @@
     "browserDemoUrl": "/demos/browser/?project=cloudpos-retail-platform",
     "demoEdition": "browser",
     "demoLabel": "Interactive browser demo",
-    "demoScope": "Browser edition · Fictional data · Changes are saved only on your device. The original backend is not running here."
+    "demoScope": "Browser edition · Fictional data · Changes are saved only on your device. The original backend is not running here.",
+    "galleryUrl": "/gallery/cloudpos-retail-platform/",
+    "galleryLabel": "Original UI",
+    "gallery": {
+      "useCase": "For retail teams that need searchable stock, customer selection and a consistent checkout workflow.",
+      "screens": [
+        {
+          "src": "/images/original-ui/cloudpos-retail-platform.png",
+          "title": "Retail checkout terminal",
+          "caption": "Product search, sample stock, customer selection and the sale summary sit together in the original point-of-sale interface. Products and prices belong to the isolated demo inventory.",
+          "alt": "CloudPOS Retail Platform — Retail checkout terminal",
+          "width": 1265,
+          "height": 712
+        }
+      ],
+      "captureType": "original local application"
+    }
   },
   {
     "id": "retailops-delivery-lab",
@@ -235,7 +403,23 @@
     "browserDemoUrl": "/demos/browser/?project=retailops-delivery-lab",
     "demoEdition": "browser",
     "demoLabel": "Interactive browser demo",
-    "demoScope": "Browser edition · Fictional data · Changes are saved only on your device. The original backend is not running here."
+    "demoScope": "Browser edition · Fictional data · Changes are saved only on your device. The original backend is not running here.",
+    "galleryUrl": "/gallery/retailops-delivery-lab/",
+    "galleryLabel": "Original UI",
+    "gallery": {
+      "useCase": "For demonstrating how a real business workload can be deployed, observed, backed up and recovered.",
+      "screens": [
+        {
+          "src": "/images/original-ui/retailops-delivery-lab.png",
+          "title": "Retail operations dashboard",
+          "caption": "The original React workload shows seeded products and customers through its API. It provides a concrete application for practicing delivery, monitoring, backup and recovery.",
+          "alt": "RetailOps Delivery Lab — Retail operations dashboard",
+          "width": 1280,
+          "height": 720
+        }
+      ],
+      "captureType": "original local application"
+    }
   },
   {
     "id": "cloudmart-order-pipeline",
@@ -262,7 +446,23 @@
     "browserDemoUrl": "/demos/browser/?project=cloudmart-order-pipeline",
     "demoEdition": "browser",
     "demoLabel": "Interactive browser demo",
-    "demoScope": "Browser edition · Fictional data · Changes are saved only on your device. The original backend is not running here."
+    "demoScope": "Browser edition · Fictional data · Changes are saved only on your device. The original backend is not running here.",
+    "galleryUrl": "/gallery/cloudmart-order-pipeline/",
+    "galleryLabel": "Original UI",
+    "gallery": {
+      "useCase": "For exploring order processing that separates API requests, durable records, a queue and worker execution.",
+      "screens": [
+        {
+          "src": "/images/original-ui/cloudmart-order-pipeline.png",
+          "title": "Order service API explorer",
+          "caption": "The actual FastAPI documentation exposes product lookup, order lookup and order creation. CloudMart is an API and worker project; this screen is its API interface, rather than a storefront.",
+          "alt": "CloudMart Order Pipeline — Order service API explorer",
+          "width": 1265,
+          "height": 712
+        }
+      ],
+      "captureType": "original local application"
+    }
   },
   {
     "id": "aimforge-3d-trainer",
@@ -285,7 +485,23 @@
     "localDemoUrl": "http://127.0.0.1:9012/",
     "publicDemoUrl": "/demos/aimforge-3d-trainer/",
     "githubUrl": "https://github.com/lakshaywalia666/aimforge-3d-trainer",
-    "demoLabel": "Interactive demo"
+    "demoLabel": "Interactive demo",
+    "galleryUrl": "/gallery/aimforge-3d-trainer/",
+    "galleryLabel": "Original UI",
+    "gallery": {
+      "useCase": "For demonstrating real-time 3D interaction, player movement, raycast target detection and scoring in the browser.",
+      "screens": [
+        {
+          "src": "/images/original-ui/aimforge-3d-trainer.png",
+          "title": "WebGL training scene",
+          "caption": "The original Three.js scene renders a first-person target field, with movement, aiming and scoring. The public demo also includes keyboard controls.",
+          "alt": "AimForge 3D Trainer — WebGL training scene",
+          "width": 1280,
+          "height": 720
+        }
+      ],
+      "captureType": "original local application"
+    }
   },
   {
     "id": "gtsc-gemstone-suite",
@@ -311,7 +527,23 @@
     "browserDemoUrl": "/demos/browser/?project=gtsc-gemstone-suite",
     "demoEdition": "browser",
     "demoLabel": "Interactive browser demo",
-    "demoScope": "Browser edition · Fictional data · Changes are saved only on your device. The original backend is not running here."
+    "demoScope": "Browser edition · Fictional data · Changes are saved only on your device. The original backend is not running here.",
+    "galleryUrl": "/gallery/gtsc-gemstone-suite/",
+    "galleryLabel": "Original UI",
+    "gallery": {
+      "useCase": "For organizations that need customers to look up a report and check its current recorded status.",
+      "screens": [
+        {
+          "src": "/images/original-ui/gtsc-gemstone-suite.png",
+          "title": "Gemstone report lookup",
+          "caption": "An active fictional report is retrieved from the original report register, showing its number, date, weight and species. The sample report has no gemstone photograph attached.",
+          "alt": "GTSC Gemstone Suite — Gemstone report lookup",
+          "width": 1265,
+          "height": 712
+        }
+      ],
+      "captureType": "original local application"
+    }
   },
   {
     "id": "khayalgali-publishing-studio",
@@ -338,7 +570,31 @@
     "browserDemoUrl": "/demos/browser/?project=khayalgali-publishing-studio",
     "demoEdition": "browser",
     "demoLabel": "Interactive browser demo",
-    "demoScope": "Browser edition · Fictional data · Changes are saved only on your device. The original backend is not running here."
+    "demoScope": "Browser edition · Fictional data · Changes are saved only on your device. The original backend is not running here.",
+    "galleryUrl": "/gallery/khayalgali-publishing-studio/",
+    "galleryLabel": "Original UI",
+    "gallery": {
+      "useCase": "For writers who need a public reading experience and a small author workspace for publishing entries.",
+      "screens": [
+        {
+          "src": "/images/original-ui/khayalgali-publishing-studio.png",
+          "title": "Public reading experience",
+          "caption": "The original journal combines a pinned thought, category filters and a demonstration article in a restrained reading layout.",
+          "alt": "KhayalGali Publishing Studio — Public reading experience",
+          "width": 1265,
+          "height": 712
+        },
+        {
+          "src": "/images/original-ui/khayalgali-writer-dashboard.png",
+          "title": "Writer’s desk",
+          "caption": "The author workspace provides a pinned-thought editor, entry title and category selection. This capture uses demonstration content and contains no account credentials.",
+          "alt": "KhayalGali Publishing Studio — Writer’s desk",
+          "width": 1265,
+          "height": 712
+        }
+      ],
+      "captureType": "original local application"
+    }
   },
   {
     "id": "jmd-gold-office",
@@ -364,7 +620,23 @@
     "browserDemoUrl": "/demos/browser/?project=jmd-gold-office",
     "demoEdition": "browser",
     "demoLabel": "Interactive browser demo",
-    "demoScope": "Browser edition · Fictional data · Changes are saved only on your device. The original backend is not running here."
+    "demoScope": "Browser edition · Fictional data · Changes are saved only on your device. The original backend is not running here.",
+    "galleryUrl": "/gallery/jmd-gold-office/",
+    "galleryLabel": "Original UI",
+    "gallery": {
+      "useCase": "For presenting a client’s service and office process online, with a separate sample billing exercise in the browser demo.",
+      "screens": [
+        {
+          "src": "/images/original-ui/jmd-gold-office.png",
+          "title": "Original client landing page",
+          "caption": "The supplied website introduces the gold-office service, its process and office navigation. The original office database was not supplied, so this capture shows the public landing page only.",
+          "alt": "JMD Gold Office — Original client landing page",
+          "width": 1265,
+          "height": 712
+        }
+      ],
+      "captureType": "original local application"
+    }
   },
   {
     "id": "homelab-operations-platform",
@@ -391,7 +663,23 @@
     "browserDemoUrl": "/demos/browser/?project=homelab-operations-platform",
     "demoEdition": "browser",
     "demoLabel": "Interactive browser demo",
-    "demoScope": "Browser exercise · Sample state only. No cloud, cluster, server or repository operations are performed."
+    "demoScope": "Browser exercise · Sample state only. No cloud, cluster, server or repository operations are performed.",
+    "galleryUrl": "/gallery/homelab-operations-platform/",
+    "galleryLabel": "Original UI",
+    "gallery": {
+      "useCase": "For studying a service alongside the infrastructure, health checks and deployment configuration that support it.",
+      "screens": [
+        {
+          "src": "/images/original-ui/homelab-workload.jpg",
+          "title": "Running reference workload",
+          "caption": "The repository’s Node.js service returns a local application response and health information from Docker. This is the reference workload; it does not demonstrate a provisioned Kubernetes cluster.",
+          "alt": "HomeLab Operations Platform — Running reference workload",
+          "width": 1265,
+          "height": 791
+        }
+      ],
+      "captureType": "original local application"
+    }
   },
   {
     "id": "gitops-cluster-lab",
@@ -418,7 +706,23 @@
     "browserDemoUrl": "/demos/browser/?project=gitops-cluster-lab",
     "demoEdition": "browser",
     "demoLabel": "Interactive browser demo",
-    "demoScope": "Browser exercise · Sample state only. No cloud, cluster, server or repository operations are performed."
+    "demoScope": "Browser exercise · Sample state only. No cloud, cluster, server or repository operations are performed.",
+    "galleryUrl": "/gallery/gitops-cluster-lab/",
+    "galleryLabel": "Original UI",
+    "gallery": {
+      "useCase": "For practicing version-controlled infrastructure and workload delivery, with a small Python application as the reference service.",
+      "screens": [
+        {
+          "src": "/images/original-ui/gitops-cluster-lab.png",
+          "title": "Python reference workload",
+          "caption": "The original Flask workload returns its project identity and Docker container identifier. The cluster and GitOps configuration are in the repository; a live cluster is not shown.",
+          "alt": "GitOps Cluster Lab — Python reference workload",
+          "width": 615,
+          "height": 476
+        }
+      ],
+      "captureType": "original local application"
+    }
   },
   {
     "id": "astracloud-developer-platform",
@@ -445,7 +749,14 @@
     "demoEdition": "browser",
     "demoLabel": "Interactive browser demo",
     "demoScope": "Browser exercise · Sample state only. No cloud, cluster, server or repository operations are performed.",
-    "sourceWalkthroughUrl": "/demos/astracloud-developer-platform/"
+    "sourceWalkthroughUrl": "/demos/astracloud-developer-platform/",
+    "galleryUrl": "/gallery/astracloud-developer-platform/",
+    "galleryLabel": "Source & workflow",
+    "gallery": {
+      "useCase": "Self-service developer-platform foundations and GitOps templates.",
+      "screens": [],
+      "captureType": "source project"
+    }
   },
   {
     "id": "ubuntu-homelab-bootstrap",
@@ -472,7 +783,14 @@
     "demoEdition": "browser",
     "demoLabel": "Interactive browser demo",
     "demoScope": "Browser exercise · Sample state only. No cloud, cluster, server or repository operations are performed.",
-    "sourceWalkthroughUrl": "/demos/ubuntu-homelab-bootstrap/"
+    "sourceWalkthroughUrl": "/demos/ubuntu-homelab-bootstrap/",
+    "galleryUrl": "/gallery/ubuntu-homelab-bootstrap/",
+    "galleryLabel": "Source & workflow",
+    "gallery": {
+      "useCase": "Reviewable Ubuntu, Docker and K3s installation automation.",
+      "screens": [],
+      "captureType": "source project"
+    }
   },
   {
     "id": "secure-server-bootstrap",
@@ -499,7 +817,14 @@
     "demoEdition": "browser",
     "demoLabel": "Interactive browser demo",
     "demoScope": "Browser exercise · Sample state only. No cloud, cluster, server or repository operations are performed.",
-    "sourceWalkthroughUrl": "/demos/secure-server-bootstrap/"
+    "sourceWalkthroughUrl": "/demos/secure-server-bootstrap/",
+    "galleryUrl": "/gallery/secure-server-bootstrap/",
+    "galleryLabel": "Source & workflow",
+    "gallery": {
+      "useCase": "Linux server setup covering runtimes, security, monitoring and backups.",
+      "screens": [],
+      "captureType": "source project"
+    }
   },
   {
     "id": "devops-automation-toolkit",
@@ -527,7 +852,14 @@
     "demoEdition": "browser",
     "demoLabel": "Interactive browser demo",
     "demoScope": "Browser exercise · Sample state only. No cloud, cluster, server or repository operations are performed.",
-    "sourceWalkthroughUrl": "/demos/devops-automation-toolkit/"
+    "sourceWalkthroughUrl": "/demos/devops-automation-toolkit/",
+    "galleryUrl": "/gallery/devops-automation-toolkit/",
+    "galleryLabel": "Source & workflow",
+    "gallery": {
+      "useCase": "Linux, Docker, Kubernetes and infrastructure automation library.",
+      "screens": [],
+      "captureType": "source project"
+    }
   },
   {
     "id": "research-workbench",
@@ -547,6 +879,13 @@
     "browserDemoUrl": "/demos/browser/?project=research-workbench",
     "demoEdition": "browser",
     "demoLabel": "Planning workspace",
-    "demoScope": "Planning workspace · The supplied research transfer has no implementation. This browser planner is a portfolio edition, not a completed research application."
+    "demoScope": "Planning workspace · The supplied research transfer has no implementation. This browser planner is a portfolio edition, not a completed research application.",
+    "galleryUrl": "/gallery/research-workbench/",
+    "galleryLabel": "Project notes",
+    "gallery": {
+      "useCase": "Research workspace; implementation is not present in the supplied transfer.",
+      "screens": [],
+      "captureType": "planning workspace"
+    }
   }
 ]

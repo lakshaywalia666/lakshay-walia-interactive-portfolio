@@ -1,6 +1,6 @@
 # Lakshay Walia Portfolio
 
-A WebGL portfolio with glass surfaces, varied motion, an aligned LW monogram, explanations for 21 projects, and a clickable interactive entry for every project. Cards contain no project screenshots.
+A WebGL portfolio with glass surfaces, varied motion, an aligned LW monogram, explanations for 21 projects, and a clickable interactive entry for every project. Project cards link to original UI galleries and retain their interactive demos. The galleries contain 22 reviewed screenshots across 16 projects, captured from the actual local software with fictional sample records. Each screen has a feature caption; each gallery explains its client use case. A keyboard-accessible viewer supports enlargement, previous/next navigation, Escape and full-resolution images. Infrastructure source projects and the research planner have context pages without fabricated UI captures.
 
 The public portfolio runs on Hostinger Business at lakshaywalia.com. CalmSpace and AimForge are the original browser applications. Nineteen additional browser editions demonstrate project workflows with fictional data stored on the visitor's device. Their scope is visible: they do not run the original server backends, deploy infrastructure, send messages, or collect payments. Research Workbench is explicitly a planning workspace because its original implementation was not supplied. The four infrastructure source walkthroughs remain accessible from their exercises.
 
