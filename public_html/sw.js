@@ -1,35 +1,35 @@
-const CACHE_NAME = "lw-portfolio-v46";
+const CACHE_NAME = "lw-portfolio-v47";
 const CORE_ASSETS = [
   "/",
   "/index.html",
   "/projects.html",
   "/gallery/",
-  "/css/gallery.css?v=20261011-11",
-  "/js/gallery.js?v=20261011-11",
+  "/css/gallery.css?v=20261011-12",
+  "/js/gallery.js?v=20261011-12",
   "/demo.html",
-  "/data/projects.json?v=20261011-11",
-  "/js/demo.js?v=20261011-11",
-  "/js/project-demo-links.js?v=20261011-11",
+  "/data/projects.json?v=20261011-12",
+  "/js/demo.js?v=20261011-12",
+  "/js/project-demo-links.js?v=20261011-12",
   "/resume.html",
-  "/css/portfolio.css?v=20261011-11",
-  "/js/portfolio.js?v=20261011-11",
-  "/js/inquiries.js?v=20261011-11",
-  "/css/future.css?v=20261011-11",
-  "/js/future.js?v=20261011-11",
-  "/js/site-preferences.js?v=20261011-11",
-  "/logo.svg?v=20261011-11",
-  "/favicon.svg?v=20261011-11",
-  "/css/immersive.css?v=20261011-11",
-  "/css/delivery.css?v=20261011-11",
-  "/css/premium.css?v=20261011-11",
-  "/js/premium.js?v=20261011-11",
-  "/js/immersive.js?v=20261011-11",
+  "/css/portfolio.css?v=20261011-12",
+  "/js/portfolio.js?v=20261011-12",
+  "/js/inquiries.js?v=20261011-12",
+  "/css/future.css?v=20261011-12",
+  "/js/future.js?v=20261011-12",
+  "/js/site-preferences.js?v=20261011-12",
+  "/logo.svg?v=20261011-12",
+  "/favicon.svg?v=20261011-12",
+  "/css/immersive.css?v=20261011-12",
+  "/css/delivery.css?v=20261011-12",
+  "/css/premium.css?v=20261011-12",
+  "/js/premium.js?v=20261011-12",
+  "/js/immersive.js?v=20261011-12",
   "/demos/aimforge-3d-trainer/vendor/three/three.module.js",
   "/demos/browser/",
-  "/demos/browser/demo.css?v=20261011-11",
-  "/demos/browser/demo.js?v=20261011-11",
-  "/demos/browser/logic.js?v=20261011-11",
-  "/demos/browser/config.json?v=20261011-11",
+  "/demos/browser/demo.css?v=20261011-12",
+  "/demos/browser/demo.js?v=20261011-12",
+  "/demos/browser/logic.js?v=20261011-12",
+  "/demos/browser/config.json?v=20261011-12",
   "/manifest.json",
   "/404.html"
 ];
@@ -52,6 +52,7 @@ self.addEventListener("fetch", (event) => {
   const request = event.request;
   const url = new URL(request.url);
   if (request.method !== "GET" || url.origin !== self.location.origin) return;
+  if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/admin/')) return;
 
   if (request.mode === "navigate") {
     event.respondWith(

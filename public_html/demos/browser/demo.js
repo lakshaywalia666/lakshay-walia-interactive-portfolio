@@ -1,4 +1,5 @@
-import {positive,moneyValue,checkout,bookToken,policyDecision,goldReceipt,serviceSpec} from './logic.js?v=20261011-11';
+import {createTour} from './tour.js?v=20261011-12';
+import {positive,moneyValue,checkout,bookToken,policyDecision,goldReceipt,serviceSpec} from './logic.js?v=20261011-12';
 
 const $ = s => document.querySelector(s);
 const esc = value => String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -13,6 +14,7 @@ const form = (key, fields, label, extra='') => `<form data-form="${key}"><div cl
 const panel = (title,body,help='') => `<section class="panel"><div class="panel-head"><h3>${esc(title)}</h3></div>${help?`<p>${esc(help)}</p>`:''}${body}</section>`;
 const table = (headers,rows) => rows.length?`<div class="table-wrap"><table><thead><tr>${headers.map(h=>`<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'<div class="empty">No records yet. Add the first sample record.</div>';
 const split = (a,b)=>`<div class="split">${a}${b}</div>`;
+let tour=null;
 let config,project,state,tab,noticeTimer,search='',readPost=null,workerRunning=false,workerGeneration=0;
 
 function notify(message){$('#notice').textContent=message;$('#notice').classList.add('show');clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('#notice').classList.remove('show'),4200);}
@@ -125,7 +127,7 @@ const views={commerce:commerceView,queue:queueView,education:educationView,regis
 function render(){
   $('#workspace-title').textContent=tab;
   $('#tabs').innerHTML=config.tabs.map(t=>`<button type="button" data-action="tab" data-value="${esc(t)}" ${t===tab?'aria-current="page"':''}>${esc(t)}</button>`).join('');
-  metrics();$('#view').innerHTML=views[config.mode]();$('#view').className='fade-in';
+  metrics();$('#view').innerHTML=views[config.mode]();$('#view').className='fade-in';tour?.refresh();
 }
 function download(name,value){
   const url=URL.createObjectURL(new Blob([value],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
@@ -147,18 +149,18 @@ function onAction(key,value){
     case 'complete-token':{const p=state.queue.find(p=>p.status==='Serving');if(!p)throw Error('Call a waiting token first.');p.status='Completed';notify('Sample visit completed.');break;}
     case 'attendance':{const s=state.students.find(s=>s.id===value);s.present=!s.present;notify('Attendance updated.');break;}
     case 'fee':{const s=state.students.find(s=>s.id===value),fee=state.courses.find(c=>c.id===s.course)?.fee||0;if(s.paid>=fee)throw Error('This sample student’s fees are already paid.');s.paid=moneyValue(Math.min(fee,s.paid+500));notify('Sample fee ledger updated. No money was collected.');break;}
-    case 'process-orders':processOrders().catch(e=>notify(e.message));return;
+    case 'process-orders':processOrders().catch(e=>notify(e.message));tour?.observeAction(key);return;
     case 'report-status':{const r=state.reports.find(r=>r.id===value);r.status=r.status==='Active'?'Inactive':'Active';state.reportResult=null;notify('Sample report status changed.');break;}
     case 'post-read':readPost=value;break;
     case 'post-close':readPost=null;break;
     case 'post-delete':state.posts=state.posts.filter(p=>p.id!==value);notify('Entry removed from this browser demo.');break;
     case 'reconcile':state.resources.forEach(r=>r.status='Reconciled');audit(`Reconciled ${state.resources.length} resources in the browser model. No cloud operations performed.`);notify('Desired resources reconciled in the browser model.');break;
-    case 'download-config':download(`${project.id}-generated-config.json`,JSON.stringify(generatedFiles(),null,2));return;
+    case 'download-config':download(`${project.id}-generated-config.json`,JSON.stringify(generatedFiles(),null,2));tour?.observeAction(key);return;
     case 'infra-reconcile':{const old=state.modelReplicas??0;state.modelReplicas=state.spec.replicas;state.modelNote=`Browser model diff: ${old} → ${state.spec.replicas} replicas. No cluster was contacted.`;notify('Desired state applied to the browser model.');break;}
     case 'task-next':{const task=state.tasks.find(t=>t.id===value);task.status={'Ideas':'In progress','In progress':'Done','Done':'Ideas'}[task.status];break;}
     default:return;
   }
-  persist();render();
+  tour?.observeAction(key);persist();render();
 }
 function onForm(key,d){
   switch(key){
@@ -184,11 +186,11 @@ function onForm(key,d){
     case 'notes':state.notes=text(d.notes,'Research notes');notify('Experiment notes saved in this browser.');break;
     default:return;
   }
-  persist();render();
+  tour?.observeForm(key);persist();render();
 }
 async function initialize(){
   const projectId=new URLSearchParams(location.search).get('project');
-  const [catalog,configs]=await Promise.all([fetch('/data/projects.json?v=20261011-11').then(r=>{if(!r.ok)throw Error('Project catalog unavailable.');return r.json();}),fetch('/demos/browser/config.json?v=20261011-11').then(r=>{if(!r.ok)throw Error('Demo configuration unavailable.');return r.json();})]);
+  const [catalog,configs]=await Promise.all([fetch('/data/projects.json?v=20261011-12').then(r=>{if(!r.ok)throw Error('Project catalog unavailable.');return r.json();}),fetch('/demos/browser/config.json?v=20261011-12').then(r=>{if(!r.ok)throw Error('Demo configuration unavailable.');return r.json();})]);
   project=catalog.find(p=>p.id===projectId);config=configs[projectId];if(!project||!config)throw Error('Choose an interactive project from the collection.');
   document.title=`${project.name} · Interactive browser demo`;
   document.documentElement.style.setProperty('--accent',config.color);document.documentElement.style.setProperty('--accent-rgb',config.rgb);
@@ -199,11 +201,11 @@ async function initialize(){
   if(project.galleryUrl){$('#gallery-link').hidden=false;$('#gallery-link').href=project.galleryUrl;$('#gallery-link').textContent=project.galleryLabel+' ↗';}
   if(config.sourceUrl){$('#source-link').hidden=false;$('#source-link').href=config.sourceUrl;}
   if(['localhost','127.0.0.1','::1'].includes(location.hostname)&&project.localDemoUrl&&project.kind==='application'){$('#local-link').hidden=false;$('#local-link').href=project.localDemoUrl;}
-  load();tab=config.tabs[0];render();
+  load();tab=config.tabs[0];render();tour=createTour({project,config,getState:()=>state,setTab:next=>{tab=next;render();}});
   $('#view').addEventListener('submit',event=>{event.preventDefault();const f=event.target.closest('form[data-form]');if(!f)return;try{onForm(f.dataset.form,Object.fromEntries(new FormData(f)));}catch(error){notify(error.message);}});
   document.addEventListener('click',event=>{const b=event.target.closest('[data-action]');if(!b)return;try{onAction(b.dataset.action,b.dataset.value);}catch(error){notify(error.message);}});
   $('#export-data').addEventListener('click',()=>download(`${project.id}-sample-data.json`,JSON.stringify({project:project.name,edition:'Browser demo — fictional data',data:state},null,2)));
   $('#reset-data').addEventListener('click',()=>$('#reset-dialog').showModal());$('#cancel-reset').addEventListener('click',()=>$('#reset-dialog').close());
-  $('#confirm-reset').addEventListener('click',()=>{workerGeneration++;state=seed();readPost=null;workerRunning=false;persist();$('#reset-dialog').close();render();notify('This project’s sample data was reset. Other demos were kept.');});
+  $('#confirm-reset').addEventListener('click',()=>{workerGeneration++;state=seed();readPost=null;workerRunning=false;persist();$('#reset-dialog').close();render();tour?.reset();notify('This project’s sample data was reset. Other demos were kept.');});
 }
 initialize().catch(error=>{$('#project-name').textContent='Choose a project';$('#workspace-title').textContent='The demo could not open';$('#scope-note').textContent=error.message;$('#view').innerHTML='<a href="/projects.html">Return to the project collection →</a>';});

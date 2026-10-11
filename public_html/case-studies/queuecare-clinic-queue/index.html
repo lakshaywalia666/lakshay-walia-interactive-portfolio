@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem("lw-theme");
+        document.documentElement.dataset.theme = (saved === "light" || saved === "dark") ? saved : "dark";
+      } catch { document.documentElement.dataset.theme = "dark"; }
+    })();
+  </script>
+  <title>QueueCare Clinic Queue case study — Lakshay Walia</title>
+  <meta name="description" content="Contactless token booking and a doctor’s queue dashboard.">
+  <link rel="canonical" href="https://lakshaywalia.com/case-studies/queuecare-clinic-queue/">
+  <link rel="icon" href="/favicon.svg?v=20261011-12" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="QueueCare Clinic Queue case study — Lakshay Walia">
+  <meta property="og:description" content="Cloud platforms, security systems, applied AI, client delivery, tools, and experiments.">
+  <meta property="og:url" content="https://lakshaywalia.com/case-studies/queuecare-clinic-queue/">
+  <meta property="og:image" content="https://lakshaywalia.com/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/css/portfolio.css?v=20261011-12">
+  <script defer src="/js/portfolio.js?v=20261011-12"></script>
+  <link rel="stylesheet" href="/css/future.css?v=20261011-12">
+<link rel="stylesheet" href="/css/immersive.css?v=20261011-12">
+<link rel="stylesheet" href="/css/premium.css?v=20261011-12">
+<link rel="stylesheet" href="/css/gallery.css?v=20261011-12">
+<script defer src="/js/gallery.js?v=20261011-12"></script>
+<link rel="stylesheet" href="/css/experience.css?v=20261011-12"><script defer src="/js/experience.js?v=20261011-12"></script>
+</head>
+<body><div class="site-entry" data-site-loader role="status" aria-label="Loading portfolio"><div class="entry-shell"><div class="entry-orbit"><img src="/logo.svg?v=20261011-12" alt="" width="58" height="58"></div><strong class="entry-name">Lakshay Walia</strong><span class="entry-caption">BUILDING WHAT’S NEXT.</span><div class="entry-line" aria-hidden="true"><i></i></div></div></div><noscript><style>.site-entry{display:none!important}</style></noscript><div class="page-aurora" aria-hidden="true"><i></i><i></i><i></i></div><div class="page-scroll-meter" aria-hidden="true"><i></i></div><div class="scroll-readout" data-scroll-readout aria-hidden="true">SCROLL / 00%</div>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="shell nav-shell">
+      <a class="brand" href="/" aria-label="Lakshay Walia home"><span class="brand-mark" aria-hidden="true"><img src="/logo.svg?v=20261011-12" alt="" width="46" height="46"></span><span class="brand-copy">Lakshay Walia<small>Cloud · DevOps · AI</small></span></a>
+      <div class="nav-wrap">
+        <nav class="site-nav" aria-label="Primary navigation" data-site-nav><a href="/#work">Work</a><a href="/projects.html">Projects</a><a href="/#about">About</a><a href="/writing/">Writing</a><a href="/lab.html">Lab</a><a href="/#contact">Contact</a><a href="/resume.html">Résumé</a></nav>
+        <div class="nav-actions">
+          <button class="icon-button" type="button" aria-label="Use dark theme" aria-pressed="false" data-theme-toggle><span class="theme-icon" aria-hidden="true"></span></button>
+          <button class="menu-toggle" type="button" aria-expanded="false" aria-label="Open navigation" data-menu-toggle><span></span><span></span></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+<main id="main"><header class="page-hero experience-hero"><div class="shell"><p class="eyebrow">Clinic operations / case study</p><h1>A clearer queue.<br>A calmer waiting room.</h1><p>Contactless token booking and a doctor’s queue dashboard.</p><div class="hero-actions"><a class="button button-primary" href="/demos/browser/?project=queuecare-clinic-queue&amp;tour=1">Try the guided demo</a><a class="button button-secondary" href="/gallery/queuecare-clinic-queue/">Original UI</a><a class="button button-secondary" href="/brief/?project=queuecare-clinic-queue">Discuss this project</a></div></div></header><section class="section section-compact"><div class="shell"><div class="case-intro"><article><p class="eyebrow">The problem</p><h2>QueueCare Clinic Queue</h2><p>A manually managed waiting list makes it hard to see who is waiting, who is being served and which visit has finished. QueueCare makes those stages explicit.</p></article><article><p class="eyebrow">Work represented</p><p>The work presented covers patient booking, a Flask-backed token queue, SQLite persistence and the doctor dashboard. The public browser edition lets a visitor follow the same queue stages with fictional patients.</p></article></div><a class="case-image" href="/gallery/queuecare-clinic-queue/"><img src="/images/original-ui/queuecare-clinic-queue.png" alt="QueueCare Clinic Queue — Doctor queue dashboard" width="1280" height="720"><span>Original software UI · Explore 1 screen ↗</span></a></div></section><section class="section section-compact"><div class="shell"><div class="section-heading"><p class="eyebrow">Under the interface</p><div><h2>Explore the architecture.</h2><p>Select a component to see its role in the original application.</p></div></div><div class="architecture" data-architecture><div class="architecture-map"><svg class="architecture-wires" viewBox="0 0 600 350" preserveAspectRatio="none" aria-hidden="true"><path d="M 150 85 L 450 85"/><path d="M 450 85 L 150 265"/><path d="M 450 85 L 450 265"/></svg><button type="button" class="architecture-node" data-architecture-node="0" data-title="Patient booking" data-description="The booking view collects a patient name and issues a token. QR codes help patients reach the booking page." aria-pressed="true"><span>01</span><strong>Patient booking</strong><small>Select component ↗</small></button><button type="button" class="architecture-node" data-architecture-node="1" data-title="Flask service" data-description="The original application serves the patient and doctor views and handles queue actions." aria-pressed="false"><span>02</span><strong>Flask service</strong><small>Select component ↗</small></button><button type="button" class="architecture-node" data-architecture-node="2" data-title="SQLite queue" data-description="The original local test persisted booked tokens in SQLite." aria-pressed="false"><span>03</span><strong>SQLite queue</strong><small>Select component ↗</small></button><button type="button" class="architecture-node" data-architecture-node="3" data-title="Doctor dashboard" data-description="The doctor sees the current token, advances the queue and completes visits." aria-pressed="false"><span>04</span><strong>Doctor dashboard</strong><small>Select component ↗</small></button></div><div class="architecture-detail" aria-live="polite"><p class="eyebrow">Component / 01</p><h3 data-architecture-title>Patient booking</h3><p data-architecture-description>The booking view collects a patient name and issues a token. QR codes help patients reach the booking page.</p></div></div></div></section><section class="section section-compact"><div class="shell"><div class="case-intro"><article><p class="eyebrow">Try the workflow</p><h2>Follow the work.</h2><ol class="case-workflow"><li>Book a fictional patient token.</li><li>Call the next waiting token.</li><li>Complete the visit and inspect queue history.</li></ol><a class="button button-primary" href="/demos/browser/?project=queuecare-clinic-queue&amp;tour=1">Start guided tour</a></article><article><p class="eyebrow">Public demo scope</p><p>The public edition uses fictional patient records stored in the browser. It does not take real appointments or transmit patient information to a clinic.</p></article></div><div class="proof-grid"><article class="proof-card"><span class="proof-tick" aria-hidden="true">✓</span><h3>Persisted queue tested</h3><p>The original local application saved booked tokens in SQLite.</p></article><article class="proof-card"><span class="proof-tick" aria-hidden="true">✓</span><h3>Doctor action verified</h3><p>The original doctor UI advanced the serving patient during validation.</p></article><article class="proof-card"><span class="proof-tick" aria-hidden="true">✓</span><h3>Three browser stages</h3><p>The public edition supports Waiting, Serving and Completed states.</p></article></div><p class="evidence-footnote">Evidence comes from isolated local validation and original UI captures. These are engineering checks, not measured client business outcomes.</p><div data-testimonials data-project="queuecare-clinic-queue" hidden></div></div></section><section class="section section-compact"><div class="shell"><div class="experience-cta"><div><p class="eyebrow">A fit for your workflow?</p><h2>Make it work for your business.</h2><p>Discuss setup, adaptations, source access and delivery.</p></div><a class="button button-primary" href="/brief/?project=queuecare-clinic-queue">Build a project brief</a></div></div></section></main>
+
+  <footer class="site-footer">
+    <div class="shell footer-grid">
+      <p>© <span data-year>2026</span> Lakshay Walia. Project descriptions are based on local source evidence.</p>
+      <nav class="footer-links" aria-label="Footer navigation"><a href="/">Home</a><a href="/lab.html">Lab</a><a href="/writing/">Writing</a><a href="/resume.html">Résumé</a><a href="/#contact">Contact</a></nav>
+    </div>
+  </footer>
+<script defer src="/js/project-demo-links.js?v=20261011-12"></script><script type="module" src="/js/immersive.js?v=20261011-12"></script><div class="route-curtain" data-route-curtain role="status" aria-hidden="true"><img src="/logo.svg?v=20261011-12" alt="" width="40" height="40"><span>Opening page…</span></div><script defer src="/js/premium.js?v=20261011-12"></script></body>
+</html>

@@ -173,19 +173,27 @@
   const filterButtons = [...document.querySelectorAll("[data-project-filter]")];
   const projectCards = [...document.querySelectorAll("[data-project-category]")];
 
-  filterButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-      const filter = button.dataset.projectFilter || "all";
-      filterButtons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
-      projectCards.forEach((card) => {
-        const categories = (card.dataset.projectCategory || "").split(/\s+/);
-        card.hidden = filter !== "all" && !categories.includes(filter);
-      });
-      const visibleCount = projectCards.filter((card) => !card.hidden).length;
-      const status = document.querySelector("[data-filter-status]");
-      if (status) status.textContent = `${visibleCount} project${visibleCount === 1 ? "" : "s"} shown`;
+  const searchInput = document.querySelector('#project-search');
+  const filterProjects = () => {
+    const filter = filterButtons.find(b => b.getAttribute('aria-pressed') === 'true')?.dataset.projectFilter || 'all';
+    const words = (searchInput?.value || '').toLowerCase().trim().split(/\s+/).filter(Boolean);
+    projectCards.forEach(card => {
+      const categories = (card.dataset.projectCategory || '').split(/\s+/);
+      card.hidden = (filter !== 'all' && !categories.includes(filter)) || !words.every(word => card.textContent.toLowerCase().includes(word));
     });
-  });
+    const count = projectCards.filter(card => !card.hidden).length;
+    const status = document.querySelector('[data-filter-status]');
+    if (status) status.textContent = `${count} project${count === 1 ? '' : 's'} shown`;
+    const empty = document.querySelector('[data-search-empty]');
+    if (empty) empty.hidden = count !== 0;
+  };
+  filterButtons.forEach(button => button.addEventListener('click', () => {
+    filterButtons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    filterProjects();
+  }));
+  searchInput?.addEventListener('input',filterProjects);
+  document.querySelector('[data-clear-project-search]')?.addEventListener('click',()=>{searchInput.value='';filterProjects();searchInput.focus();});
+  if (projectCards.length) filterProjects();
 
   document.querySelectorAll("[data-copy-email]").forEach((button) => {
     button.addEventListener("click", async () => {
@@ -278,7 +286,7 @@
   }
 
   if ("serviceWorker" in navigator && location.protocol === "https:") {
-    window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js?v=20261011-11", { updateViaCache: "none" }).catch(() => {}), {
+    window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js?v=20261011-12", { updateViaCache: "none" }).catch(() => {}), {
       once: true
     });
   }

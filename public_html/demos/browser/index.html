@@ -4,14 +4,14 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Interactive Project Demo · Lakshay Walia</title>
   <meta name="description" content="Explore an interactive browser edition of a Lakshay Walia project with fictional sample data.">
-  <link rel="icon" href="/favicon.svg?v=20261011-11" type="image/svg+xml">
-  <link rel="stylesheet" href="/demos/browser/demo.css?v=20261011-11">
-  <script type="module" src="/demos/browser/demo.js?v=20261011-11"></script>
+  <link rel="icon" href="/favicon.svg?v=20261011-12" type="image/svg+xml">
+  <link rel="stylesheet" href="/demos/browser/demo.css?v=20261011-12">
+  <script type="module" src="/demos/browser/demo.js?v=20261011-12"></script>
 </head>
 <body>
   <a class="skip" href="#workspace">Skip to workspace</a>
   <header class="topbar">
-    <a class="brand" href="/"><img src="/logo.svg?v=20261011-11" alt="" width="34" height="34"><span>Lakshay Walia<small>PROJECT PLAYGROUND</small></span></a>
+    <a class="brand" href="/"><img src="/logo.svg?v=20261011-12" alt="" width="34" height="34"><span>Lakshay Walia<small>PROJECT PLAYGROUND</small></span></a>
     <a class="back" href="/projects.html">← All projects</a>
   </header>
   <div class="app-shell">
@@ -23,9 +23,9 @@
       <div class="sidebar-bottom"><a class="demo-buy-link" id="buy-link" hidden>Buy this software ↗</a><a id="custom-link" href="/?intent=custom-software#contact">Request custom software ↗</a><a id="gallery-link" hidden>Original software UI ↗</a><a id="source-link" hidden>Read original source ↗</a><a id="local-link" hidden>Open original local app ↗</a><p>Fictional sample data. Changes stay in this browser.</p></div>
     </aside>
     <main id="workspace" tabindex="-1">
-      <div class="workspace-head"><div><p class="eyebrow" id="workspace-kicker">INTERACTIVE WORKSPACE</p><h2 id="workspace-title">Loading…</h2></div><div class="toolbar"><button id="export-data" type="button">Export data</button><button id="reset-data" type="button">Reset demo</button></div></div>
+      <div class="workspace-head"><div><p class="eyebrow" id="workspace-kicker">INTERACTIVE WORKSPACE</p><h2 id="workspace-title">Loading…</h2></div><div class="toolbar"><button id="start-tour" type="button">Start guided tour</button><button id="export-data" type="button">Export data</button><button id="reset-data" type="button">Reset demo</button></div></div>
       <div class="scope" id="scope-note">This browser edition uses sample data. It does not connect to a production service.</div>
-      <section id="metrics" class="metrics" aria-label="Workspace summary"></section>
+      <section class="demo-tour" data-demo-tour hidden aria-label="Guided demo tour"></section><section id="metrics" class="metrics" aria-label="Workspace summary"></section>
       <div id="view"></div>
       <section class="how-it-works"><p class="eyebrow">THE PROJECT BEHIND THIS DEMO</p><p id="project-explanation"></p></section>
     </main>

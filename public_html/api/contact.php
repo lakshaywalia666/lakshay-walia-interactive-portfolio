@@ -15,6 +15,7 @@ function respond(int $status, array $payload): never
 
 function clean_text(mixed $value, int $maxLength): string
 {
+    if (!is_scalar($value) && $value !== null) respond(422, ['ok'=>false,'message'=>'Please use text values in the form.']);
     $text = trim((string) $value);
     $text = preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/u', '', $text) ?? '';
     return mb_substr($text, 0, $maxLength, 'UTF-8');
@@ -61,7 +62,7 @@ if ($origin !== '') {
     }
 }
 
-if (trim((string) ($_POST['website'] ?? '')) !== '') {
+if (clean_text($_POST['website'] ?? '', 200) !== '') {
     respond(200, ['ok' => true, 'message' => 'Thank you. Your inquiry has been received.']);
 }
 
@@ -79,10 +80,19 @@ $message = clean_text($_POST['message'] ?? '', 5000);
 $sourcePage = clean_text($_POST['source_page'] ?? '/', 255);
 $projectId = clean_text($_POST['project_id'] ?? '', 100);
 $projectName = '';
+require __DIR__ . '/portfolio-store.php';
+$timeline = clean_text($_POST['timeline'] ?? '', 64);
+$budget = clean_text($_POST['budget'] ?? '', 64);
+$requirements = clean_text($_POST['requirements'] ?? $message, 5000);
+if (!in_array($timeline, portfolio_timelines(), true) || !in_array($budget, portfolio_budgets(), true)) {
+    respond(422, ['ok'=>false,'message'=>'Please choose a valid timeline and optional budget.']);
+}
+if (mb_strlen($requirements, 'UTF-8') < 20) respond(422, ['ok'=>false,'message'=>'Please describe your requirements in a little more detail.']);
 
 $allowedScopes = [
     'Buy an existing project',
     'Buy software',
+    'Source access enquiry',
     'Custom software development',
     'Infrastructure & cloud setup',
     'Full-time engineering role',
@@ -197,6 +207,7 @@ try {
         ]);
     }
 
+    $pdo->beginTransaction();
     $insert = $pdo->prepare(
         'INSERT INTO contact_submissions
             (public_id, name, email, phone, scope, message, source_page, status, ip_hash, user_agent, created_at)
@@ -215,6 +226,9 @@ try {
         'ip_hash' => $ipHash,
         'user_agent' => $userAgent,
     ]);
+    $details = $pdo->prepare('INSERT INTO portfolio_inquiry_details(public_id,project_id,requirements,timeline,budget,notes) VALUES (?,?,?,?,?,?)');
+    $details->execute([$publicId,$projectId,$requirements,$timeline,$budget,'']);
+    $pdo->commit();
 
     $mailSubject = 'Website inquiry: ' . $scope;
     $mailBody = implode("\r\n", [
@@ -225,6 +239,9 @@ try {
         'Email: ' . $email,
         'Phone: ' . ($phone !== '' ? $phone : 'Not provided'),
         'Project type: ' . $scope,
+        'Project: ' . ($projectName ?: 'New or unspecified project'),
+        'Preferred timeline: ' . ($timeline ?: 'Not specified'),
+        'Planning budget: ' . ($budget ?: 'Not specified'),
         '',
         'Message:',
         $message,
@@ -252,6 +269,7 @@ try {
         $notificationUpdate->execute(['public_id' => $publicId]);
     }
 } catch (Throwable $exception) {
+    if (isset($pdo) && $pdo->inTransaction()) $pdo->rollBack();
     error_log('Contact form failure [' . $publicId . ']: ' . $exception->getMessage());
     respond(503, [
         'ok' => false,

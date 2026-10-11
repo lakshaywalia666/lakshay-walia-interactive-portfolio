@@ -5,7 +5,7 @@
   const project=form.querySelector('[name="project_id"]');
   const message=form.querySelector('[name="message"]');
   const context=document.querySelector('#inquiry-context');
-  const intents={'buy-project':'Buy an existing project','buy-software':'Buy software','custom-software':'Custom software development','infrastructure':'Infrastructure & cloud setup'};
+  const intents={'buy-project':'Buy an existing project','buy-software':'Buy software','custom-software':'Custom software development','infrastructure':'Infrastructure & cloud setup','source-access':'Source access enquiry'};
   const params=new URLSearchParams(location.search);
   if(intents[params.get('intent')])scope.value=intents[params.get('intent')];
   if([...project.options].some(option=>option.value===params.get('project')))project.value=params.get('project');

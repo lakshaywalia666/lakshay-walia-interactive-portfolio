@@ -40,7 +40,9 @@
         }
       ],
       "captureType": "original local application"
-    }
+    },
+    "caseStudyUrl": "/case-studies/resilienceops-control-plane/",
+    "sourceRequestUrl": "/?intent=source-access&project=resilienceops-control-plane#contact"
   },
   {
     "id": "lw-erp",
@@ -99,7 +101,9 @@
         }
       ],
       "captureType": "original local application"
-    }
+    },
+    "caseStudyUrl": "/case-studies/lw-erp/",
+    "sourceRequestUrl": "/?intent=source-access&project=lw-erp#contact"
   },
   {
     "id": "titan-ai-control-plane",
@@ -142,7 +146,8 @@
         }
       ],
       "captureType": "original local application"
-    }
+    },
+    "sourceRequestUrl": "/?intent=source-access&project=titan-ai-control-plane#contact"
   },
   {
     "id": "fieldops-form-platform",
@@ -193,7 +198,8 @@
         }
       ],
       "captureType": "original local application"
-    }
+    },
+    "sourceRequestUrl": "/?intent=source-access&project=fieldops-form-platform#contact"
   },
   {
     "id": "queuecare-clinic-queue",
@@ -236,7 +242,9 @@
         }
       ],
       "captureType": "original local application"
-    }
+    },
+    "caseStudyUrl": "/case-studies/queuecare-clinic-queue/",
+    "sourceRequestUrl": "/?intent=source-access&project=queuecare-clinic-queue#contact"
   },
   {
     "id": "educenter-management-platform",
@@ -286,7 +294,8 @@
         }
       ],
       "captureType": "original local application"
-    }
+    },
+    "sourceRequestUrl": "/?intent=source-access&project=educenter-management-platform#contact"
   },
   {
     "id": "calmspace-focus-studio",
@@ -334,7 +343,8 @@
         }
       ],
       "captureType": "original local application"
-    }
+    },
+    "sourceRequestUrl": "/?intent=source-access&project=calmspace-focus-studio#contact"
   },
   {
     "id": "cloudpos-retail-platform",
@@ -376,7 +386,8 @@
         }
       ],
       "captureType": "original local application"
-    }
+    },
+    "sourceRequestUrl": "/?intent=source-access&project=cloudpos-retail-platform#contact"
   },
   {
     "id": "retailops-delivery-lab",
@@ -419,7 +430,8 @@
         }
       ],
       "captureType": "original local application"
-    }
+    },
+    "sourceRequestUrl": "/?intent=source-access&project=retailops-delivery-lab#contact"
   },
   {
     "id": "cloudmart-order-pipeline",
@@ -462,7 +474,8 @@
         }
       ],
       "captureType": "original local application"
-    }
+    },
+    "sourceRequestUrl": "/?intent=source-access&project=cloudmart-order-pipeline#contact"
   },
   {
     "id": "aimforge-3d-trainer",
@@ -501,7 +514,8 @@
         }
       ],
       "captureType": "original local application"
-    }
+    },
+    "sourceRequestUrl": "/?intent=source-access&project=aimforge-3d-trainer#contact"
   },
   {
     "id": "gtsc-gemstone-suite",
@@ -543,7 +557,8 @@
         }
       ],
       "captureType": "original local application"
-    }
+    },
+    "sourceRequestUrl": "/?intent=source-access&project=gtsc-gemstone-suite#contact"
   },
   {
     "id": "khayalgali-publishing-studio",
@@ -594,7 +609,8 @@
         }
       ],
       "captureType": "original local application"
-    }
+    },
+    "sourceRequestUrl": "/?intent=source-access&project=khayalgali-publishing-studio#contact"
   },
   {
     "id": "jmd-gold-office",
@@ -636,7 +652,8 @@
         }
       ],
       "captureType": "original local application"
-    }
+    },
+    "sourceRequestUrl": "/?intent=source-access&project=jmd-gold-office#contact"
   },
   {
     "id": "homelab-operations-platform",
@@ -679,7 +696,8 @@
         }
       ],
       "captureType": "original local application"
-    }
+    },
+    "sourceRequestUrl": "/?intent=source-access&project=homelab-operations-platform#contact"
   },
   {
     "id": "gitops-cluster-lab",
@@ -722,7 +740,8 @@
         }
       ],
       "captureType": "original local application"
-    }
+    },
+    "sourceRequestUrl": "/?intent=source-access&project=gitops-cluster-lab#contact"
   },
   {
     "id": "astracloud-developer-platform",
@@ -756,7 +775,8 @@
       "useCase": "Self-service developer-platform foundations and GitOps templates.",
       "screens": [],
       "captureType": "source project"
-    }
+    },
+    "sourceRequestUrl": "/?intent=source-access&project=astracloud-developer-platform#contact"
   },
   {
     "id": "ubuntu-homelab-bootstrap",
@@ -790,7 +810,8 @@
       "useCase": "Reviewable Ubuntu, Docker and K3s installation automation.",
       "screens": [],
       "captureType": "source project"
-    }
+    },
+    "sourceRequestUrl": "/?intent=source-access&project=ubuntu-homelab-bootstrap#contact"
   },
   {
     "id": "secure-server-bootstrap",
@@ -824,7 +845,8 @@
       "useCase": "Linux server setup covering runtimes, security, monitoring and backups.",
       "screens": [],
       "captureType": "source project"
-    }
+    },
+    "sourceRequestUrl": "/?intent=source-access&project=secure-server-bootstrap#contact"
   },
   {
     "id": "devops-automation-toolkit",
@@ -859,7 +881,8 @@
       "useCase": "Linux, Docker, Kubernetes and infrastructure automation library.",
       "screens": [],
       "captureType": "source project"
-    }
+    },
+    "sourceRequestUrl": "/?intent=source-access&project=devops-automation-toolkit#contact"
   },
   {
     "id": "research-workbench",
@@ -886,6 +909,7 @@
       "useCase": "Research workspace; implementation is not present in the supplied transfer.",
       "screens": [],
       "captureType": "planning workspace"
-    }
+    },
+    "sourceRequestUrl": "/?intent=source-access&project=research-workbench#contact"
   }
 ]
