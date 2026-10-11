@@ -1,0 +1,11 @@
+[extend]
+useDefault = true
+
+[[rules]]
+id = "generic-api-key"
+[[rules.allowlists]]
+description = "Mermaid 12.1.0 atlas statistics variable assignments; reviewed npm source, not a credential"
+condition = "AND"
+regexTarget = "match"
+paths = ['''/lakshaywalia-portfolio/public_html/vendor/mermaid/mermaid\.min\.js$''']
+regexes = ['''^m\.keyCount,v=m\.atlasCount;$''']

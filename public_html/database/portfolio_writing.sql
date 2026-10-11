@@ -1,0 +1,34 @@
+CREATE TABLE IF NOT EXISTS portfolio_writing (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  slug VARCHAR(90) NOT NULL UNIQUE,
+  kind VARCHAR(24) NOT NULL DEFAULT 'article',
+  title VARCHAR(180) NOT NULL,
+  summary VARCHAR(600) NOT NULL DEFAULT '',
+  tags TEXT NOT NULL,
+  body MEDIUMTEXT NOT NULL,
+  sources TEXT NOT NULL,
+  status VARCHAR(20) NOT NULL DEFAULT 'draft',
+  version INT UNSIGNED NOT NULL DEFAULT 1,
+  published_at DATETIME NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  KEY writing_public (status, published_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE IF NOT EXISTS portfolio_writing_media (
+  id CHAR(32) PRIMARY KEY,
+  post_id INT UNSIGNED NOT NULL,
+  filename VARCHAR(40) NOT NULL,
+  original_name VARCHAR(190) NOT NULL,
+  mime VARCHAR(64) NOT NULL,
+  bytes INT UNSIGNED NOT NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  KEY writing_media_post (post_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE IF NOT EXISTS portfolio_writing_revisions (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  post_id INT UNSIGNED NOT NULL,
+  version INT UNSIGNED NOT NULL,
+  snapshot MEDIUMTEXT NOT NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY writing_revision (post_id, version)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

@@ -1,7 +1,7 @@
 (() => {
   const local = ["localhost", "127.0.0.1", "::1"].includes(location.hostname);
   const q = name => document.querySelector(`[data-demo-${name}]`);
-  fetch("/data/projects.json?v=20261011-12")
+  fetch("/data/projects.json?v=20261011-13")
     .then(response => {
       if (!response.ok) throw new Error("Project catalog unavailable");
       return response.json();

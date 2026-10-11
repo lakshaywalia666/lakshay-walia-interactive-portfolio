@@ -1,0 +1,1 @@
+*{box-sizing:border-box}body{margin:0;padding:16px;background:#101510;color:#e7ede4;font:14px/1.6 system-ui,sans-serif}body.light{background:#f3f5ef;color:#142012}#diagram{width:100%;text-align:center;overflow:auto}#diagram>svg{max-width:100%;height:auto}pre{white-space:pre-wrap;text-align:left;overflow-wrap:anywhere}p{font-size:13px;color:#94a58e}

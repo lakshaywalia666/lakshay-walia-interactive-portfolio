@@ -4,7 +4,7 @@
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const params = new URLSearchParams(location.search);
   const intents = {'buy-project':'Buy an existing project','buy-software':'Buy software','custom-software':'Custom software development','infrastructure':'Infrastructure & cloud setup','source-access':'Source access enquiry'};
-  const catalogPromise = fetch('/data/projects.json?v=20261011-12').then(r => {if (!r.ok) throw Error('Catalog unavailable');return r.json();}).catch(() => []);
+  const catalogPromise = fetch('/data/projects.json?v=20261011-13').then(r => {if (!r.ok) throw Error('Catalog unavailable');return r.json();}).catch(() => []);
   function download(text, name='Lakshay-Walia-project-brief.txt') {
     const url = URL.createObjectURL(new Blob([text], {type:'text/plain;charset=utf-8'}));
     const a = document.createElement('a'); a.href = url; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);

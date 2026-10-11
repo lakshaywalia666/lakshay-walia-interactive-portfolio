@@ -73,16 +73,21 @@ function portfolio_admin_session(): void {
 function portfolio_owner_required(): void {
     if (!isset($_SESSION['owner'])) portfolio_json(401,['ok'=>false,'message'=>'Please sign in to the private dashboard.']);
 }
-function portfolio_input(): array {
-    if ((int)($_SERVER['CONTENT_LENGTH'] ?? 0) > 30000) portfolio_json(413,['ok'=>false,'message'=>'The request is too large.']);
-    $input=json_decode((string)file_get_contents('php://input'),true);
+function portfolio_input(int $limit=30000): array {
+    if ((int)($_SERVER['CONTENT_LENGTH'] ?? 0) > $limit) portfolio_json(413,['ok'=>false,'message'=>'The request is too large.']);
+    $stream=fopen('php://input','rb');$raw=stream_get_contents($stream,$limit+1);fclose($stream);
+    if ($raw===false || strlen($raw)>$limit) portfolio_json(413,['ok'=>false,'message'=>'The request is too large.']);
+    $input=json_decode($raw,true);
     if (!is_array($input)) portfolio_json(422,['ok'=>false,'message'=>'Invalid request.']);
+    portfolio_verify_csrf($input['csrf']??null);
+    return $input;
+}
+function portfolio_verify_csrf(mixed $csrf): void {
     $host=strtolower((string)($_SERVER['HTTP_HOST'] ?? ''));
     $origin=(string)($_SERVER['HTTP_ORIGIN'] ?? '');
     $expected=(getenv('LW_PORTFOLIO_LOCAL_TEST')==='1'?'http':'https').'://'.$host;
     if ($origin !== $expected || (isset($_SERVER['HTTP_SEC_FETCH_SITE']) && $_SERVER['HTTP_SEC_FETCH_SITE'] !== 'same-origin')) portfolio_json(403,['ok'=>false,'message'=>'This request could not be verified.']);
-    if (!is_string($input['csrf'] ?? null) || !hash_equals($_SESSION['csrf'],$input['csrf'])) portfolio_json(403,['ok'=>false,'message'=>'Your session changed. Refresh and try again.']);
-    return $input;
+    if (!is_string($csrf) || !hash_equals($_SESSION['csrf'],$csrf)) portfolio_json(403,['ok'=>false,'message'=>'Your session changed. Refresh and try again.']);
 }
 function portfolio_login_guard(PDO $db, string $action): string {
     $bucket=hash_hmac('sha256',$action.'|'.($_SERVER['REMOTE_ADDR'] ?? 'unknown'),portfolio_config()['hash_salt']);

@@ -1,8 +1,8 @@
 Options -Indexes
 
-<Files "portfolio-store.php">
+<FilesMatch "^(?:portfolio|writing)-store\.php$">
   Require all denied
-</Files>
+</FilesMatch>
 
 <FilesMatch "^contact-config(\.example)?\.php$">
   Require all denied

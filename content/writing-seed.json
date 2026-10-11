@@ -1,0 +1,164 @@
+[
+  {
+    "slug": "deploying-13-service-stacks",
+    "kind": "article",
+    "title": "Packaging a 13-service stack into one repeatable install",
+    "summary": "A practical guide to packaging a multi-service Docker Compose platform with dependency health, generated secrets, system startup, verification, and operator handover.",
+    "tags": [
+      "Docker Compose",
+      "Linux",
+      "Operations"
+    ],
+    "body": "# Start with the human failure mode\n\nA long installation guide often looks manageable because every individual step is simple. The risk appears when dozens of simple steps depend on undocumented timing, local knowledge, copied secrets, and manual verification.\n\nThe first design question should not be “How do I run Docker Compose?” It should be “Which decisions should an operator never have to repeat?”\n\n## Define an installation contract\n\nA useful installer has a clear contract: validate the host, generate configuration, fetch known artifacts, start services in dependency order, verify health, configure restart behavior, and report the next operational action.\n\n```text\nvalidate_host\ngenerate_environment\npull_versioned_images\nstart_dependency_services\nwait_for_health\nstart_application_services\nverify_endpoints\nconfigure_system_startup\nprint_operator_summary\n```\n\n# Creation order is not readiness\n\nA database container can exist while rejecting connections. A web service can be running while migrations are incomplete. Dependency gates should use the signal the downstream service actually needs.\n\n```text\ndepends_on:\n  postgres:\n    condition: service_healthy\n  redis:\n    condition: service_healthy\n```\n\nHealth checks should be cheap, specific, and explainable. A probe that only checks for a running process may hide the exact failure the application cares about.\n\n# Generate secrets; do not distribute defaults\n\nExample environment files are useful for documenting names and formats. They are not production secret stores. Installation should generate strong values, preserve permissions, and make rotation responsibilities explicit.\n\n> A successful deployment should not require the operator to invent twelve passwords during a high-pressure installation window.\n\n# Host restart is part of the product\n\nIf the platform is expected to return after a host reboot, startup order and failure visibility need to be deliberate. A systemd unit can define the working directory, Compose command, restart expectations, and log location.\n\nThis does not remove the need for application-level recovery. It creates a predictable entry point for it.\n\n# End with operational evidence\n\nThe installer should report which services are healthy, which endpoints were checked, where configuration lives, how to view logs, how to stop the platform, and where backup instructions begin.\n\nA short install time is a useful outcome. A reproducible verification path is the more durable one.\n\n# Handover is part of engineering\n\nThe operator report should cover normal startup, recurring checks, data locations, backup, restore, certificate renewal, common failures, escalation, and ownership. Documentation that only explains installation is incomplete the moment the installer exits.\n\n[Read the Kobo Command Center case study →](/work/kobo-command-center.html)",
+    "sources": [],
+    "status": "published"
+  },
+  {
+    "slug": "gitops-argocd-k3s",
+    "kind": "article",
+    "title": "What self-healing actually means in an Argo CD workflow",
+    "summary": "A practical explanation of GitOps desired state, Argo CD reconciliation, Kubernetes readiness, drift correction, and the limits of self-healing.",
+    "tags": [
+      "Argo CD",
+      "K3s",
+      "Reliability"
+    ],
+    "body": "# Start with desired state\n\nGitOps works when the repository is the reviewed description of what should run. A controller continuously compares that description with the cluster and reports or corrects differences.\n\nThis is more than automatic deployment. It changes the normal change path: edit desired state, review it, merge it, then let the controller reconcile.\n\n# Drift correction has a boundary\n\nIf a deployment replica count is changed manually, self-healing can return it to the value in Git. If the Git value is wrong, self-healing faithfully restores the wrong configuration.\n\n> Automation increases the speed and consistency of the chosen policy. It does not guarantee that the policy is wise.\n\n# Readiness protects traffic, not data\n\nKubernetes readiness probes help stop traffic reaching a pod that cannot serve useful requests. Liveness probes can restart a stuck process. Neither one restores a corrupted database or validates business correctness.\n\n```text\nreadinessProbe:\n  httpGet:\n    path: /ready\n    port: 8000\n  initialDelaySeconds: 10\n  periodSeconds: 5\n\nlivenessProbe:\n  httpGet:\n    path: /health\n    port: 8000\n```\n\n# Pruning deserves protection\n\nAutomated pruning removes resources no longer present in desired state. That is useful for eliminating leftovers, but destructive mistakes can propagate quickly. Repository protection, review, sync windows, and careful namespace boundaries matter.\n\n# Keep secrets out of ordinary Git history\n\nGitOps does not mean storing plain credentials in Git. A practical design uses an external secret system, encrypted manifests, or a supported controller with clear rotation and access ownership.\n\n# During an incident\n\nPause automation when it is amplifying harm or hiding investigation. Record manual emergency changes, then reconcile the repository deliberately so the normal operating model is restored.\n\n# A useful definition\n\nIn this context, self-healing means the controller can detect and correct supported drift between reviewed desired state and live Kubernetes objects. Everything outside that boundary still needs monitoring, backup, people, and judgment.\n\n[Read the EduCenter Management Platform lab case study →](/work/educenter-os.html)",
+    "sources": [],
+    "status": "published"
+  },
+  {
+    "slug": "terraform-vpc",
+    "kind": "article",
+    "title": "Designing a reusable AWS VPC module without hiding risk",
+    "summary": "How to design a reusable Terraform AWS VPC module with clear boundaries, safe inputs, honest NAT cost, useful outputs, and meaningful verification.",
+    "tags": [
+      "Terraform",
+      "AWS",
+      "Networking"
+    ],
+    "body": "# Choose a useful module boundary\n\nA VPC module can reasonably own the network, subnets, routing, gateways, and common tags. It should not automatically absorb unrelated application resources simply because they connect to the network.\n\nA clear boundary makes replacement, review, and security reasoning easier.\n\n# Expose decisions, not implementation noise\n\nInputs should describe choices a caller must understand: CIDR ranges, availability zones, public/private layout, NAT strategy, naming, and tags.\n\n```text\nmodule \"network\" {\n  source = \"./modules/network\"\n\n  name               = \"education-platform\"\n  vpc_cidr           = \"10.20.0.0/16\"\n  availability_zones = [\"ap-south-1a\", \"ap-south-1b\"]\n  enable_nat_gateway = true\n}\n```\n\nA module with dozens of obscure toggles may be flexible, but it often transfers complexity rather than removing it.\n\n# Make NAT cost visible\n\nA managed NAT gateway provides a reliable path for private workloads, but it has hourly and data-processing cost. Small labs may choose a different design. Production systems may value the managed operational model. The module should not hide this trade-off behind an innocent default.\n\n# Security groups belong near workloads\n\nThe network module can provide shared boundaries, but workload-specific ingress should usually remain with the workload that understands the required traffic. This reduces a central file full of unrelated exceptions.\n\n# Return identifiers that support composition\n\nUseful outputs include VPC ID, public and private subnet IDs, route-table IDs, and gateway details. Avoid returning internal values simply because they are available.\n\n# Plan output is not the final verification\n\nReview the plan, apply through a controlled path, then verify actual routes, public exposure, DNS behavior, egress, and tagging. Automated policy checks can catch broad risks, but targeted connectivity tests answer whether the intended path works.\n\n# Version the module contract\n\nCallers depend on input meaning and output shape. Breaking changes should be deliberate, documented, and tested against representative consumers.\n\n[Explore the AWS infrastructure lab →](/sample-code/aws-terraform-lab/demo/index.html)",
+    "sources": [],
+    "status": "published"
+  },
+  {
+    "slug": "cloudmart-aws-request-worker-boundary",
+    "kind": "article",
+    "title": "CloudMart on AWS: keep requests and workers independent",
+    "summary": "An AWS architecture sketch for CloudMart’s FastAPI, PostgreSQL, Redis and worker stack, with clear boundaries between accepting an order and processing it.",
+    "tags": [
+      "AWS",
+      "CloudMart",
+      "Containers",
+      "Architecture"
+    ],
+    "body": "# Start with the actual application\n\nCloudMart Order Pipeline uses FastAPI for order requests, PostgreSQL for stored records, Redis for queued work and a separate background worker. Those responsibilities are useful deployment boundaries. The AWS layout in this article is a proposed cloud design based on that project; the verified application workflow is the local implementation and the public browser edition.\n\n![CloudMart original application screen](/images/original-ui/cloudmart-order-pipeline.png)\n\n# Give each process a clear role\n\nThe API should validate an order, persist the relevant state and return an understandable response. Processing can take place independently. A slow worker should not silently turn every checkout request into a long-running HTTP operation.\n\nAmazon ECS with AWS Fargate runs containers without requiring you to provision the underlying EC2 hosts. You still define the task’s compute requirements, networking and IAM permissions. For this design, the API and worker would be separate workloads rather than two unrelated processes hidden inside one container.\n\n```mermaid\nflowchart LR\n    U[Browser] --> L[HTTPS entry point]\n    L --> A[FastAPI on ECS]\n    A --> D[(PostgreSQL)]\n    A --> Q[Redis queue]\n    Q --> W[Worker on ECS]\n    W --> D\n```\n\n# Treat data as a separate lifecycle\n\nAn application image is replaceable. An order record is not. PostgreSQL and the queue therefore need explicit persistence, network access rules, backup ownership and restore checks. Moving them to a managed service is a design choice to evaluate, not a reason to skip those requirements.\n\nFargate tasks use task networking with dedicated network interfaces. A proposed layout would expose the HTTP entry point and keep data services reachable through deliberate network rules. Public ingress, outbound dependency access and database access are different decisions.\n\n# Design for a repeated message\n\nAn interrupted worker can see the same order again. Before scaling workers, define how a duplicate is recognized and how status transitions remain consistent. A stable order identifier and explicit processing states make the discussion concrete. This is a reliability requirement for a production adaptation; it is not a claim that every failure scenario is already solved by the browser demo.\n\n```text\naccepted -> queued -> processing -> completed\n                        |\n                        +-> failed -> reviewed retry\n```\n\n# Verify the handover\n\n- Check that an accepted request produces the expected stored order.\n- Pause a worker and confirm the API’s behavior is still understandable.\n- Resume processing and inspect the resulting state.\n- Re-submit an identifier and verify the agreed duplicate behavior.\n- Restore a backup into an isolated environment before relying on it.\n\nThe project makes the API–queue–worker relationship visible. A cloud deployment would add region selection, capacity, operational ownership, monitoring and cost review around that relationship.\n\n[Explore the CloudMart browser workflow](/demos/browser/?project=cloudmart-order-pipeline)",
+    "sources": [
+      {
+        "title": "AWS Fargate for Amazon ECS",
+        "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html"
+      },
+      {
+        "title": "Amazon ECS task networking",
+        "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-networking-awsvpc.html"
+      }
+    ],
+    "status": "published"
+  },
+  {
+    "slug": "queuecare-azure-container-design",
+    "kind": "article",
+    "title": "QueueCare on Azure: plan the data layer before scaling",
+    "summary": "A proposed Azure path for QueueCare’s booking and doctor queue workflows, including the database adaptation, identity boundaries and deployment checks.",
+    "tags": [
+      "Azure",
+      "QueueCare",
+      "Flask",
+      "Data design"
+    ],
+    "body": "# Begin with the clinic workflow\n\nQueueCare’s original application connects token booking, a doctor’s queue view and operational metrics. Its local backend uses Flask and SQLite. The public browser edition demonstrates booking, calling and finishing a fictional token. This article explores an Azure adaptation of those workflows; it does not describe an existing production clinic deployment.\n\n![QueueCare original clinic queue interface](/images/original-ui/queuecare-clinic-queue.png)\n\n# Choose the platform by the control you need\n\nAzure Container Apps offers managed container applications and jobs, with revisions and scaling features. It does not expose the underlying Kubernetes API. AKS is the alternative to evaluate when direct Kubernetes control is a requirement. For a small HTTP application, begin with the application’s needs and the operator’s capacity rather than choosing a cluster because the application has a Dockerfile.\n\n# Avoid treating SQLite as a shared network database\n\nA local SQLite file can make a small application straightforward to run. Multiple independent replicas introduce a different consistency problem. Before increasing the number of application instances, decide how booking records are shared, how token numbers are allocated and what happens when two operators update the queue together.\n\nA proposed managed PostgreSQL adaptation would require actual schema, query and transaction changes. It is not a drop-in setting in the current SQLite application. The migration should have its own tests and a recoverable data conversion plan.\n\n```mermaid\nflowchart LR\n    P[Booking page] --> A[Flask application]\n    V[Doctor view] --> A\n    A --> D[(Proposed shared database)]\n    A --> M[Operational metrics]\n```\n\n# Separate application identity from user identity\n\nManaged identities let a Container App authenticate to supported Azure resources without embedding a reusable resource credential in the application. That resource identity does not replace a doctor’s sign-in or the application’s authorization rules. Booking access, operator access and resource access need distinct decisions.\n\n# Review the sensitive paths\n\nThe portfolio’s sample tokens are fictional. A real deployment needs an agreed policy for which fields are collected, who can view them, how long they are retained and how backups are handled. These requirements belong in the delivery brief before real patient information enters the system.\n\n# Make deployment validation observable\n\n- Verify booking and token allocation under concurrent requests.\n- Confirm that the doctor queue reflects the correct shared state.\n- Validate access checks for operator-only actions.\n- Exercise a failed database connection and inspect the response.\n- Check that a new revision has the required configuration before directing traffic to it.\n\nAzure provides hosting building blocks. The application still needs a verified data model and an operational handover suited to the clinic workflow.\n\n[Read the QueueCare case study](/case-studies/queuecare-clinic-queue/)",
+    "sources": [
+      {
+        "title": "Azure container hosting options",
+        "url": "https://learn.microsoft.com/en-us/azure/container-apps/compare-options"
+      },
+      {
+        "title": "Managed identities in Azure Container Apps",
+        "url": "https://learn.microsoft.com/en-us/azure/container-apps/managed-identity"
+      }
+    ],
+    "status": "published"
+  },
+  {
+    "slug": "cloudmart-gcp-service-worker-lifecycle",
+    "kind": "article",
+    "title": "CloudMart on GCP: match the runtime to the work",
+    "summary": "A Google Cloud design note about HTTP services, background processing and durable order records, using CloudMart’s separate API and worker as the starting point.",
+    "tags": [
+      "GCP",
+      "Cloud Run",
+      "CloudMart",
+      "Workers"
+    ],
+    "body": "# Follow the work, not just the container\n\nCloudMart contains an HTTP API and a queue-consuming worker. They may share an image or dependencies, but they have different execution lifecycles. This proposed Google Cloud architecture uses the project to explain that distinction. The project’s verified flows remain the isolated local application and the fictional browser demo.\n\n# An HTTP service is one kind of runtime\n\nCloud Run services handle HTTP requests with stateless container instances. Cloud Run also distinguishes run-to-completion jobs, worker pools and instance workloads. Select the resource that matches the process, and check its current availability and constraints before planning delivery.\n\nThe FastAPI entry point fits the HTTP-service question. A worker that continuously polls a Redis queue needs a separate lifecycle decision. It should not be assumed to remain active merely because an HTTP endpoint was deployed successfully.\n\n```mermaid\nflowchart TB\n    B[Browser request] --> A[HTTP API service]\n    A --> D[(Durable order records)]\n    A --> Q[Queue]\n    Q --> W[Separately managed worker runtime]\n    W --> D\n```\n\n# Configuration is part of the deployment contract\n\nThe container must receive the environment it expects. Cloud Run provides environment-variable configuration for services, including reserved variables. A production adaptation should document each application setting, how secrets are supplied and which values vary by environment. A local example file is documentation, not a production credential bundle.\n\n# Keep durable state outside a replaceable instance\n\nOrder history must survive an application restart or replacement. The API and worker need a shared, persistent database with deliberate access rules. The queue also needs an agreed durability and retry model. Choosing a managed PostgreSQL or Redis-compatible service requires compatibility and restore validation; it does not happen automatically when the API is containerized.\n\n# Think about acknowledgement and retry together\n\nWhen a worker has updated the order but fails before acknowledging the queue item, a retry may repeat the operation. Define the expected result for that sequence. A useful production design makes processing idempotent or makes repeated work detectable and reviewable.\n\n```text\nreceive work -> validate current state -> apply transition\n              -> record outcome -> acknowledge work\n```\n\n# Test the execution boundaries\n\n- Restart the API independently from the worker.\n- Submit an order while the worker is unavailable.\n- Resume the worker and verify the stored outcome.\n- Exercise a repeated queue item and inspect the resulting record.\n- Check the documented restore procedure in an isolated environment.\n\nThe transferable idea is to match a runtime to its work. The cloud design then needs the application-specific checks that prove the pieces behave correctly together.\n\n[Try the CloudMart order pipeline](/demos/browser/?project=cloudmart-order-pipeline)",
+    "sources": [
+      {
+        "title": "Cloud Run workload types",
+        "url": "https://docs.cloud.google.com/run/docs/overview/what-is-cloud-run"
+      },
+      {
+        "title": "Cloud Run service environment variables",
+        "url": "https://docs.cloud.google.com/run/docs/configuring/services/environment-variables"
+      }
+    ],
+    "status": "published"
+  },
+  {
+    "slug": "resilienceops-policy-gates-and-evidence",
+    "kind": "research-note",
+    "title": "ResilienceOps: make approval part of the execution path",
+    "summary": "A project-based research note on policy checks, explicit approval and audit evidence, with a flowchart connecting intent to a reviewable operational result.",
+    "tags": [
+      "ResilienceOps",
+      "Policy",
+      "DevOps",
+      "Evidence"
+    ],
+    "body": "# The question\n\nHow can an operations interface make a proposed action understandable before it changes a system? ResilienceOps explores that question through structured operations, policy decisions, approvals and recorded evidence.\n\nThe portfolio presents the original application interface and an interactive browser edition. The browser edition uses fictional data and does not run real infrastructure operations.\n\n![ResilienceOps original application interface](/images/original-ui/resilienceops-control-plane.png)\n\n# Put the decision in the path\n\nA warning next to a button is easy to overlook. A gate inside the execution path is an actual boundary: validate the request, evaluate the rule, require the relevant approval and only then proceed to the permitted action.\n\n```mermaid\nflowchart LR\n    R[Structured request] --> V[Validate]\n    V --> P{Policy decision}\n    P -->|Blocked| E[Explain the reason]\n    P -->|Allowed| A[Required approval]\n    A --> X[Permitted execution]\n    X --> L[Recorded evidence]\n```\n\n# Separate intent, decision and result\n\nThese are different records. Intent explains what was requested. The decision explains why the request was allowed or blocked. The result describes what happened after the action was permitted. Conflating them makes a dashboard look successful even when the action never completed.\n\n# Explain a blocked action\n\nA useful policy response gives the operator a reason they can act on. It identifies the failed condition and the next legitimate step. The public ResilienceOps tour demonstrates the distinction between a blocked request and an approved sample run, then asks the visitor to inspect the audit view.\n\n# Define the evidence boundary\n\nThe gallery and case study document the interface and verified engineering behavior. They do not establish a measured reduction in incidents or a client business outcome. Those claims need actual operational data, a defined baseline and permission to publish it.\n\n# Follow-up questions\n\n- Which operations require an additional human decision?\n- What happens if permission changes after approval?\n- Which identifiers connect a request to its outcome?\n- How does an operator investigate an incomplete execution?\n- How are evidence retention and access reviewed?\n\n[Explore the ResilienceOps case study](/case-studies/resilienceops-control-plane/)",
+    "sources": [
+      {
+        "title": "ResilienceOps project case study",
+        "url": "/case-studies/resilienceops-control-plane/"
+      }
+    ],
+    "status": "published"
+  },
+  {
+    "slug": "design-study-browser-demo-portfolio",
+    "kind": "thesis",
+    "title": "Design study: explaining complex software through browser demos",
+    "summary": "A long-form engineering study of the portfolio’s sample-data demos, original UI galleries, architecture diagrams and evidence boundaries.",
+    "tags": [
+      "Design study",
+      "Software",
+      "Demos",
+      "Architecture"
+    ],
+    "body": "# Abstract\n\nA portfolio needs to help a visitor understand a system before they invest time in evaluating its source or deployment. This engineering design study documents a presentation approach used in this portfolio: interactive browser editions, original software screenshots, guided tasks and explicit technical evidence. The public experience is separated from the original operational backends so a visitor can explore without changing a real system.\n\n# Research question\n\nWhat combination of interaction and explanation helps a visitor understand the purpose, workflow and implementation boundaries of a software project?\n\nThe question is about the design of an evaluation experience. It does not assume that a simplified browser demo reproduces every feature of the original application.\n\n# The project collection\n\nThe portfolio contains 21 project entries. Its public demonstrations include 19 browser editions using fictional sample data and two original browser applications. Original UI captures provide another view of the implemented software. Flagship case studies connect selected projects to their problem, architecture, workflow and verified behavior.\n\n![LW ERP original dashboard](/images/original-ui/lw-erp.png)\n\n# Separate the presentation layers\n\nEach layer answers a different question. The project description explains what the system is for. The demo reveals how a workflow behaves. The original gallery shows the richer interface. The architecture diagram exposes responsibilities and relationships. The evidence text identifies what was actually checked.\n\n```mermaid\nflowchart TB\n    V[Visitor] --> P[Project explanation]\n    P --> D[Sample-data demo]\n    P --> G[Original UI gallery]\n    P --> A[Architecture]\n    D --> E[Verified technical evidence]\n    G --> E\n    A --> E\n    E --> B[Contextual project brief]\n```\n\n# Interaction should teach a task\n\nA guided task gives the visitor a concrete starting point. LW ERP’s browser tour asks the visitor to add an item, complete a fictional sale and inspect the receipt. QueueCare’s tour follows booking, calling and completing a sample token. ResilienceOps presents policy and approval boundaries before an audit review.\n\nThose tasks make a feature visible without requiring the visitor to understand the entire application at once. Completing a tour demonstrates the browser workflow; it is not evidence that a production deployment has passed every reliability or security requirement.\n\n# State the operating boundary\n\nSample changes stay in the visitor’s browser. The original backend services are not executed by those browser editions. This boundary is visible in the demo interface so the visitor can distinguish an educational interaction from a real order, clinic record or cloud operation.\n\nThe original AimForge and CalmSpace browser applications have their own quick guides. Their interactions remain the actual browser tools rather than a server-operation simulation.\n\n# Evidence and evaluation\n\nThe implementation is checked through original application workflows, browser demo logic, responsive layout checks, public source comparisons and endpoint access checks. These checks establish particular technical behaviors. They do not establish a client testimonial, commercial result or general claim that a system cannot fail.\n\nA useful evaluation record names the environment and the exact behavior observed. The case studies therefore describe original UI captures and verified sample workflows in concrete terms.\n\n# Limitations\n\nBrowser editions simplify the original systems. A public demo cannot replace a full source review, an accessibility audit of every original screen, a performance study under representative load or a deployment-specific threat assessment. A project adaptation needs its own scope, data migration decisions and acceptance checks.\n\n# Implications for client discussions\n\nThe visitor can enter a conversation with a shared example. A generated brief carries a known project, the intended workflow, a preferred environment, a timeline and an optional planning budget. This narrows the initial discussion while leaving implementation scope and pricing to an actual agreement.\n\n# Further work\n\nFuture evaluation could observe how users navigate the collection, which guided tasks clarify the software and where explanations remain confusing. Any published usability results should come from a defined study with recorded observations and participant permission.\n\n[Explore the full project collection](/projects.html)",
+    "sources": [
+      {
+        "title": "LW ERP case study",
+        "url": "/case-studies/lw-erp/"
+      },
+      {
+        "title": "QueueCare case study",
+        "url": "/case-studies/queuecare-clinic-queue/"
+      },
+      {
+        "title": "ResilienceOps case study",
+        "url": "/case-studies/resilienceops-control-plane/"
+      }
+    ],
+    "status": "published"
+  }
+]

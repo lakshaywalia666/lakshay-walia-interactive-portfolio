@@ -1,0 +1,5 @@
+Options -Indexes
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^(deploying-13-service-stacks|gitops-argocd-k3s|terraform-vpc)\.html$ /writing/read.php?slug=$1 [R=302,L]
+</IfModule>

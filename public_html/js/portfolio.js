@@ -286,7 +286,7 @@
   }
 
   if ("serviceWorker" in navigator && location.protocol === "https:") {
-    window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js?v=20261011-12", { updateViaCache: "none" }).catch(() => {}), {
+    window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js?v=20261011-13", { updateViaCache: "none" }).catch(() => {}), {
       once: true
     });
   }
