@@ -1,4 +1,4 @@
-import {positive,moneyValue,checkout,bookToken,policyDecision,goldReceipt,serviceSpec} from './logic.js?v=20261011-10';
+import {positive,moneyValue,checkout,bookToken,policyDecision,goldReceipt,serviceSpec} from './logic.js?v=20261011-11';
 
 const $ = s => document.querySelector(s);
 const esc = value => String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -188,7 +188,7 @@ function onForm(key,d){
 }
 async function initialize(){
   const projectId=new URLSearchParams(location.search).get('project');
-  const [catalog,configs]=await Promise.all([fetch('/data/projects.json?v=20261011-10').then(r=>{if(!r.ok)throw Error('Project catalog unavailable.');return r.json();}),fetch('/demos/browser/config.json?v=20261011-10').then(r=>{if(!r.ok)throw Error('Demo configuration unavailable.');return r.json();})]);
+  const [catalog,configs]=await Promise.all([fetch('/data/projects.json?v=20261011-11').then(r=>{if(!r.ok)throw Error('Project catalog unavailable.');return r.json();}),fetch('/demos/browser/config.json?v=20261011-11').then(r=>{if(!r.ok)throw Error('Demo configuration unavailable.');return r.json();})]);
   project=catalog.find(p=>p.id===projectId);config=configs[projectId];if(!project||!config)throw Error('Choose an interactive project from the collection.');
   document.title=`${project.name} · Interactive browser demo`;
   document.documentElement.style.setProperty('--accent',config.color);document.documentElement.style.setProperty('--accent-rgb',config.rgb);

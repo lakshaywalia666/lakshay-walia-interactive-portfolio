@@ -90,6 +90,9 @@
   const storyVisual = deliveryStory?.querySelector("[data-story-visual]");
   const storySteps = deliveryStory ? [...deliveryStory.querySelectorAll("[data-story-step]")] : [];
   const storyLabel = deliveryStory?.querySelector("[data-story-label]");
+  const storyControls = deliveryStory ? [...deliveryStory.querySelectorAll("[data-story-select]")] : [];
+  const storyTitles = ["A commit starts everything.", "Evidence before every release.", "One build. A trusted artifact.", "A controlled rollout.", "Healthy, visible, ready."];
+  const storyKickers = ["SOURCE CONTROL", "CONTINUOUS INTEGRATION", "SIGNED ARTIFACT", "GITOPS DELIVERY", "PRODUCTION SIGNALS"];
   const storyLabels = [
     "Code committed",
     "Checks passed",
@@ -102,7 +105,18 @@
     if (!storyVisual || !storySteps.length) return;
     const phase = Math.max(0, Math.min(storySteps.length - 1, Number(nextPhase) || 0));
     storyVisual.dataset.phase = String(phase);
+    storyVisual.style.setProperty("--stage-index", String(phase));
     if (storyLabel) storyLabel.textContent = storyLabels[phase];
+    const title = deliveryStory.querySelector("[data-story-title]");
+    const kicker = deliveryStory.querySelector("[data-story-kicker]");
+    const count = deliveryStory.querySelector("[data-story-count]");
+    if (title) title.textContent = storyTitles[phase];
+    if (kicker) kicker.textContent = `${String(phase + 1).padStart(2, "0")} / ${storyKickers[phase]}`;
+    if (count) count.textContent = `${String(phase + 1).padStart(2, "0")} / 05`;
+    storyControls.forEach((button, index) => {
+      button.setAttribute("aria-pressed", String(index === phase));
+      button.classList.toggle("is-complete", index < phase);
+    });
     storySteps.forEach((step, index) => {
       const active = index === phase;
       step.classList.toggle("is-active", active);
@@ -112,22 +126,25 @@
   };
 
   if (storyVisual && storySteps.length) {
-    if (reducedMotion.matches) {
-      setStoryPhase(storySteps.length - 1);
-      storyVisual.style.setProperty("--story-ratio", "1");
-    } else {
+    let manualStoryPreview = false;
+    storyControls.forEach(button => button.addEventListener("click", () => {
+      manualStoryPreview = true;
+      const phase = Number(button.dataset.storySelect);
+      setStoryPhase(phase);
+      storyVisual.style.setProperty("--story-ratio", String((phase + 1) / storySteps.length));
+    }));
       let storyTicking = false;
       const updateStoryFromScroll = () => {
-        const bounds = deliveryStory.getBoundingClientRect();
-        const travel = Math.max(1, bounds.height - window.innerHeight * 0.72);
-        const rawProgress = (window.innerHeight * 0.18 - bounds.top) / travel;
-        const progress = Math.max(0, Math.min(1, rawProgress));
-        const phase = Math.min(storySteps.length - 1, Math.floor(progress * storySteps.length));
-        const canvas = storyVisual.querySelector(".delivery-canvas");
-        const glideDistance = Math.max(0, (canvas?.clientHeight || 0) - 78);
-        storyVisual.style.setProperty("--story-ratio", String(Math.max(0.02, progress)));
-        storyVisual.style.setProperty("--glide-y", `${progress * glideDistance}px`);
-        setStoryPhase(phase);
+        if (!reducedMotion.matches && !manualStoryPreview) {
+          const focusLine = window.innerHeight * 0.55;
+          const centers = storySteps.map(step => {
+            const bounds = step.getBoundingClientRect();
+            return bounds.top + bounds.height / 2;
+          });
+          const phase = centers.reduce((closest, center, index) => Math.abs(center - focusLine) < Math.abs(centers[closest] - focusLine) ? index : closest, 0);
+          storyVisual.style.setProperty("--story-ratio", String((phase + 1) / storySteps.length));
+          setStoryPhase(phase);
+        }
         storyTicking = false;
       };
       const requestStoryUpdate = () => {
@@ -137,8 +154,20 @@
       };
       window.addEventListener("scroll", requestStoryUpdate, { passive: true });
       window.addEventListener("resize", requestStoryUpdate, { passive: true });
+      // Focus can scroll the page before a preview click. Keep that chosen stage
+      // until the visitor starts scrolling again, including keyboard navigation.
+      window.addEventListener("wheel", () => { manualStoryPreview = false; }, { passive: true });
+      window.addEventListener("touchmove", () => { manualStoryPreview = false; }, { passive: true });
+      document.addEventListener("pointerdown", event => {
+        if (!storyVisual.contains(event.target)) manualStoryPreview = false;
+      }, { passive: true });
+      document.addEventListener("keydown", event => {
+        if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End"].includes(event.key) || (event.key === " " && !event.target.closest("button,input,textarea,select"))) manualStoryPreview = false;
+      });
+      reducedMotion.addEventListener("change", requestStoryUpdate);
+      setStoryPhase(reducedMotion.matches ? storySteps.length - 1 : 0);
+      if (reducedMotion.matches) storyVisual.style.setProperty("--story-ratio", "1");
       updateStoryFromScroll();
-    }
   }
 
   const filterButtons = [...document.querySelectorAll("[data-project-filter]")];
@@ -249,7 +278,7 @@
   }
 
   if ("serviceWorker" in navigator && location.protocol === "https:") {
-    window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js?v=20261011-10", { updateViaCache: "none" }).catch(() => {}), {
+    window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js?v=20261011-11", { updateViaCache: "none" }).catch(() => {}), {
       once: true
     });
   }

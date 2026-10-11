@@ -16,7 +16,7 @@
   <meta name="author" content="Lakshay Walia">
   <meta name="theme-color" content="#090b0a">
   <link rel="canonical" href="https://lakshaywalia.com/">
-  <link rel="icon" href="/favicon.svg?v=20261011-10" type="image/svg+xml">
+  <link rel="icon" href="/favicon.svg?v=20261011-11" type="image/svg+xml">
   <link rel="manifest" href="/manifest.json">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Lakshay Walia — Cloud, DevOps & AI Engineer">
@@ -46,22 +46,23 @@
     "knowsAbout": ["AWS", "Kubernetes", "Docker", "GitOps", "Terraform", "Linux", "Platform Engineering", "MLOps", "Security Engineering"]
   }
   </script>
-  <link rel="stylesheet" href="/css/portfolio.css?v=20261011-10">
-  <script defer src="/js/future.js?v=20261011-10"></script>
-  <script defer src="/js/portfolio.js?v=20261011-10"></script>
-  <link rel="stylesheet" href="/css/future.css?v=20261011-10">
-<link rel="stylesheet" href="/css/immersive.css?v=20261011-10">
-<link rel="stylesheet" href="/css/premium.css?v=20261011-10">
-<link rel="stylesheet" href="/css/gallery.css?v=20261011-10">
-<script defer src="/js/inquiries.js?v=20261011-10"></script>
+  <link rel="stylesheet" href="/css/portfolio.css?v=20261011-11">
+  <script defer src="/js/future.js?v=20261011-11"></script>
+  <script defer src="/js/portfolio.js?v=20261011-11"></script>
+  <link rel="stylesheet" href="/css/future.css?v=20261011-11">
+<link rel="stylesheet" href="/css/immersive.css?v=20261011-11">
+<link rel="stylesheet" href="/css/premium.css?v=20261011-11">
+<link rel="stylesheet" href="/css/gallery.css?v=20261011-11">
+<link rel="stylesheet" href="/css/delivery.css?v=20261011-11">
+<script defer src="/js/inquiries.js?v=20261011-11"></script>
 </head>
-<body><div class="site-entry" data-site-loader role="status" aria-label="Loading portfolio"><div class="entry-shell"><div class="entry-orbit"><img src="/logo.svg?v=20261011-10" alt="" width="58" height="58"></div><strong class="entry-name">Lakshay Walia</strong><span class="entry-caption">BUILDING WHAT’S NEXT.</span><div class="entry-line" aria-hidden="true"><i></i></div></div></div><noscript><style>.site-entry{display:none!important}</style></noscript><div class="page-aurora" aria-hidden="true"><i></i><i></i><i></i></div><div class="page-scroll-meter" aria-hidden="true"><i></i></div><div class="scroll-readout" data-scroll-readout aria-hidden="true">SCROLL / 00%</div>
+<body><div class="site-entry" data-site-loader role="status" aria-label="Loading portfolio"><div class="entry-shell"><div class="entry-orbit"><img src="/logo.svg?v=20261011-11" alt="" width="58" height="58"></div><strong class="entry-name">Lakshay Walia</strong><span class="entry-caption">BUILDING WHAT’S NEXT.</span><div class="entry-line" aria-hidden="true"><i></i></div></div></div><noscript><style>.site-entry{display:none!important}</style></noscript><div class="page-aurora" aria-hidden="true"><i></i><i></i><i></i></div><div class="page-scroll-meter" aria-hidden="true"><i></i></div><div class="scroll-readout" data-scroll-readout aria-hidden="true">SCROLL / 00%</div>
   <a class="skip-link" href="#main">Skip to main content</a>
 
   <header class="site-header">
     <div class="shell nav-shell">
       <a class="brand" href="/" aria-label="Lakshay Walia home">
-        <span class="brand-mark" aria-hidden="true"><img src="/logo.svg?v=20261011-10" alt="" width="46" height="46"></span>
+        <span class="brand-mark" aria-hidden="true"><img src="/logo.svg?v=20261011-11" alt="" width="46" height="46"></span>
         <span class="brand-copy">Lakshay Walia<small>Cloud · DevOps · AI</small></span>
       </a>
 
@@ -197,52 +198,57 @@
         </div>
 
         <div class="delivery-layout">
-          <div class="delivery-visual" data-story-visual data-phase="0" aria-hidden="true">
+          <div class="delivery-visual" id="release-preview" data-story-visual data-phase="0">
             <div class="delivery-canvas"><canvas class="delivery-webgl" data-webgl="delivery" aria-hidden="true"></canvas>
-              <div class="delivery-grid"></div>
-              <div class="delivery-depth"><span></span></div>
-              <div class="delivery-terminal story-object">
-                <div class="terminal-bar"><i></i><i></i><i></i><span>release.yml</span></div>
+              <div class="delivery-grid" aria-hidden="true"></div>
+              <div class="release-topline" aria-hidden="true"><span><i></i>RELEASE ENGINE</span><span class="release-example">Illustrated workflow</span></div>
+              <div class="release-heading" aria-hidden="true"><span data-story-kicker>01 / SOURCE CONTROL</span><h3 data-story-title>A commit starts everything.</h3></div>
+              <div class="release-scene" aria-hidden="true">
+              <div class="delivery-terminal story-object" data-release-panel="0">
+                <div class="terminal-bar"><i></i><i></i><i></i><span>release.yml</span><b>main</b></div>
                 <div class="terminal-code">
-                  <span><b>+</b> git push origin main</span>
-                  <span>build: <em>app@1.4.0</em></span>
-                  <span>commit: <em>7f2a91c</em></span>
+                  <span><b>❯</b> git push origin main</span>
+                  <span><span class="code-key">version</span> <em>app@1.4.0</em></span>
+                  <span><span class="code-key">commit</span> <em>7f2a91c</em><span class="terminal-cursor"></span></span>
                 </div>
+                <div class="release-panel-foot"><span><i></i>Change recorded</span><span>Ready for CI ↗</span></div>
               </div>
 
-              <div class="delivery-checks story-object">
-                <span><i></i>TEST</span>
-                <span><i></i>SCAN</span>
-                <span><i></i>POLICY</span>
+              <div class="delivery-checks story-object" data-release-panel="1">
+                <div class="release-panel-head"><span>QUALITY GATES</span><b>3 / 3 passed</b></div>
+                <div class="release-check"><i></i><span><strong>Test suite</strong><small>Application behavior</small></span><b>Verified</b></div>
+                <div class="release-check"><i></i><span><strong>Dependency scan</strong><small>Supply-chain checks</small></span><b>Clean</b></div>
+                <div class="release-check"><i></i><span><strong>Release policy</strong><small>Deployment rules</small></span><b>Approved</b></div>
               </div>
 
-              <div class="delivery-route story-object"><span></span></div>
-
-              <div class="delivery-image story-object">
-                <span>OCI</span>
-                <small>sha256:7f2a</small>
+              <div class="delivery-image story-object" data-release-panel="2">
+                <div class="release-panel-head"><span>ARTIFACT REGISTRY</span><b>Signed</b></div>
+                <div class="artifact-body"><div class="artifact-symbol"><svg viewBox="0 0 100 100" fill="none"><path d="m50 12 32 18v38L50 86 18 68V30z"/><path d="m18 30 32 19 32-19M50 49v37M34 21l32 19v15"/><path class="cube-inner" d="m50 27 18 10v22L50 69 32 59V37z"/></svg></div><div><small>VERSIONED OCI IMAGE</small><strong>app:1.4.0</strong><span>Build once. Ship with confidence.</span></div></div>
+                <div class="artifact-digest"><span>DIGEST</span><code>sha256:7f2a91c…</code><b>✓ Verified</b></div>
               </div>
 
-              <div class="delivery-cluster story-object">
-                <span class="cluster-label">K8S</span>
-                <i></i><i></i><i></i>
+              <div class="delivery-cluster story-object" data-release-panel="3">
+                <div class="release-panel-head"><span>PRODUCTION CLUSTER</span><b>Reconciled</b></div>
+                <div class="release-nodes"><div><svg viewBox="0 0 32 32" fill="none"><rect x="5" y="5" width="22" height="9" rx="2"/><rect x="5" y="18" width="22" height="9" rx="2"/><path d="M10 9.5h1m-1 13h1m9-13h2m-2 13h2"/></svg><strong>pod-01</strong><span><i></i>Healthy</span></div><div><svg viewBox="0 0 32 32" fill="none"><rect x="5" y="5" width="22" height="9" rx="2"/><rect x="5" y="18" width="22" height="9" rx="2"/><path d="M10 9.5h1m-1 13h1m9-13h2m-2 13h2"/></svg><strong>pod-02</strong><span><i></i>Healthy</span></div><div><svg viewBox="0 0 32 32" fill="none"><rect x="5" y="5" width="22" height="9" rx="2"/><rect x="5" y="18" width="22" height="9" rx="2"/><path d="M10 9.5h1m-1 13h1m9-13h2m-2 13h2"/></svg><strong>pod-03</strong><span><i></i>Healthy</span></div></div>
+                <div class="release-panel-foot"><span><i></i>3 of 3 replicas ready</span><span>Rolling update</span></div>
               </div>
 
-              <div class="delivery-cloud story-object">
-                <div class="cloud-shape"><i></i><i></i><i></i></div>
-                <strong>PRODUCTION</strong>
-                <span>3 / 3 healthy</span>
+              <div class="delivery-cloud story-object" data-release-panel="4">
+                <div class="release-panel-head"><span>SERVICE OBSERVABILITY</span><b>Healthy</b></div>
+                <div class="release-health"><svg viewBox="0 0 48 48" fill="none"><path d="M13 34a9 9 0 1 1 2-17 12 12 0 0 1 23 4 7 7 0 0 1-1 13H13Z"/><path d="m19 26 4 4 7-8"/></svg><div><strong>Release is healthy.</strong><span>Production environment</span></div></div>
+                <div class="release-telemetry"><div><strong>42<span>ms</span></strong><small>Response latency</small></div><div><strong>0.02<span>%</span></strong><small>Error rate</small></div></div>
+                <svg class="release-sparkline" viewBox="0 0 360 28" fill="none" preserveAspectRatio="none"><path d="M0 22 20 22 32 17 49 19 62 12 75 16 92 14 107 18 123 12 145 15 165 9 181 12 199 8 220 10 243 6 260 9 280 5 299 7 320 4 340 6 360 3"/></svg>
+                <div class="release-panel-foot"><span><i></i>Signals within target</span><span>Illustrative metrics</span></div>
               </div>
-
-              <div class="delivery-metrics story-object">
-                <span class="metric-line"><i></i><i></i><i></i><i></i><i></i><i></i></span>
-                <small>LATENCY 42ms · ERROR 0.02%</small>
               </div>
-
-              <div class="delivery-status">
-                <i></i>
-                <span data-story-label>Code committed</span>
+              <div class="release-stages" role="group" aria-label="Preview the release stages">
+                <button type="button" data-story-select="0" aria-label="Preview stage 1: Source" aria-pressed="true"><i>01</i><span>Source</span></button>
+                <button type="button" data-story-select="1" aria-label="Preview stage 2: Checks" aria-pressed="false"><i>02</i><span>Checks</span></button>
+                <button type="button" data-story-select="2" aria-label="Preview stage 3: Image" aria-pressed="false"><i>03</i><span>Image</span></button>
+                <button type="button" data-story-select="3" aria-label="Preview stage 4: Deploy" aria-pressed="false"><i>04</i><span>Deploy</span></button>
+                <button type="button" data-story-select="4" aria-label="Preview stage 5: Observe" aria-pressed="false"><i>05</i><span>Observe</span></button>
               </div>
+              <div class="delivery-status" aria-hidden="true"><span><i></i><span data-story-label>Code committed</span></span><small data-story-count>01 / 05</small></div>
               <div class="delivery-progress"><span data-story-progress></span></div>
             </div>
           </div>
@@ -387,5 +393,5 @@
       </nav>
     </div>
   </footer>
-<script defer src="/js/project-demo-links.js?v=20261011-10"></script><script type="module" src="/js/immersive.js?v=20261011-10"></script><div class="route-curtain" data-route-curtain role="status" aria-hidden="true"><img src="/logo.svg?v=20261011-10" alt="" width="40" height="40"><span>Opening page…</span></div><script defer src="/js/premium.js?v=20261011-10"></script></body>
+<script defer src="/js/project-demo-links.js?v=20261011-11"></script><script type="module" src="/js/immersive.js?v=20261011-11"></script><div class="route-curtain" data-route-curtain role="status" aria-hidden="true"><img src="/logo.svg?v=20261011-11" alt="" width="40" height="40"><span>Opening page…</span></div><script defer src="/js/premium.js?v=20261011-11"></script></body>
 </html>
