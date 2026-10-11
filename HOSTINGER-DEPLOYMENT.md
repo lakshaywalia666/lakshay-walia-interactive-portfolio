@@ -29,7 +29,9 @@ Hostinger Web and Cloud hosting provide MariaDB, compatible with MySQL drivers, 
 
 Business hosting now also offers Node.js web applications. That can be considered for a suitable Node frontend/API later; it does not provide the PostgreSQL, Redis or MongoDB services required by several existing backends. Hostinger documents those databases as VPS requirements. No production data needs to be imported for a public portfolio demo: use a fresh sample database.
 
-The public portfolio currently contains two real static interactive demos, four source walkthroughs, and direct demo links for the other runnable applications. Project cards load no project screenshots or applications before a click. Backend demos use localhost links when opened locally, and will require separately hosted demo URLs for public access. No Docker stack or cloud workload is deployed to Hostinger by this update.
+Every project now has a public interactive entry. CalmSpace and AimForge use their original browser applications; 19 other entries use clearly labelled browser editions with local sample data. Research Workbench is a planning workspace, not a recovered implementation. Four original infrastructure source walkthroughs remain linked from their exercises. No project screenshots or demo applications load before a click.
+
+The browser editions do not need SQL, Python, Docker or a Node server on Hostinger. Original backend applications remain in the local Docker stack. Moving those original backends online still needs suitable service hosting; this update does not change that requirement. No other Hostinger websites are changed.
 
 Sources checked 11 October 2026:
 

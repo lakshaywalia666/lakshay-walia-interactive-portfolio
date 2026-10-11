@@ -1,0 +1,302 @@
+{
+  "resilienceops-control-plane": {
+    "mode": "control",
+    "variant": "resilience",
+    "tabs": [
+      "Incident evidence",
+      "Recovery actions",
+      "Audit trail"
+    ],
+    "mark": "RO",
+    "color": "#b0e77a",
+    "rgb": "176,231,122",
+    "intro": "Approve, simulate and audit an incident recovery decision.",
+    "scope": "Browser exercise · Sample state only. No cloud, cluster, server or repository operations are performed.",
+    "kicker": "INTERACTIVE BROWSER EDITION",
+    "sourceUrl": null
+  },
+  "lw-erp": {
+    "mode": "commerce",
+    "variant": "erp",
+    "tabs": [
+      "Inventory",
+      "Checkout",
+      "Purchases",
+      "Sales ledger"
+    ],
+    "mark": "LW",
+    "color": "#9bc9ff",
+    "rgb": "155,201,255",
+    "intro": "Connect inventory, purchases and sales in one business workspace.",
+    "scope": "Browser edition · Fictional data · Changes are saved only on your device. The original backend is not running here.",
+    "kicker": "INTERACTIVE BROWSER EDITION",
+    "sourceUrl": null
+  },
+  "titan-ai-control-plane": {
+    "mode": "control",
+    "variant": "titan",
+    "tabs": [
+      "Resources",
+      "Create resource",
+      "Audit trail"
+    ],
+    "mark": "TI",
+    "color": "#bda4ff",
+    "rgb": "189,164,255",
+    "intro": "Declare a resource, reconcile the browser model and inspect its audit trail.",
+    "scope": "Browser exercise · Sample state only. No cloud, cluster, server or repository operations are performed.",
+    "kicker": "INTERACTIVE BROWSER EDITION",
+    "sourceUrl": null
+  },
+  "fieldops-form-platform": {
+    "mode": "registry",
+    "variant": "fieldops",
+    "tabs": [
+      "Person registry",
+      "Forms"
+    ],
+    "mark": "FO",
+    "color": "#76dfcd",
+    "rgb": "118,223,205",
+    "intro": "Create form definitions and connect fictional people to linked records.",
+    "scope": "Browser edition · Fictional data · Changes are saved only on your device. The original backend is not running here.",
+    "kicker": "INTERACTIVE BROWSER EDITION",
+    "sourceUrl": null
+  },
+  "queuecare-clinic-queue": {
+    "mode": "queue",
+    "variant": "queue",
+    "tabs": [
+      "Doctor’s queue",
+      "Book a token",
+      "History"
+    ],
+    "mark": "QC",
+    "color": "#91e2c1",
+    "rgb": "145,226,193",
+    "intro": "Book a token, call the next patient and complete a sample visit.",
+    "scope": "Browser edition · Fictional data · Changes are saved only on your device. The original backend is not running here.",
+    "kicker": "INTERACTIVE BROWSER EDITION",
+    "sourceUrl": null
+  },
+  "educenter-management-platform": {
+    "mode": "education",
+    "variant": "education",
+    "tabs": [
+      "Students",
+      "Courses",
+      "Attendance & fees"
+    ],
+    "mark": "EC",
+    "color": "#ffcd87",
+    "rgb": "255,205,135",
+    "intro": "Enroll students, manage courses and update attendance and sample fees.",
+    "scope": "Browser edition · Fictional data · Changes are saved only on your device. The original backend is not running here.",
+    "kicker": "INTERACTIVE BROWSER EDITION",
+    "sourceUrl": null
+  },
+  "cloudpos-retail-platform": {
+    "mode": "commerce",
+    "variant": "pos",
+    "tabs": [
+      "Checkout",
+      "Inventory",
+      "Sales ledger"
+    ],
+    "mark": "CP",
+    "color": "#88dbfd",
+    "rgb": "136,219,253",
+    "intro": "Build a cart and complete a sample sale with real stock calculations.",
+    "scope": "Browser edition · Fictional data · Changes are saved only on your device. The original backend is not running here.",
+    "kicker": "INTERACTIVE BROWSER EDITION",
+    "sourceUrl": null
+  },
+  "retailops-delivery-lab": {
+    "mode": "commerce",
+    "variant": "retail",
+    "tabs": [
+      "Inventory",
+      "Checkout",
+      "Purchases",
+      "Sales ledger"
+    ],
+    "mark": "RT",
+    "color": "#dda7fc",
+    "rgb": "221,167,252",
+    "intro": "Explore the retail workflow from product records to a completed sale.",
+    "scope": "Browser edition · Fictional data · Changes are saved only on your device. The original backend is not running here.",
+    "kicker": "INTERACTIVE BROWSER EDITION",
+    "sourceUrl": null
+  },
+  "cloudmart-order-pipeline": {
+    "mode": "orders",
+    "variant": "orders",
+    "tabs": [
+      "Create order",
+      "Order pipeline"
+    ],
+    "mark": "CM",
+    "color": "#a3caff",
+    "rgb": "163,202,255",
+    "intro": "Queue an order and watch a browser worker process it.",
+    "scope": "Browser edition · Fictional data · Changes are saved only on your device. The original backend is not running here.",
+    "kicker": "INTERACTIVE BROWSER EDITION",
+    "sourceUrl": null
+  },
+  "gtsc-gemstone-suite": {
+    "mode": "reports",
+    "variant": "reports",
+    "tabs": [
+      "Verify report",
+      "Report maker",
+      "Report register"
+    ],
+    "mark": "GS",
+    "color": "#f3d389",
+    "rgb": "243,211,137",
+    "intro": "Create a fictional gemstone report and look it up by its report number.",
+    "scope": "Browser edition · Fictional data · Changes are saved only on your device. The original backend is not running here.",
+    "kicker": "INTERACTIVE BROWSER EDITION",
+    "sourceUrl": null
+  },
+  "khayalgali-publishing-studio": {
+    "mode": "journal",
+    "variant": "journal",
+    "tabs": [
+      "Reading room",
+      "Writer’s desk"
+    ],
+    "mark": "KG",
+    "color": "#e6c796",
+    "rgb": "230,199,150",
+    "intro": "Publish an entry, pin a daily thought and read your own journal.",
+    "scope": "Browser edition · Fictional data · Changes are saved only on your device. The original backend is not running here.",
+    "kicker": "INTERACTIVE BROWSER EDITION",
+    "sourceUrl": null
+  },
+  "jmd-gold-office": {
+    "mode": "gold",
+    "variant": "gold",
+    "tabs": [
+      "New bill",
+      "Bill register",
+      "Customers"
+    ],
+    "mark": "JM",
+    "color": "#ead077",
+    "rgb": "234,208,119",
+    "intro": "Connect fictional customer records with sample gold-office bill calculations.",
+    "scope": "Browser edition · Fictional data · Changes are saved only on your device. The original backend is not running here.",
+    "kicker": "INTERACTIVE BROWSER EDITION",
+    "sourceUrl": null
+  },
+  "homelab-operations-platform": {
+    "mode": "infra",
+    "variant": "homelab",
+    "tabs": [
+      "Configuration",
+      "Preflight"
+    ],
+    "mark": "HL",
+    "color": "#91d9b0",
+    "rgb": "145,217,176",
+    "intro": "Design a service configuration and review a homelab deployment checklist.",
+    "scope": "Browser exercise · Sample state only. No cloud, cluster, server or repository operations are performed.",
+    "kicker": "INTERACTIVE BROWSER EDITION",
+    "sourceUrl": null
+  },
+  "gitops-cluster-lab": {
+    "mode": "infra",
+    "variant": "gitops",
+    "tabs": [
+      "Desired state",
+      "Preflight"
+    ],
+    "mark": "GO",
+    "color": "#96ccfc",
+    "rgb": "150,204,252",
+    "intro": "Edit desired replicas, generate a manifest and reconcile a browser model.",
+    "scope": "Browser exercise · Sample state only. No cloud, cluster, server or repository operations are performed.",
+    "kicker": "INTERACTIVE BROWSER EDITION",
+    "sourceUrl": null
+  },
+  "astracloud-developer-platform": {
+    "mode": "infra",
+    "variant": "astra",
+    "tabs": [
+      "Service template",
+      "Preflight",
+      "Source walkthrough"
+    ],
+    "mark": "AC",
+    "color": "#c4abff",
+    "rgb": "196,171,255",
+    "intro": "Turn a service specification into reviewable deployment and workflow templates.",
+    "scope": "Browser exercise · Sample state only. No cloud, cluster, server or repository operations are performed.",
+    "kicker": "INTERACTIVE BROWSER EDITION",
+    "sourceUrl": "/demos/astracloud-developer-platform/"
+  },
+  "ubuntu-homelab-bootstrap": {
+    "mode": "infra",
+    "variant": "ubuntu",
+    "tabs": [
+      "Bootstrap planner",
+      "Preflight",
+      "Source walkthrough"
+    ],
+    "mark": "UB",
+    "color": "#f3b594",
+    "rgb": "243,181,148",
+    "intro": "Prepare a review-only bootstrap plan and inspect the supplied scripts.",
+    "scope": "Browser exercise · Sample state only. No cloud, cluster, server or repository operations are performed.",
+    "kicker": "INTERACTIVE BROWSER EDITION",
+    "sourceUrl": "/demos/ubuntu-homelab-bootstrap/"
+  },
+  "secure-server-bootstrap": {
+    "mode": "infra",
+    "variant": "secure",
+    "tabs": [
+      "Server review",
+      "Preflight",
+      "Source walkthrough"
+    ],
+    "mark": "SB",
+    "color": "#e6bf8d",
+    "rgb": "230,191,141",
+    "intro": "Review server prerequisites, key authentication, backups and monitoring.",
+    "scope": "Browser exercise · Sample state only. No cloud, cluster, server or repository operations are performed.",
+    "kicker": "INTERACTIVE BROWSER EDITION",
+    "sourceUrl": "/demos/secure-server-bootstrap/"
+  },
+  "devops-automation-toolkit": {
+    "mode": "infra",
+    "variant": "toolkit",
+    "tabs": [
+      "Automation workbench",
+      "Preflight",
+      "Source walkthrough"
+    ],
+    "mark": "DA",
+    "color": "#8ad8cf",
+    "rgb": "138,216,207",
+    "intro": "Generate a configuration starting point and explore the supplied automation library.",
+    "scope": "Browser exercise · Sample state only. No cloud, cluster, server or repository operations are performed.",
+    "kicker": "INTERACTIVE BROWSER EDITION",
+    "sourceUrl": "/demos/devops-automation-toolkit/"
+  },
+  "research-workbench": {
+    "mode": "research",
+    "variant": "research",
+    "tabs": [
+      "Planning board",
+      "Experiment notes"
+    ],
+    "mark": "RW",
+    "color": "#c6b0ee",
+    "rgb": "198,176,238",
+    "intro": "Organize research questions and experiment notes in a planning workspace.",
+    "scope": "Planning workspace · The supplied research transfer has no implementation. This browser planner is a portfolio edition, not a completed research application.",
+    "kicker": "PLANNING WORKSPACE",
+    "sourceUrl": null
+  }
+}

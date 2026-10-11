@@ -1,20 +1,20 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <script src="/js/site-preferences.js?v=20261011-5"></script>
+  <script src="/js/site-preferences.js?v=20261011-7"></script>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>What Self-Healing Means in Argo CD — Lakshay Walia</title>
   <meta name="description" content="A practical explanation of GitOps desired state, Argo CD reconciliation, Kubernetes readiness, drift correction, and the limits of self-healing.">
-  <link rel="canonical" href="https://lakshaywalia.com/writing/gitops-argocd-k3s.html"><link rel="icon" href="/favicon.svg?v=20261011-5" type="image/svg+xml">
+  <link rel="canonical" href="https://lakshaywalia.com/writing/gitops-argocd-k3s.html"><link rel="icon" href="/favicon.svg?v=20261011-7" type="image/svg+xml">
   <meta property="og:type" content="article"><meta property="og:title" content="What Self-Healing Actually Means in Argo CD"><meta property="og:description" content="Drift correction is valuable, but it has clear limits."><meta property="og:url" content="https://lakshaywalia.com/writing/gitops-argocd-k3s.html"><meta property="og:image" content="https://lakshaywalia.com/og.png">
-  <link rel="stylesheet" href="/css/styles.css?v=20260730-14"><link rel="stylesheet" href="/css/site-unified.css?v=20260806-2"><script defer src="/js/main.js?v=20261011-5"></script>
-  <link rel="stylesheet" href="/css/future.css?v=20261011-5">
-<link rel="stylesheet" href="/css/immersive.css?v=20261011-5">
-<link rel="stylesheet" href="/css/premium.css?v=20261011-5">
+  <link rel="stylesheet" href="/css/styles.css?v=20260730-14"><link rel="stylesheet" href="/css/site-unified.css?v=20260806-2"><script defer src="/js/main.js?v=20261011-7"></script>
+  <link rel="stylesheet" href="/css/future.css?v=20261011-7">
+<link rel="stylesheet" href="/css/immersive.css?v=20261011-7">
+<link rel="stylesheet" href="/css/premium.css?v=20261011-7">
 </head>
-<body><div class="site-entry" data-site-loader role="status" aria-label="Loading portfolio"><div class="entry-shell"><div class="entry-orbit"><img src="/logo.svg?v=20261011-5" alt="" width="58" height="58"></div><strong class="entry-name">Lakshay Walia</strong><span class="entry-caption">BUILDING WHAT’S NEXT.</span><div class="entry-line" aria-hidden="true"><i></i></div></div></div><noscript><style>.site-entry{display:none!important}</style></noscript><div class="page-aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<body><div class="site-entry" data-site-loader role="status" aria-label="Loading portfolio"><div class="entry-shell"><div class="entry-orbit"><img src="/logo.svg?v=20261011-7" alt="" width="58" height="58"></div><strong class="entry-name">Lakshay Walia</strong><span class="entry-caption">BUILDING WHAT’S NEXT.</span><div class="entry-line" aria-hidden="true"><i></i></div></div></div><noscript><style>.site-entry{display:none!important}</style></noscript><div class="page-aurora" aria-hidden="true"><i></i><i></i><i></i></div>
   <a class="skip-link" href="#main">Skip to main content</a>
-  <header class="site-header" data-site-header><div class="shell nav-shell"><a class="brand" href="/" aria-label="Lakshay Walia home"><span class="brand-mark" aria-hidden="true"><img src="/logo.svg?v=20261011-5" alt="" width="46" height="46"></span><span class="brand-copy"><strong>Lakshay Walia</strong><small>Cloud, DevOps & AI Engineer</small></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation" data-menu-toggle><span></span><span></span><span></span></button><nav class="site-nav" id="site-nav" aria-label="Primary navigation" data-site-nav><a href="/#work">Work</a><a href="/projects.html">Projects</a><a href="/#about">About</a><a href="/writing/" aria-current="page">Writing</a><a href="/lab.html">Lab</a><a href="/#contact">Contact</a><a href="/resume.html">Résumé</a></nav></div></header>
+  <header class="site-header" data-site-header><div class="shell nav-shell"><a class="brand" href="/" aria-label="Lakshay Walia home"><span class="brand-mark" aria-hidden="true"><img src="/logo.svg?v=20261011-7" alt="" width="46" height="46"></span><span class="brand-copy"><strong>Lakshay Walia</strong><small>Cloud, DevOps & AI Engineer</small></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation" data-menu-toggle><span></span><span></span><span></span></button><nav class="site-nav" id="site-nav" aria-label="Primary navigation" data-site-nav><a href="/#work">Work</a><a href="/projects.html">Projects</a><a href="/#about">About</a><a href="/writing/" aria-current="page">Writing</a><a href="/lab.html">Lab</a><a href="/#contact">Contact</a><a href="/resume.html">Résumé</a></nav></div></header>
   <main id="main">
     <section class="subpage-hero"><div class="shell"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/writing/">Writing</a><span>/</span><span>Argo CD self-healing</span></nav><p class="section-kicker">GitOps</p><h1>What self-healing actually means in an Argo CD workflow</h1><p>Reconciliation can correct configuration drift. It cannot decide whether the desired state itself is safe, recover lost data, or own an incident.</p><div class="article-meta"><span>7 minute read</span><span>Argo CD</span><span>K3s</span><span>Reliability</span></div></div></section>
     <article class="page-section"><div class="shell article-layout"><div class="prose">
@@ -42,5 +42,5 @@ livenessProbe:
     </div><aside class="toc-card"><h2>In this article</h2><nav aria-label="Article contents"><a href="#desired-state">Desired state</a><a href="#drift">Drift boundaries</a><a href="#readiness">Readiness</a><a href="#pruning">Pruning</a><a href="#secrets">Secrets</a><a href="#incidents">Incidents</a><a href="#summary">Definition</a></nav></aside></div></article>
   </main>
   <footer class="site-footer"><div class="shell footer-bottom"><span>© <span data-year>2026</span> Lakshay Walia</span><a href="/writing/">All writing →</a></div></footer>
-<div class="route-curtain" data-route-curtain role="status" aria-hidden="true"><img src="/logo.svg?v=20261011-5" alt="" width="40" height="40"><span>Opening page…</span></div><script defer src="/js/premium.js?v=20261011-5"></script></body>
+<div class="route-curtain" data-route-curtain role="status" aria-hidden="true"><img src="/logo.svg?v=20261011-7" alt="" width="40" height="40"><span>Opening page…</span></div><script defer src="/js/premium.js?v=20261011-7"></script></body>
 </html>

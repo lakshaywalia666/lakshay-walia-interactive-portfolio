@@ -1,7 +1,7 @@
 (() => {
   const local = ["localhost", "127.0.0.1", "::1"].includes(location.hostname);
   const q = name => document.querySelector(`[data-demo-${name}]`);
-  fetch("/data/projects.json?v=20261011-5")
+  fetch("/data/projects.json?v=20261011-7")
     .then(response => {
       if (!response.ok) throw new Error("Project catalog unavailable");
       return response.json();
@@ -21,7 +21,7 @@
       q("kind").textContent = "Demo availability";
       q("view").textContent = project.kind === "unavailable"
         ? "A runnable demo is not available for this project yet."
-        : "The live demo is being prepared for public access.";
+        : "This project has no linked demo. Return to the collection to choose an available project.";
     })
     .catch(() => {
       q("title").textContent = "Choose a project.";

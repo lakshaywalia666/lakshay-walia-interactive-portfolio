@@ -1,9 +1,9 @@
 # Lakshay Walia Portfolio
 
-A portfolio with real-time WebGL geometry, frosted glass surfaces, a bounded loading sequence, distinct section and page-opening animations, an aligned LW monogram, and explanations for all 21 projects. Project cards open demos only after a click and contain no project screenshots.
+A WebGL portfolio with glass surfaces, varied motion, an aligned LW monogram, explanations for 21 projects, and a clickable interactive entry for every project. Cards contain no project screenshots.
 
-The target website is lakshaywalia.com on Hostinger. It uses static HTML, CSS and JavaScript plus PHP/MariaDB for contact inquiries. Server credentials belong in the domain's private directory outside public_html and are not included in this repository or Docker image.
+The public portfolio runs on Hostinger Business at lakshaywalia.com. CalmSpace and AimForge are the original browser applications. Nineteen additional browser editions demonstrate project workflows with fictional data stored on the visitor's device. Their scope is visible: they do not run the original server backends, deploy infrastructure, send messages, or collect payments. Research Workbench is explicitly a planning workspace because its original implementation was not supplied. The four infrastructure source walkthroughs remain accessible from their exercises.
 
-The Docker preview serves the static website and returns HTTP 503 for PHP. CalmSpace and AimForge are static interactive demos; four infrastructure entries have source walkthroughs. Backend demo applications are available locally and need separate public service URLs. The public catalog clearly marks those demos as being prepared.
+The original application backends still run in the isolated local Docker stack. Local browser editions link to those original apps when opened on localhost. The public browser editions need no backend hosting or SQL database. Only the portfolio contact endpoint uses PHP/MariaDB; its private configuration stays outside public_html and is excluded from Git, Docker and the ZIP.
 
-The WebGL scenes adapt to the viewport, stop drawing when out of view, and provide pause and reduced-motion controls. Their vector fallback keeps the page usable without WebGL.
+AimForge supports captured-mouse controls and a keyboard mode with a Fire button. The latter works when embedded browsers cannot capture the mouse.

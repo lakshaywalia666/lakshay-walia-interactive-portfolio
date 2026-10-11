@@ -19,8 +19,12 @@
     "scope": "The real local control plane. No cloud or cluster changes are performed by this demo.",
     "kind": "application",
     "localDemoUrl": "http://127.0.0.1:9013/",
-    "publicDemoUrl": null,
-    "githubUrl": "https://github.com/lakshaywalia666/resilienceops-control-plane"
+    "publicDemoUrl": "/demos/browser/?project=resilienceops-control-plane",
+    "githubUrl": "https://github.com/lakshaywalia666/resilienceops-control-plane",
+    "browserDemoUrl": "/demos/browser/?project=resilienceops-control-plane",
+    "demoEdition": "browser",
+    "demoLabel": "Interactive browser demo",
+    "demoScope": "Browser exercise · Sample state only. No cloud, cluster, server or repository operations are performed."
   },
   {
     "id": "lw-erp",
@@ -42,14 +46,18 @@
     "scope": "The actual ERP with an isolated sample database.",
     "kind": "application",
     "localDemoUrl": "http://127.0.0.1:9025/demo",
-    "publicDemoUrl": null,
-    "githubUrl": "https://github.com/lakshaywalia666/lw-erp"
+    "publicDemoUrl": "/demos/browser/?project=lw-erp",
+    "githubUrl": "https://github.com/lakshaywalia666/lw-erp",
+    "browserDemoUrl": "/demos/browser/?project=lw-erp",
+    "demoEdition": "browser",
+    "demoLabel": "Interactive browser demo",
+    "demoScope": "Browser edition · Fictional data · Changes are saved only on your device. The original backend is not running here."
   },
   {
     "id": "titan-ai-control-plane",
     "name": "TITAN AI Control Plane",
     "description": "AI-native control plane, governed agents and developer portal.",
-    "explanation": "TITAN connects a developer portal with resource management and governed AI services. Its Python control plane records desired state, reconciles resources and keeps an audit trail behind a React interface. It is designed to make automated engineering work reviewable and repeatable; the demo uses local services with cloud execution disabled.",
+    "explanation": "TITAN connects a developer portal with resource management and governed AI services. Its Python control plane records desired state, reconciles resources and keeps an audit trail behind a React interface. It is designed to make automated engineering work reviewable and repeatable; the original local demo uses local services with cloud execution disabled.",
     "category": "platform ai-security",
     "technologies": [
       "Python",
@@ -65,14 +73,18 @@
     "scope": "The actual developer portal and local APIs. Cloud execution remains disabled.",
     "kind": "application",
     "localDemoUrl": "http://127.0.0.1:9022/",
-    "publicDemoUrl": null,
-    "githubUrl": "https://github.com/lakshaywalia666/titan-ai-control-plane"
+    "publicDemoUrl": "/demos/browser/?project=titan-ai-control-plane",
+    "githubUrl": "https://github.com/lakshaywalia666/titan-ai-control-plane",
+    "browserDemoUrl": "/demos/browser/?project=titan-ai-control-plane",
+    "demoEdition": "browser",
+    "demoLabel": "Interactive browser demo",
+    "demoScope": "Browser exercise · Sample state only. No cloud, cluster, server or repository operations are performed."
   },
   {
     "id": "fieldops-form-platform",
     "name": "FieldOps Form Platform",
     "description": "Customized KoboToolbox forms, person registry, linking, team permissions, and operations dashboards.",
-    "explanation": "FieldOps combines form management with a person registry, linked records and team permissions. The recovered customization extends KoboToolbox with Django models, database migrations and operations views. It is designed to keep field data connected instead of creating isolated records; the demo covers the registry and management tools, with the external form-filling engine still unconfigured.",
+    "explanation": "FieldOps combines form management with a person registry, linked records and team permissions. The recovered customization extends KoboToolbox with Django models, database migrations and operations views. It is designed to keep field data connected instead of creating isolated records; the original local demo covers the registry and management tools, with the external form-filling engine still unconfigured.",
     "category": "platform applications",
     "technologies": [
       "Django",
@@ -88,8 +100,12 @@
     "scope": "The recovered custom registry and form-management application, using fictional data. The external form-filling engine is not configured in this demo.",
     "kind": "application",
     "localDemoUrl": "http://127.0.0.1:9035/demo/",
-    "publicDemoUrl": null,
-    "githubUrl": "https://github.com/lakshaywalia666/fieldops-form-platform"
+    "publicDemoUrl": "/demos/browser/?project=fieldops-form-platform",
+    "githubUrl": "https://github.com/lakshaywalia666/fieldops-form-platform",
+    "browserDemoUrl": "/demos/browser/?project=fieldops-form-platform",
+    "demoEdition": "browser",
+    "demoLabel": "Interactive browser demo",
+    "demoScope": "Browser edition · Fictional data · Changes are saved only on your device. The original backend is not running here."
   },
   {
     "id": "queuecare-clinic-queue",
@@ -111,8 +127,12 @@
     "scope": "The actual clinic queue application, isolated from the original clinic database.",
     "kind": "application",
     "localDemoUrl": "http://127.0.0.1:9033/doctor",
-    "publicDemoUrl": null,
-    "githubUrl": "https://github.com/lakshaywalia666/queuecare-clinic-queue"
+    "publicDemoUrl": "/demos/browser/?project=queuecare-clinic-queue",
+    "githubUrl": "https://github.com/lakshaywalia666/queuecare-clinic-queue",
+    "browserDemoUrl": "/demos/browser/?project=queuecare-clinic-queue",
+    "demoEdition": "browser",
+    "demoLabel": "Interactive browser demo",
+    "demoScope": "Browser edition · Fictional data · Changes are saved only on your device. The original backend is not running here."
   },
   {
     "id": "educenter-management-platform",
@@ -133,8 +153,12 @@
     "scope": "The real frontend connected to its FastAPI backend and sample database.",
     "kind": "application",
     "localDemoUrl": "http://127.0.0.1:9016/",
-    "publicDemoUrl": null,
-    "githubUrl": "https://github.com/lakshaywalia666/educenter-management-platform"
+    "publicDemoUrl": "/demos/browser/?project=educenter-management-platform",
+    "githubUrl": "https://github.com/lakshaywalia666/educenter-management-platform",
+    "browserDemoUrl": "/demos/browser/?project=educenter-management-platform",
+    "demoEdition": "browser",
+    "demoLabel": "Interactive browser demo",
+    "demoScope": "Browser edition · Fictional data · Changes are saved only on your device. The original backend is not running here."
   },
   {
     "id": "calmspace-focus-studio",
@@ -157,7 +181,8 @@
     "kind": "application",
     "localDemoUrl": "http://127.0.0.1:9034/",
     "publicDemoUrl": "/demos/calmspace-focus-studio/",
-    "githubUrl": "https://github.com/lakshaywalia666/calmspace-focus-studio"
+    "githubUrl": "https://github.com/lakshaywalia666/calmspace-focus-studio",
+    "demoLabel": "Interactive demo"
   },
   {
     "id": "cloudpos-retail-platform",
@@ -178,8 +203,12 @@
     "scope": "The actual POS application with fictional demo inventory.",
     "kind": "application",
     "localDemoUrl": "http://127.0.0.1:9011/demo-login",
-    "publicDemoUrl": null,
-    "githubUrl": "https://github.com/lakshaywalia666/cloudpos-retail-platform"
+    "publicDemoUrl": "/demos/browser/?project=cloudpos-retail-platform",
+    "githubUrl": "https://github.com/lakshaywalia666/cloudpos-retail-platform",
+    "browserDemoUrl": "/demos/browser/?project=cloudpos-retail-platform",
+    "demoEdition": "browser",
+    "demoLabel": "Interactive browser demo",
+    "demoScope": "Browser edition · Fictional data · Changes are saved only on your device. The original backend is not running here."
   },
   {
     "id": "retailops-delivery-lab",
@@ -201,8 +230,12 @@
     "scope": "The supplied full-stack application. Deployment manifests are available in its repository.",
     "kind": "application",
     "localDemoUrl": "http://127.0.0.1:9018/",
-    "publicDemoUrl": null,
-    "githubUrl": "https://github.com/lakshaywalia666/retailops-delivery-lab"
+    "publicDemoUrl": "/demos/browser/?project=retailops-delivery-lab",
+    "githubUrl": "https://github.com/lakshaywalia666/retailops-delivery-lab",
+    "browserDemoUrl": "/demos/browser/?project=retailops-delivery-lab",
+    "demoEdition": "browser",
+    "demoLabel": "Interactive browser demo",
+    "demoScope": "Browser edition · Fictional data · Changes are saved only on your device. The original backend is not running here."
   },
   {
     "id": "cloudmart-order-pipeline",
@@ -224,14 +257,18 @@
     "scope": "Interactive API documentation for the real order-processing backend.",
     "kind": "application",
     "localDemoUrl": "http://127.0.0.1:9014/docs",
-    "publicDemoUrl": null,
-    "githubUrl": "https://github.com/lakshaywalia666/cloudmart-order-pipeline"
+    "publicDemoUrl": "/demos/browser/?project=cloudmart-order-pipeline",
+    "githubUrl": "https://github.com/lakshaywalia666/cloudmart-order-pipeline",
+    "browserDemoUrl": "/demos/browser/?project=cloudmart-order-pipeline",
+    "demoEdition": "browser",
+    "demoLabel": "Interactive browser demo",
+    "demoScope": "Browser edition · Fictional data · Changes are saved only on your device. The original backend is not running here."
   },
   {
     "id": "aimforge-3d-trainer",
     "name": "AimForge 3D Trainer",
     "description": "Playable Three.js aim trainer served by Flask.",
-    "explanation": "AimForge is an interactive 3D aiming game with movement, targets and score tracking. Three.js renders the WebGL scene in the browser, while Flask can serve the same application locally. It is designed to explore responsive game interaction and spatial controls; mouse capture works best when the game opens in its own browser tab.",
+    "explanation": "AimForge is an interactive 3D aiming game with movement, targets and score tracking. Three.js renders the WebGL scene in the browser, while Flask can serve the same application locally. It is designed to explore responsive game interaction and spatial controls; captured-mouse and keyboard control modes make the game playable in different browsers.",
     "category": "tools applications",
     "technologies": [
       "Three.js",
@@ -247,7 +284,8 @@
     "kind": "application",
     "localDemoUrl": "http://127.0.0.1:9012/",
     "publicDemoUrl": "/demos/aimforge-3d-trainer/",
-    "githubUrl": "https://github.com/lakshaywalia666/aimforge-3d-trainer"
+    "githubUrl": "https://github.com/lakshaywalia666/aimforge-3d-trainer",
+    "demoLabel": "Interactive demo"
   },
   {
     "id": "gtsc-gemstone-suite",
@@ -268,8 +306,12 @@
     "scope": "The actual report application using a fictional demonstration certificate.",
     "kind": "application",
     "localDemoUrl": "http://127.0.0.1:9023/",
-    "publicDemoUrl": null,
-    "githubUrl": "https://github.com/lakshaywalia666/gtsc-gemstone-suite"
+    "publicDemoUrl": "/demos/browser/?project=gtsc-gemstone-suite",
+    "githubUrl": "https://github.com/lakshaywalia666/gtsc-gemstone-suite",
+    "browserDemoUrl": "/demos/browser/?project=gtsc-gemstone-suite",
+    "demoEdition": "browser",
+    "demoLabel": "Interactive browser demo",
+    "demoScope": "Browser edition · Fictional data · Changes are saved only on your device. The original backend is not running here."
   },
   {
     "id": "khayalgali-publishing-studio",
@@ -291,14 +333,18 @@
     "scope": "The actual publishing application with sample articles, separate from the production site.",
     "kind": "application",
     "localDemoUrl": "http://127.0.0.1:9024/",
-    "publicDemoUrl": null,
-    "githubUrl": "https://github.com/lakshaywalia666/khayalgali-publishing-studio"
+    "publicDemoUrl": "/demos/browser/?project=khayalgali-publishing-studio",
+    "githubUrl": "https://github.com/lakshaywalia666/khayalgali-publishing-studio",
+    "browserDemoUrl": "/demos/browser/?project=khayalgali-publishing-studio",
+    "demoEdition": "browser",
+    "demoLabel": "Interactive browser demo",
+    "demoScope": "Browser edition · Fictional data · Changes are saved only on your device. The original backend is not running here."
   },
   {
     "id": "jmd-gold-office",
     "name": "JMD Gold Office",
     "description": "PHP gold-buying office, customer, billing and branch workflows.",
-    "explanation": "JMD Gold Office groups a gold-business landing page with the supplied office-workflow source. PHP serves the public-facing pages, and the source describes customer and billing operations. It is intended to connect the business website with its office work; the available demo covers the landing page because the private office database setup was not supplied.",
+    "explanation": "JMD Gold Office groups a gold-business landing page with the supplied office-workflow source. PHP serves the public-facing pages, and the source describes customer and billing operations. It is intended to connect the business website with its office work; the original office database setup was not supplied, while the browser edition demonstrates sample customer and bill workflows.",
     "category": "applications",
     "technologies": [
       "PHP",
@@ -313,14 +359,18 @@
     "scope": "The supplied business landing page is runnable. The private office database setup was not included.",
     "kind": "application",
     "localDemoUrl": "http://127.0.0.1:9026/",
-    "publicDemoUrl": null,
-    "githubUrl": "https://github.com/lakshaywalia666/jmd-gold-office"
+    "publicDemoUrl": "/demos/browser/?project=jmd-gold-office",
+    "githubUrl": "https://github.com/lakshaywalia666/jmd-gold-office",
+    "browserDemoUrl": "/demos/browser/?project=jmd-gold-office",
+    "demoEdition": "browser",
+    "demoLabel": "Interactive browser demo",
+    "demoScope": "Browser edition · Fictional data · Changes are saved only on your device. The original backend is not running here."
   },
   {
     "id": "homelab-operations-platform",
     "name": "HomeLab Operations Platform",
     "description": "Self-hosted Docker, K3s, GitOps, registry and monitoring platform.",
-    "explanation": "HomeLab collects the infrastructure for a self-hosted engineering environment. Docker, K3s and GitOps configuration describe application delivery, while a Node.js reference workload exposes real application and health responses. It is designed to make a homelab repeatable and inspectable; the demo runs the workload without claiming a provisioned cluster.",
+    "explanation": "HomeLab collects the infrastructure for a self-hosted engineering environment. Docker, K3s and GitOps configuration describe application delivery, while a Node.js reference workload exposes real application and health responses. It is designed to make a homelab repeatable and inspectable; the local Docker build runs the workload without claiming a provisioned cluster.",
     "category": "platform cloud",
     "technologies": [
       "Node.js",
@@ -336,14 +386,18 @@
     "scope": "A live reference workload from the repository; the full homelab is not provisioned here.",
     "kind": "application",
     "localDemoUrl": "http://127.0.0.1:9019/demo",
-    "publicDemoUrl": null,
-    "githubUrl": "https://github.com/lakshaywalia666/homelab-operations-platform"
+    "publicDemoUrl": "/demos/browser/?project=homelab-operations-platform",
+    "githubUrl": "https://github.com/lakshaywalia666/homelab-operations-platform",
+    "browserDemoUrl": "/demos/browser/?project=homelab-operations-platform",
+    "demoEdition": "browser",
+    "demoLabel": "Interactive browser demo",
+    "demoScope": "Browser exercise · Sample state only. No cloud, cluster, server or repository operations are performed."
   },
   {
     "id": "gitops-cluster-lab",
     "name": "GitOps Cluster Lab",
     "description": "Bare-metal K3s and Argo CD bootstrap with a real Python demo app.",
-    "explanation": "GitOps Cluster Lab explores a declarative delivery path for a bare-metal K3s environment. The repository connects cluster bootstrap and Argo CD configuration to a small Python reference application. It is designed to make Git-based operations easier to study; the demo runs the reference service in Docker, with the cluster setup available as source.",
+    "explanation": "GitOps Cluster Lab explores a declarative delivery path for a bare-metal K3s environment. The repository connects cluster bootstrap and Argo CD configuration to a small Python reference application. It is designed to make Git-based operations easier to study; the local Docker build runs the reference service in Docker, with the cluster setup available as source.",
     "category": "cloud",
     "technologies": [
       "Python",
@@ -359,8 +413,12 @@
     "scope": "The repository’s reference application running in Docker; this does not claim a live Kubernetes cluster.",
     "kind": "application",
     "localDemoUrl": "http://127.0.0.1:9020/",
-    "publicDemoUrl": null,
-    "githubUrl": "https://github.com/lakshaywalia666/gitops-cluster-lab"
+    "publicDemoUrl": "/demos/browser/?project=gitops-cluster-lab",
+    "githubUrl": "https://github.com/lakshaywalia666/gitops-cluster-lab",
+    "browserDemoUrl": "/demos/browser/?project=gitops-cluster-lab",
+    "demoEdition": "browser",
+    "demoLabel": "Interactive browser demo",
+    "demoScope": "Browser exercise · Sample state only. No cloud, cluster, server or repository operations are performed."
   },
   {
     "id": "astracloud-developer-platform",
@@ -381,8 +439,13 @@
     "scope": "Source walkthrough of the platform foundation. Infrastructure is not provisioned.",
     "kind": "source",
     "localDemoUrl": "http://127.0.0.1:9027/",
-    "publicDemoUrl": "/demos/astracloud-developer-platform/",
-    "githubUrl": "https://github.com/lakshaywalia666/astracloud-developer-platform"
+    "publicDemoUrl": "/demos/browser/?project=astracloud-developer-platform",
+    "githubUrl": "https://github.com/lakshaywalia666/astracloud-developer-platform",
+    "browserDemoUrl": "/demos/browser/?project=astracloud-developer-platform",
+    "demoEdition": "browser",
+    "demoLabel": "Interactive browser demo",
+    "demoScope": "Browser exercise · Sample state only. No cloud, cluster, server or repository operations are performed.",
+    "sourceWalkthroughUrl": "/demos/astracloud-developer-platform/"
   },
   {
     "id": "ubuntu-homelab-bootstrap",
@@ -403,8 +466,13 @@
     "scope": "Source walkthrough. The host installation script is not executed.",
     "kind": "source",
     "localDemoUrl": "http://127.0.0.1:9028/",
-    "publicDemoUrl": "/demos/ubuntu-homelab-bootstrap/",
-    "githubUrl": "https://github.com/lakshaywalia666/ubuntu-homelab-bootstrap"
+    "publicDemoUrl": "/demos/browser/?project=ubuntu-homelab-bootstrap",
+    "githubUrl": "https://github.com/lakshaywalia666/ubuntu-homelab-bootstrap",
+    "browserDemoUrl": "/demos/browser/?project=ubuntu-homelab-bootstrap",
+    "demoEdition": "browser",
+    "demoLabel": "Interactive browser demo",
+    "demoScope": "Browser exercise · Sample state only. No cloud, cluster, server or repository operations are performed.",
+    "sourceWalkthroughUrl": "/demos/ubuntu-homelab-bootstrap/"
   },
   {
     "id": "secure-server-bootstrap",
@@ -425,8 +493,13 @@
     "scope": "Source walkthrough. No system configuration is changed.",
     "kind": "source",
     "localDemoUrl": "http://127.0.0.1:9029/",
-    "publicDemoUrl": "/demos/secure-server-bootstrap/",
-    "githubUrl": "https://github.com/lakshaywalia666/secure-server-bootstrap"
+    "publicDemoUrl": "/demos/browser/?project=secure-server-bootstrap",
+    "githubUrl": "https://github.com/lakshaywalia666/secure-server-bootstrap",
+    "browserDemoUrl": "/demos/browser/?project=secure-server-bootstrap",
+    "demoEdition": "browser",
+    "demoLabel": "Interactive browser demo",
+    "demoScope": "Browser exercise · Sample state only. No cloud, cluster, server or repository operations are performed.",
+    "sourceWalkthroughUrl": "/demos/secure-server-bootstrap/"
   },
   {
     "id": "devops-automation-toolkit",
@@ -448,8 +521,13 @@
     "scope": "Source walkthrough of the supplied automation scripts.",
     "kind": "source",
     "localDemoUrl": "http://127.0.0.1:9030/",
-    "publicDemoUrl": "/demos/devops-automation-toolkit/",
-    "githubUrl": "https://github.com/lakshaywalia666/devops-automation-toolkit"
+    "publicDemoUrl": "/demos/browser/?project=devops-automation-toolkit",
+    "githubUrl": "https://github.com/lakshaywalia666/devops-automation-toolkit",
+    "browserDemoUrl": "/demos/browser/?project=devops-automation-toolkit",
+    "demoEdition": "browser",
+    "demoLabel": "Interactive browser demo",
+    "demoScope": "Browser exercise · Sample state only. No cloud, cluster, server or repository operations are performed.",
+    "sourceWalkthroughUrl": "/demos/devops-automation-toolkit/"
   },
   {
     "id": "research-workbench",
@@ -464,7 +542,11 @@
     "scope": "The supplied transfer contains no runnable implementation.",
     "kind": "unavailable",
     "localDemoUrl": null,
-    "publicDemoUrl": null,
-    "githubUrl": "https://github.com/lakshaywalia666/research-workbench"
+    "publicDemoUrl": "/demos/browser/?project=research-workbench",
+    "githubUrl": "https://github.com/lakshaywalia666/research-workbench",
+    "browserDemoUrl": "/demos/browser/?project=research-workbench",
+    "demoEdition": "browser",
+    "demoLabel": "Planning workspace",
+    "demoScope": "Planning workspace · The supplied research transfer has no implementation. This browser planner is a portfolio edition, not a completed research application."
   }
 ]
