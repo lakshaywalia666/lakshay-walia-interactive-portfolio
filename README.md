@@ -40,3 +40,13 @@ Create `private/writing-media/` outside `public_html`, mode 0700, writable by th
 
 The five new pieces discuss project-based AWS, Azure and GCP designs, ResilienceOps approval/evidence and a portfolio engineering design study. Cloud layouts are explicitly proposals with official references, not claims of production deployments. The long-form document is not represented as an accepted academic dissertation. Client results and testimonials are never invented.
 
+## Page navigation and cursor
+
+The original dark green design and LW logo remain. Home contains the introduction and three flagship case studies. The full 21-project catalog remains at `/projects.html`, with services at `/services/`, experience and education at `/about/`, enquiries at `/contact/`, and the illustrated release workflow at `/process/`. `/case-studies/` lists the three detailed project studies. Writing and its eight public seed articles remain at `/writing/`. Existing section bookmarks and purchase URLs redirect to the corresponding page while preserving enquiry context.
+
+The far-right header lock opens the existing private owner dashboard at `/admin/`. Its accessible name is “Dashboard login”; it has no visible text label. Search and theme controls move into the menu on smaller screens. The header has a subtle decorative glow that respects reduced-motion and the existing animation pause state. Authentication, password hashing, session protection and private storage are unchanged.
+
+The original cursor SVG has a desktop tracking halo, click response and shake-to-locate effect. A footer control remembers the visitor’s preference. Text fields retain the text cursor, touch/small screens retain standard input, reduced-motion removes tracking, and forced-colors retains the system cursor. The custom arrow remains a CSS cursor with a native fallback; it never hides the operating-system pointer.
+
+The desktop workspace's local preview connects its Nginx frontend to the isolated PHP/MariaDB fixture for the complete writing service and dashboard. The published frontend Docker image still supplies the static portfolio and browser demos; the PHP/MySQL features require the existing PHP runtime and private configuration, as described above. Hostinger serves those features directly. No credentials, private uploads or test database data are included in the public site or image.
+

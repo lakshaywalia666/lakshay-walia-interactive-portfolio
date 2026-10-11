@@ -1,10 +1,11 @@
 (() => {
+  const initialize = () => {
   'use strict';
   const $ = (s, root = document) => root.querySelector(s);
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const params = new URLSearchParams(location.search);
   const intents = {'buy-project':'Buy an existing project','buy-software':'Buy software','custom-software':'Custom software development','infrastructure':'Infrastructure & cloud setup','source-access':'Source access enquiry'};
-  const catalogPromise = fetch('/data/projects.json?v=20261011-13').then(r => {if (!r.ok) throw Error('Catalog unavailable');return r.json();}).catch(() => []);
+  const catalogPromise = fetch('/data/projects.json?v=20261011-15').then(r => {if (!r.ok) throw Error('Catalog unavailable');return r.json();}).catch(() => []);
   function download(text, name='Lakshay-Walia-project-brief.txt') {
     const url = URL.createObjectURL(new Blob([text], {type:'text/plain;charset=utf-8'}));
     const a = document.createElement('a'); a.href = url; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
@@ -54,7 +55,7 @@
     const dialog = document.createElement('dialog');dialog.className='search-dialog';dialog.setAttribute('aria-labelledby','palette-label');dialog.innerHTML='<div class="search-dialog-head"><div><label id="palette-label" for="palette-query">Search projects, technologies and services</label><input id="palette-query" type="search" autocomplete="off" placeholder="What would you like to explore?"></div><button type="button" aria-label="Close search">✕</button></div><div class="search-results" aria-live="polite"></div><div class="search-dialog-foot">↑ ↓ navigate · Enter open · Esc close</div>';document.body.append(dialog);
     let projects = [], opener = null;
     const query = $('#palette-query',dialog), results = $('.search-results',dialog);
-    const actions = [{name:'Find my solution',detail:'Match your use case to software, AI and infrastructure',url:'/solutions/'},{name:'Build a project brief',detail:'Requirements, timeline and optional planning budget',url:'/brief/'},{name:'Project evidence',detail:'Original UI and verified technical checks',url:'/evidence/'},{name:'Software & cloud services',detail:'Apps, AI, on premises, AWS, Azure and GCP',url:'/#software'}, {name:'All projects',detail:'Explore the complete portfolio',url:'/projects.html'}];
+    const actions = [{name:'Owner dashboard login',detail:'Private writing and enquiry workspace',url:'/admin/'},{name:'About Lakshay',detail:'Experience, SIGN 3 and MCA at IGNOU',url:'/about/'},{name:'Find my solution',detail:'Match your use case to software, AI and infrastructure',url:'/solutions/'},{name:'Build a project brief',detail:'Requirements, timeline and optional planning budget',url:'/brief/'},{name:'Project evidence',detail:'Original UI and verified technical checks',url:'/evidence/'},{name:'Software & cloud services',detail:'Apps, AI, on premises, AWS, Azure and GCP',url:'/services/'}, {name:'All projects',detail:'Explore the complete portfolio',url:'/projects.html'}];
     function renderSearch() {
       const words = query.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
       const list = [...actions,...projects.map(p=>({name:p.name,detail:[...(p.stack || p.technologies || []),p.description].join(' · '),search:p.explanation+' '+(p.gallery?.useCase||''),url:p.caseStudyUrl || p.publicDemoUrl}))];
@@ -86,7 +87,7 @@
       const chosen=(recommendations[usecase]||[]).map(id=>projects.find(p=>p.id===id)||projects.find(p=>p.id.startsWith(id.split('-').slice(0,2).join('-')))).filter(Boolean);
       const infrastructure=goal==='deploy'||usecase==='infra';const service=infrastructure?'Infrastructure & cloud setup':usecase==='ai'||goal==='automate'?'AI development & workflow automation':goal==='integrate'?'Software integrations':environment==='mobile'?'Mobile app development':goal==='existing'?'Software evaluation & customization':'Custom software development';
       const intent=infrastructure?'infrastructure':goal==='existing'?'buy-software':'custom-software';
-      const url=pid=>`/brief/?intent=${intent}${pid?'&project='+pid:''}&usecase=${usecase}&environment=${environment}`;
+      const url=pid=>`/brief/contact/?intent=${intent}${pid?'&project='+pid:''}&usecase=${usecase}&environment=${environment}`;
       const label=steps[0].options.find(o=>o[0]===usecase)[1], envLabel=steps[2].options.find(o=>o[0]===environment)[1];
       result.innerHTML=`<p class="eyebrow">Your starting point</p><h2>${esc(service)}.</h2><p>For ${esc(label.toLowerCase())}, with ${esc(envLabel.toLowerCase())} as the preferred environment. These projects show related workflows; final fit and scope need a discussion.</p><div class="hero-actions"><a class="button button-primary" href="${esc(url(chosen[0]?.id))}">Build my brief ↗</a><button class="button button-secondary" type="button" data-wizard-restart>Start again</button></div>${chosen.map(p=>`<article><h3>${esc(p.name)}</h3><p>${esc(p.description)}</p><div class="hero-actions"><a class="button button-secondary" href="${esc(p.publicDemoUrl+(p.demoEdition==='browser'?'&tour=1':''))}">Try the demo ↗</a><a class="button button-secondary" href="${esc(p.galleryUrl)}">Original UI / source ↗</a>${p.caseStudyUrl?`<a class="button button-secondary" href="${esc(p.caseStudyUrl)}">Read case study ↗</a>`:''}</div></article>`).join('')}`;
       wizard.hidden=true;result.hidden=false;$('[data-wizard-restart]').addEventListener('click',()=>{index=0;selected.fill(null);render();});$('h2',result).setAttribute('tabindex','-1');$('h2',result).focus();
@@ -96,4 +97,6 @@
   if(evidence.length) Promise.all([fetch('/api/testimonials.php',{cache:'no-store'}).then(r=>r.ok?r.json():{testimonials:[]}).catch(()=>({testimonials:[]})),catalogPromise]).then(([data,projects])=>{
     evidence.forEach(container=>{const quotes=(data.testimonials||[]).filter(q=>!container.dataset.project||q.project_id===container.dataset.project);if(!quotes.length)return;container.innerHTML='<p class="eyebrow">Approved client feedback</p><div class="testimonial-grid">'+quotes.map(q=>`<article class="testimonial-card"><blockquote>${esc(q.quote)}</blockquote><cite>${esc(q.attribution)}</cite><p>${esc(projects.find(p=>p.id===q.project_id)?.name||'')}</p></article>`).join('')+'</div>';container.hidden=false;});
   });
+  };
+  if(document.readyState==='complete')initialize();else document.addEventListener('DOMContentLoaded',initialize,{once:true});
 })();

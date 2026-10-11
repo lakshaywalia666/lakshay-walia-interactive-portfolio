@@ -101,19 +101,19 @@
     if (!navigation) return;
     const path = window.location.pathname;
     const links = [
-      ["Work", "/#work", false],
-      ["Projects", "/projects.html", path.endsWith("/projects.html")],
-      ["About", "/#about", false],
+      ["Projects", "/projects.html", /projects|case-studies|gallery/.test(path)],
+      ["Services", "/services/", /services|solutions|brief|process/.test(path)],
       ["Writing", "/writing/", path.includes("/writing/")],
-      ["Lab", "/lab.html", path.endsWith("/lab.html") || path.includes("/tools/") || path.includes("/sample-code/")],
-      ["Contact", "/#contact", false],
-      ["Résumé", "/resume.html", path.endsWith("/resume.html")]
+      ["About", "/about/", path.includes("/about/") || path.endsWith("/resume.html")],
+      ["Contact", "/contact/", path.includes("/contact/")],
+      ["Login", "/admin/", false]
     ];
     navigation.replaceChildren();
     links.forEach(([label, href, current]) => {
       const link = document.createElement("a");
       link.href = href;
       link.textContent = label;
+      if (href === "/admin/") { link.className = "nav-login"; link.title = "Owner dashboard"; }
       if (current) link.setAttribute("aria-current", "page");
       navigation.append(link);
     });

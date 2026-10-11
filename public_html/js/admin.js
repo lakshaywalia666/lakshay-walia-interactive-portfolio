@@ -1,4 +1,4 @@
-import {createWritingEditor} from './writing-editor.js?v=20261011-13';
+import {createWritingEditor} from './writing-editor.js?v=20261011-15';
 (() => {
   'use strict';
   const $=s=>document.querySelector(s), esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -33,7 +33,7 @@ import {createWritingEditor} from './writing-editor.js?v=20261011-13';
     $('#lead-edit').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,b=f.querySelector('button');b.disabled=true;try{await api('save-lead',{id:activeId,status:f.elements.status.value,notes:f.elements.notes.value});await loadLeads();status('Follow-up saved.','success');}catch(e){status(e.message,'error');}finally{b.disabled=false;}});
   }
   let projects=[];
-  async function catalog(){const r=await fetch('/data/projects.json?v=20261011-13');if(!r.ok)throw Error('Could not load the project catalog.');projects=await r.json();document.querySelectorAll('[data-project-options]').forEach(select=>{projects.forEach(p=>{const o=document.createElement('option');o.value=p.id;o.textContent=p.name;select.append(o);});});}
+  async function catalog(){const r=await fetch('/data/projects.json?v=20261011-15');if(!r.ok)throw Error('Could not load the project catalog.');projects=await r.json();document.querySelectorAll('[data-project-options]').forEach(select=>{projects.forEach(p=>{const o=document.createElement('option');o.value=p.id;o.textContent=p.name;select.append(o);});});}
   $('#login-form').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,b=$('#login-button');if(!f.reportValidity())return;const setup=!$('#confirm-label').hidden;if(setup&&f.elements.password.value!==f.elements.confirm.value){status('The passwords do not match.','error');return;}b.disabled=true;try{await api(setup?'setup':'login',{email:f.elements.email.value,password:f.elements.password.value,...(setup?{token:activation}:{})});f.elements.password.value='';f.elements.confirm.value='';activation='';await session();}catch(e){status(e.message,'error');}finally{b.disabled=false;}});
   $('#logout').addEventListener('click',async()=>{try{await api('logout',{});locked();await session();status('Signed out.','success');}catch(e){status(e.message,'error');}});
   $('#filters').addEventListener('submit',e=>{e.preventDefault();page=1;loadLeads().catch(e=>status(e.message,'error'));});

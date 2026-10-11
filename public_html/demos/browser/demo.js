@@ -1,5 +1,5 @@
-import {createTour} from './tour.js?v=20261011-13';
-import {positive,moneyValue,checkout,bookToken,policyDecision,goldReceipt,serviceSpec} from './logic.js?v=20261011-13';
+import {createTour} from './tour.js?v=20261011-15';
+import {positive,moneyValue,checkout,bookToken,policyDecision,goldReceipt,serviceSpec} from './logic.js?v=20261011-15';
 
 const $ = s => document.querySelector(s);
 const esc = value => String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -190,14 +190,14 @@ function onForm(key,d){
 }
 async function initialize(){
   const projectId=new URLSearchParams(location.search).get('project');
-  const [catalog,configs]=await Promise.all([fetch('/data/projects.json?v=20261011-13').then(r=>{if(!r.ok)throw Error('Project catalog unavailable.');return r.json();}),fetch('/demos/browser/config.json?v=20261011-13').then(r=>{if(!r.ok)throw Error('Demo configuration unavailable.');return r.json();})]);
+  const [catalog,configs]=await Promise.all([fetch('/data/projects.json?v=20261011-15').then(r=>{if(!r.ok)throw Error('Project catalog unavailable.');return r.json();}),fetch('/demos/browser/config.json?v=20261011-15').then(r=>{if(!r.ok)throw Error('Demo configuration unavailable.');return r.json();})]);
   project=catalog.find(p=>p.id===projectId);config=configs[projectId];if(!project||!config)throw Error('Choose an interactive project from the collection.');
   document.title=`${project.name} · Interactive browser demo`;
   document.documentElement.style.setProperty('--accent',config.color);document.documentElement.style.setProperty('--accent-rgb',config.rgb);
   $('#project-name').textContent=project.name;$('#project-mark').textContent=config.mark;$('#project-description').textContent=config.intro;
   $('#scope-note').textContent=config.scope;$('#project-explanation').textContent=project.explanation;$('#workspace-kicker').textContent=config.kicker;
-  $('#custom-link').href='/?intent=custom-software&project='+encodeURIComponent(project.id)+'#contact';
-  if(project.id!=='research-workbench'){$('#buy-link').hidden=false;$('#buy-link').href='/?intent=buy-software&project='+encodeURIComponent(project.id)+'#contact';}
+  $('#custom-link').href='/contact/?intent=custom-software&project='+encodeURIComponent(project.id)+'#contact';
+  if(project.id!=='research-workbench'){$('#buy-link').hidden=false;$('#buy-link').href='/contact/?intent=buy-software&project='+encodeURIComponent(project.id)+'#contact';}
   if(project.galleryUrl){$('#gallery-link').hidden=false;$('#gallery-link').href=project.galleryUrl;$('#gallery-link').textContent=project.galleryLabel+' ↗';}
   if(config.sourceUrl){$('#source-link').hidden=false;$('#source-link').href=config.sourceUrl;}
   if(['localhost','127.0.0.1','::1'].includes(location.hostname)&&project.localDemoUrl&&project.kind==='application'){$('#local-link').hidden=false;$('#local-link').href=project.localDemoUrl;}

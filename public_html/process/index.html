@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem("lw-theme");
+        document.documentElement.dataset.theme = (saved === "light" || saved === "dark") ? saved : "dark";
+      } catch { document.documentElement.dataset.theme = "dark"; }
+    })();
+  </script>
+  <title>Engineering &amp; delivery approach — Lakshay Walia</title>
+  <meta name="description" content="Explore an illustrated release workflow and the engineering disciplines behind software, AI and infrastructure projects.">
+  <meta name="author" content="Lakshay Walia">
+  <meta name="theme-color" content="#090b0a">
+  <link rel="canonical" href="https://lakshaywalia.com/process/">
+  <link rel="icon" href="/favicon.svg?v=20261011-15" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.json">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Engineering &amp; delivery approach — Lakshay Walia">
+  <meta property="og:description" content="Explore an illustrated release workflow and the engineering disciplines behind software, AI and infrastructure projects.">
+  <meta property="og:url" content="https://lakshaywalia.com/process/">
+  <meta property="og:image" content="https://lakshaywalia.com/og.png">
+  <meta property="og:image:width" content="1731">
+  <meta property="og:image:height" content="909">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Lakshay Walia — Cloud, DevOps & AI Engineer">
+  <meta name="twitter:description" content="Cloud systems, delivery platforms, and applied AI—built to be operated.">
+  <meta name="twitter:image" content="https://lakshaywalia.com/og.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Lakshay Walia",
+    "url": "https://lakshaywalia.com/",
+    "jobTitle": "DevOps Intern",
+    "worksFor": {"@type": "Organization", "name": "SIGN 3"},
+    "email": "mailto:hellolakshaywalia@gmail.com",
+    "homeLocation": {"@type": "Place", "name": "Delhi, India"},
+    "sameAs": [
+      "https://github.com/lakshaywalia666",
+      "https://in.linkedin.com/in/lakshaywalia18"
+    ],
+    "knowsAbout": ["AWS", "Kubernetes", "Docker", "GitOps", "Terraform", "Linux", "Platform Engineering", "MLOps", "Security Engineering"]
+  }
+  </script>
+  <link rel="stylesheet" href="/css/portfolio.css?v=20261011-15">
+  <script defer src="/js/future.js?v=20261011-15"></script>
+  <script defer src="/js/portfolio.js?v=20261011-15"></script>
+  <link rel="stylesheet" href="/css/future.css?v=20261011-15">
+<link rel="stylesheet" href="/css/immersive.css?v=20261011-15">
+<link rel="stylesheet" href="/css/premium.css?v=20261011-15">
+<link rel="stylesheet" href="/css/gallery.css?v=20261011-15">
+<link rel="stylesheet" href="/css/delivery.css?v=20261011-15">
+<script defer src="/js/inquiries.js?v=20261011-15"></script>
+<link rel="stylesheet" href="/css/experience.css?v=20261011-15"><script defer src="/js/experience.js?v=20261011-15"></script>
+<link rel="stylesheet" href="/css/pages.css?v=20261011-15"><script defer src="/js/page-navigation.js?v=20261011-15"></script><script defer src="/js/cursor.js?v=20261011-15"></script>
+</head>
+<body class="page-process"><div class="site-entry" data-site-loader role="status" aria-label="Loading portfolio"><div class="entry-shell"><div class="entry-orbit"><img src="/logo.svg?v=20261011-15" alt="" width="58" height="58"></div><strong class="entry-name">Lakshay Walia</strong><span class="entry-caption">BUILDING WHAT’S NEXT.</span><div class="entry-line" aria-hidden="true"><i></i></div></div></div><noscript><style>.site-entry{display:none!important}</style></noscript><div class="page-aurora" aria-hidden="true"><i></i><i></i><i></i></div><div class="page-scroll-meter" aria-hidden="true"><i></i></div><div class="scroll-readout" data-scroll-readout aria-hidden="true">SCROLL / 00%</div>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="shell nav-shell">
+      <a class="brand" href="/" aria-label="Lakshay Walia home">
+        <span class="brand-mark" aria-hidden="true"><img src="/logo.svg?v=20261011-15" alt="" width="46" height="46"></span>
+        <span class="brand-copy">Lakshay Walia<small>Cloud · DevOps · AI</small></span>
+      </a>
+
+      <div class="nav-wrap">
+        <nav class="site-nav" aria-label="Primary navigation" data-site-nav><a href="/projects.html">Projects</a><a href="/services/">Services</a><a href="/writing/">Writing</a><a href="/about/">About</a><a href="/contact/">Contact</a><a class="nav-login" href="/admin/" title="Owner dashboard">Login</a></nav>
+        <div class="nav-actions">
+          <button class="icon-button" type="button" aria-label="Use dark theme" aria-pressed="false" data-theme-toggle>
+            <span class="theme-icon" aria-hidden="true"></span>
+          </button>
+          <button class="menu-toggle" type="button" aria-expanded="false" aria-label="Open navigation" data-menu-toggle>
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main"><header class="shell page-intro"><p class="eyebrow">Engineering approach</p><h1>How I build.<br>How it runs.</h1><p>Explore an illustrated release workflow and the engineering disciplines behind software, AI and infrastructure projects.</p></header><section class="delivery-story" id="delivery" aria-labelledby="delivery-title" data-delivery-story>
+      <div class="shell">
+        <div class="section-heading delivery-heading" data-reveal>
+          <p class="eyebrow">Release workflow</p>
+          <div>
+            <h2 id="delivery-title">From commit to a healthy cloud service.</h2>
+            <p>An illustrated release path: every transition leaves evidence, every gate can stop the rollout, and production stays observable.</p>
+            <div class="hero-actions"><a class="button button-secondary" href="/projects.html">Explore all 21 projects</a></div>
+          </div>
+        </div>
+
+        <div class="delivery-layout">
+          <div class="delivery-visual" id="release-preview" data-story-visual data-phase="0">
+            <div class="delivery-canvas"><canvas class="delivery-webgl" data-webgl="delivery" aria-hidden="true"></canvas>
+              <div class="delivery-grid" aria-hidden="true"></div>
+              <div class="release-topline" aria-hidden="true"><span><i></i>RELEASE ENGINE</span><span class="release-example">Illustrated workflow</span></div>
+              <div class="release-heading" aria-hidden="true"><span data-story-kicker>01 / SOURCE CONTROL</span><h3 data-story-title>A commit starts everything.</h3></div>
+              <div class="release-scene" aria-hidden="true">
+              <div class="delivery-terminal story-object" data-release-panel="0">
+                <div class="terminal-bar"><i></i><i></i><i></i><span>release.yml</span><b>main</b></div>
+                <div class="terminal-code">
+                  <span><b>❯</b> git push origin main</span>
+                  <span><span class="code-key">version</span> <em>app@1.4.0</em></span>
+                  <span><span class="code-key">commit</span> <em>7f2a91c</em><span class="terminal-cursor"></span></span>
+                </div>
+                <div class="release-panel-foot"><span><i></i>Change recorded</span><span>Ready for CI ↗</span></div>
+              </div>
+
+              <div class="delivery-checks story-object" data-release-panel="1">
+                <div class="release-panel-head"><span>QUALITY GATES</span><b>3 / 3 passed</b></div>
+                <div class="release-check"><i></i><span><strong>Test suite</strong><small>Application behavior</small></span><b>Verified</b></div>
+                <div class="release-check"><i></i><span><strong>Dependency scan</strong><small>Supply-chain checks</small></span><b>Clean</b></div>
+                <div class="release-check"><i></i><span><strong>Release policy</strong><small>Deployment rules</small></span><b>Approved</b></div>
+              </div>
+
+              <div class="delivery-image story-object" data-release-panel="2">
+                <div class="release-panel-head"><span>ARTIFACT REGISTRY</span><b>Signed</b></div>
+                <div class="artifact-body"><div class="artifact-symbol"><svg viewBox="0 0 100 100" fill="none"><path d="m50 12 32 18v38L50 86 18 68V30z"/><path d="m18 30 32 19 32-19M50 49v37M34 21l32 19v15"/><path class="cube-inner" d="m50 27 18 10v22L50 69 32 59V37z"/></svg></div><div><small>VERSIONED OCI IMAGE</small><strong>app:1.4.0</strong><span>Build once. Ship with confidence.</span></div></div>
+                <div class="artifact-digest"><span>DIGEST</span><code>sha256:7f2a91c…</code><b>✓ Verified</b></div>
+              </div>
+
+              <div class="delivery-cluster story-object" data-release-panel="3">
+                <div class="release-panel-head"><span>PRODUCTION CLUSTER</span><b>Reconciled</b></div>
+                <div class="release-nodes"><div><svg viewBox="0 0 32 32" fill="none"><rect x="5" y="5" width="22" height="9" rx="2"/><rect x="5" y="18" width="22" height="9" rx="2"/><path d="M10 9.5h1m-1 13h1m9-13h2m-2 13h2"/></svg><strong>pod-01</strong><span><i></i>Healthy</span></div><div><svg viewBox="0 0 32 32" fill="none"><rect x="5" y="5" width="22" height="9" rx="2"/><rect x="5" y="18" width="22" height="9" rx="2"/><path d="M10 9.5h1m-1 13h1m9-13h2m-2 13h2"/></svg><strong>pod-02</strong><span><i></i>Healthy</span></div><div><svg viewBox="0 0 32 32" fill="none"><rect x="5" y="5" width="22" height="9" rx="2"/><rect x="5" y="18" width="22" height="9" rx="2"/><path d="M10 9.5h1m-1 13h1m9-13h2m-2 13h2"/></svg><strong>pod-03</strong><span><i></i>Healthy</span></div></div>
+                <div class="release-panel-foot"><span><i></i>3 of 3 replicas ready</span><span>Rolling update</span></div>
+              </div>
+
+              <div class="delivery-cloud story-object" data-release-panel="4">
+                <div class="release-panel-head"><span>SERVICE OBSERVABILITY</span><b>Healthy</b></div>
+                <div class="release-health"><svg viewBox="0 0 48 48" fill="none"><path d="M13 34a9 9 0 1 1 2-17 12 12 0 0 1 23 4 7 7 0 0 1-1 13H13Z"/><path d="m19 26 4 4 7-8"/></svg><div><strong>Release is healthy.</strong><span>Production environment</span></div></div>
+                <div class="release-telemetry"><div><strong>42<span>ms</span></strong><small>Response latency</small></div><div><strong>0.02<span>%</span></strong><small>Error rate</small></div></div>
+                <svg class="release-sparkline" viewBox="0 0 360 28" fill="none" preserveAspectRatio="none"><path d="M0 22 20 22 32 17 49 19 62 12 75 16 92 14 107 18 123 12 145 15 165 9 181 12 199 8 220 10 243 6 260 9 280 5 299 7 320 4 340 6 360 3"/></svg>
+                <div class="release-panel-foot"><span><i></i>Signals within target</span><span>Illustrative metrics</span></div>
+              </div>
+              </div>
+              <div class="release-stages" role="group" aria-label="Preview the release stages">
+                <button type="button" data-story-select="0" aria-label="Preview stage 1: Source" aria-pressed="true"><i>01</i><span>Source</span></button>
+                <button type="button" data-story-select="1" aria-label="Preview stage 2: Checks" aria-pressed="false"><i>02</i><span>Checks</span></button>
+                <button type="button" data-story-select="2" aria-label="Preview stage 3: Image" aria-pressed="false"><i>03</i><span>Image</span></button>
+                <button type="button" data-story-select="3" aria-label="Preview stage 4: Deploy" aria-pressed="false"><i>04</i><span>Deploy</span></button>
+                <button type="button" data-story-select="4" aria-label="Preview stage 5: Observe" aria-pressed="false"><i>05</i><span>Observe</span></button>
+              </div>
+              <div class="delivery-status" aria-hidden="true"><span><i></i><span data-story-label>Code committed</span></span><small data-story-count>01 / 05</small></div>
+              <div class="delivery-progress"><span data-story-progress></span></div>
+            </div>
+          </div>
+
+          <ol class="delivery-steps">
+            <li class="delivery-step is-active" data-story-step data-phase="0">
+              <span class="step-number">01</span>
+              <div><p>Source</p><h3>Code is pushed.</h3><span>A small, reviewable commit starts the release. The workflow records exactly what changed and who approved it.</span></div>
+            </li>
+            <li class="delivery-step" data-story-step data-phase="1">
+              <span class="step-number">02</span>
+              <div><p>Continuous integration</p><h3>The pipeline proves it.</h3><span>Tests, dependency scanning, and policy checks run in parallel. A failed gate stops the story here.</span></div>
+            </li>
+            <li class="delivery-step" data-story-step data-phase="2">
+              <span class="step-number">03</span>
+              <div><p>Artifact</p><h3>Code becomes an image.</h3><span>A versioned OCI image is built once, signed, and identified by digest so every environment receives the same artifact.</span></div>
+            </li>
+            <li class="delivery-step" data-story-step data-phase="3">
+              <span class="step-number">04</span>
+              <div><p>GitOps release</p><h3>The cluster reconciles.</h3><span>A declarative change reaches Kubernetes. Health checks and rollout rules replace containers without hiding failure.</span></div>
+            </li>
+            <li class="delivery-step" data-story-step data-phase="4">
+              <span class="step-number">05</span>
+              <div><p>Operations</p><h3>The cloud service reports back.</h3><span>Metrics, logs, and alerts confirm the release is healthy—and create the evidence needed to recover when it is not.</span></div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section><section class="section section-alt" id="capabilities">
+      <div class="shell">
+        <div class="section-heading" data-reveal>
+          <p class="eyebrow">Engineering disciplines</p>
+          <div><h2>One delivery path, four disciplines.</h2><p>I work across the layers where infrastructure, software, security, and operations meet.</p></div>
+        </div>
+        <div class="capability-grid" data-reveal>
+          <article class="capability"><span>01</span><h3>Cloud & infrastructure</h3><p>AWS foundations, Terraform modules, Linux hardening, networks, storage, and cost-aware architecture.</p></article>
+          <article class="capability"><span>02</span><h3>Platform delivery</h3><p>Docker, Kubernetes, Helm, GitOps, CI/CD, release controls, health checks, and operator handover.</p></article>
+          <article class="capability"><span>03</span><h3>Security & reliability</h3><p>Policy gates, supply-chain evidence, observability, recovery plans, runbooks, and failure verification.</p></article>
+          <article class="capability"><span>04</span><h3>Applied AI systems</h3><p>Data pipelines, model evaluation, RAG, provenance, safe automation boundaries, and MLOps workflows.</p></article>
+        </div>
+      </div>
+    </section></main>
+
+  <footer class="site-footer">
+    <div class="shell footer-grid">
+      <p>© <span data-year>2026</span> Lakshay Walia. Built for clarity and speed.</p>
+      <nav class="footer-links" aria-label="Footer navigation"><a href="/projects.html">Projects</a><a href="/services/">Services</a><a href="/case-studies/">Case studies</a><a href="/gallery/">Gallery</a><a href="/process/">How I build</a><a href="/lab.html">Lab</a><a href="/writing/">Writing</a><a href="/about/">About</a><a href="/resume.html">Résumé</a><a href="/contact/">Contact</a></nav>
+    </div>
+  </footer>
+<script defer src="/js/project-demo-links.js?v=20261011-15"></script><script type="module" src="/js/immersive.js?v=20261011-15"></script><div class="route-curtain" data-route-curtain role="status" aria-hidden="true"><img src="/logo.svg?v=20261011-15" alt="" width="40" height="40"><span>Opening page…</span></div><script defer src="/js/premium.js?v=20261011-15"></script></body>
+</html>
