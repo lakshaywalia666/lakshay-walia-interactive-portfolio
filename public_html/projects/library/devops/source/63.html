@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><title>scripts/cloud/155-aws-ec2-start-stop.sh</title><style>body{background:#101416;color:#e5e7eb;padding:30px;font:14px/1.7 monospace}pre{white-space:pre-wrap}</style><h1>scripts/cloud/155-aws-ec2-start-stop.sh</h1><pre>#!/usr/bin/env bash
+set -euo pipefail
+ACTION=&quot;${1:-}&quot;
+INSTANCE_ID=&quot;${2:-}&quot;
+[[ &quot;$ACTION&quot; =~ ^(start|stop|status)$ &amp;&amp; -n &quot;$INSTANCE_ID&quot; ]] || { echo &quot;Usage: $0 start|stop|status &lt;instance-id&gt;&quot;; exit 1; }
+case &quot;$ACTION&quot; in
+  start) aws ec2 start-instances --instance-ids &quot;$INSTANCE_ID&quot; ;;
+  stop) aws ec2 stop-instances --instance-ids &quot;$INSTANCE_ID&quot; ;;
+  status) aws ec2 describe-instances --instance-ids &quot;$INSTANCE_ID&quot; --query &#x27;Reservations[].Instances[].{Id:InstanceId,State:State.Name,Type:InstanceType,PublicIp:PublicIpAddress}&#x27; --output table ;;
+esac
+</pre>

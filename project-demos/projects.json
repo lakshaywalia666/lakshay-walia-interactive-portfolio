@@ -1,0 +1,340 @@
+[
+  {
+    "slug": "calmspace-focus-toolkit",
+    "name": "CalmSpace",
+    "kind": "App",
+    "description": "A focus timer, ambient mixer and guided breaks.",
+    "engine": "static",
+    "root": ".",
+    "path": "/",
+    "port": 18401
+  },
+  {
+    "slug": "LW-Learning-Studio",
+    "name": "LW Learning Studio",
+    "kind": "App",
+    "description": "Create a study profile, courses and tasks. Progress stays in this browser.",
+    "engine": "static",
+    "root": "LW-Learning-Studio-2026-10-31/outputs/Cyberpath/public",
+    "path": "/",
+    "port": 18402
+  },
+  {
+    "slug": "aimforge-3d-aim-trainer",
+    "name": "AimForge",
+    "kind": "App",
+    "description": "Play a session in the original WebGL aim trainer.",
+    "engine": "static",
+    "root": "dist",
+    "path": "/",
+    "port": 18403
+  },
+  {
+    "slug": "queuecare-patient-token-queue",
+    "name": "QueueCare",
+    "kind": "App",
+    "description": "Book a fictional patient token, then call it from the doctor’s screen.",
+    "engine": "queue",
+    "root": ".",
+    "path": "/patient",
+    "port": 18404,
+    "views": [
+      {
+        "label": "Doctor screen",
+        "path": "/doctor",
+        "port": 18404
+      }
+    ]
+  },
+  {
+    "slug": "cloudpos-inventory-checkout",
+    "name": "CloudPOS",
+    "kind": "App",
+    "description": "Use the seeded demo account to browse products and run checkout.",
+    "engine": "pos",
+    "root": ".",
+    "path": "/demo-login",
+    "port": 18405
+  },
+  {
+    "slug": "GTSC",
+    "name": "Gem Lab Solutions",
+    "kind": "App",
+    "description": "Explore the customer storefront and sample gem reports in the original Laravel app.",
+    "engine": "laravel",
+    "root": "GTSC-project/backend",
+    "path": "/",
+    "port": 18406
+  },
+  {
+    "slug": "lw-erp-inventory-and-accounting",
+    "name": "LW ERP",
+    "kind": "App",
+    "description": "Inventory, accounting and sales in the original Laravel workspace.",
+    "engine": "laravel",
+    "root": ".",
+    "path": "/demo",
+    "port": 18407
+  },
+  {
+    "slug": "retailops-cicd-lab",
+    "name": "RetailOps",
+    "kind": "App",
+    "description": "Open the original React UI backed by its FastAPI service and a local SQLite database. Redis caching is optional.",
+    "engine": "retail",
+    "root": "app/frontend/dist",
+    "path": "/",
+    "port": 18408
+  },
+  {
+    "slug": "educenter-coaching-center-manager",
+    "name": "EduCenter",
+    "kind": "App",
+    "description": "Manage students, courses and batches in the Next.js interface with a local demo database.",
+    "engine": "edu",
+    "root": "frontend",
+    "path": "/",
+    "port": 18409
+  },
+  {
+    "slug": "forge-commerce-sre-capstone",
+    "name": "Forge Commerce",
+    "kind": "App",
+    "description": "Open the original operations console, or shop the Forge storefront with its Go API and PostgreSQL catalog. Checkout uses practice orders.",
+    "engine": "forge",
+    "root": "apps/web/dist",
+    "path": "/",
+    "port": 18410,
+    "views": [
+      {
+        "label": "Shop the storefront",
+        "path": "/",
+        "port": 8081
+      }
+    ]
+  },
+  {
+    "slug": "resilienceops-incident-response-lab",
+    "name": "ResilienceOps",
+    "kind": "App",
+    "description": "Inspect the incident dashboard served by the original local control plane.",
+    "engine": "control",
+    "root": "src",
+    "path": "/",
+    "port": 18411
+  },
+  {
+    "slug": "vajramesh-resilience-control-plane",
+    "name": "Service Policy Review",
+    "kind": "App",
+    "description": "Explore the original resilience control-plane dashboard using an isolated database.",
+    "engine": "control",
+    "root": "src",
+    "path": "/",
+    "port": 18412
+  },
+  {
+    "slug": "gemlab-gemstone-reports",
+    "name": "GemLab",
+    "kind": "App",
+    "description": "Look up DEMO-1001 in the original PHP report checker.",
+    "engine": "gem",
+    "root": "public_html",
+    "path": "/",
+    "port": 18413
+  },
+  {
+    "slug": "khayalgali-journal-publishing",
+    "name": "KhayalGali",
+    "kind": "App",
+    "description": "Read a sample entry in the original journal and open its demo editor.",
+    "engine": "journal",
+    "root": "public_html",
+    "path": "/",
+    "port": 18414,
+    "views": [
+      {
+        "label": "Open demo editor",
+        "path": "/demo.php",
+        "port": 18414
+      }
+    ]
+  },
+  {
+    "slug": "gold-office-billing-prototype",
+    "name": "Gold Office",
+    "kind": "Partial app",
+    "description": "The original landing page is available. The office database schema was not supplied.",
+    "engine": "gold",
+    "root": ".",
+    "path": "/",
+    "port": 18415
+  },
+  {
+    "slug": "argocd-gitops-cluster-lab",
+    "name": "Argo CD GitOps Lab",
+    "kind": "Reference workload",
+    "description": "The actual Flask service-status page. Cluster monitoring is disconnected.",
+    "engine": "argo",
+    "root": "src",
+    "path": "/",
+    "port": 18416
+  },
+  {
+    "slug": "homelab-k3s-gitops-platform",
+    "name": "HomeLab K3s",
+    "kind": "Reference workload",
+    "description": "Query the running Node reference workload and refresh its health response.",
+    "engine": "homelab",
+    "root": "projects/demo-app",
+    "path": "/demo",
+    "port": 18417
+  },
+  {
+    "slug": "cloudmart-async-order-pipeline",
+    "name": "CloudMart",
+    "kind": "API",
+    "description": "Submit an order through the original FastAPI service. A Redis queue feeds the Python worker, which records its result in PostgreSQL.",
+    "engine": "cloud",
+    "root": "apps/backend",
+    "path": "/docs",
+    "port": 18418
+  },
+  {
+    "slug": "titan-ai-cloud-control-plane",
+    "name": "TITAN",
+    "kind": "App",
+    "description": "Use the original portal’s built-in demo workspace to explore deployments and sample telemetry.",
+    "engine": "titan",
+    "root": "portal",
+    "path": "/demo",
+    "port": 18419
+  },
+  {
+    "slug": "fieldops-forms-and-registry",
+    "name": "FieldOps",
+    "kind": "Partial app",
+    "description": "Search the original People Registry with fictional residents. Form submission and other Kobo modules require the full upstream installation.",
+    "engine": "registry",
+    "root": ".",
+    "path": "/",
+    "port": 18420
+  },
+  {
+    "slug": "TV-APP",
+    "name": "LW TV",
+    "kind": "Interface preview",
+    "description": "Try the project’s keyboard-controlled browser preview, or compare it with captures and footage from the Android TV launcher.",
+    "engine": "screens",
+    "root": "verification",
+    "path": "/interface.html",
+    "port": 18421,
+    "views": [
+      {
+        "label": "View native TV captures",
+        "path": "/",
+        "port": 18421
+      }
+    ]
+  },
+  {
+    "slug": "astracloud-developer-platform-blueprint",
+    "name": "AstraCloud",
+    "kind": "Walkthrough",
+    "description": "Browse the project’s supplied platform-blueprint walkthrough.",
+    "engine": "static",
+    "root": "demo",
+    "path": "/",
+    "port": 18422
+  },
+  {
+    "slug": "devops-automation-labs",
+    "name": "DevOps Automation Labs",
+    "kind": "Walkthrough",
+    "description": "Explore the source browser supplied with the automation labs.",
+    "engine": "static",
+    "root": "demo",
+    "path": "/",
+    "port": 18423
+  },
+  {
+    "slug": "secure-linux-bootstrap-lab",
+    "name": "Secure Linux Bootstrap",
+    "kind": "Walkthrough",
+    "description": "Read the project’s bootstrap walkthrough.",
+    "engine": "static",
+    "root": "demo",
+    "path": "/",
+    "port": 18424
+  },
+  {
+    "slug": "ubuntu-k3s-homelab-bootstrap",
+    "name": "Ubuntu K3s Bootstrap",
+    "kind": "Walkthrough",
+    "description": "Browse the original annotated bootstrap source.",
+    "engine": "static",
+    "root": "demo",
+    "path": "/",
+    "port": 18425
+  },
+  {
+    "slug": "research-workbench-project-brief",
+    "name": "Research Workbench",
+    "kind": "Brief only",
+    "description": "The folder contains the project brief.",
+    "engine": "brief",
+    "root": ".",
+    "path": "/",
+    "port": 18426
+  },
+  {
+    "slug": "LW-Dual_App",
+    "name": "LW Dual App",
+    "kind": "Brief only",
+    "description": "The repository contains a README announcing the project.",
+    "engine": "brief",
+    "root": ".",
+    "path": "/",
+    "port": 18427
+  },
+  {
+    "slug": "managemyrooms-hotel-placeholder",
+    "name": "ManageMyRooms",
+    "kind": "Empty folder",
+    "description": "The source folder is empty.",
+    "engine": "empty",
+    "root": ".",
+    "path": "/",
+    "port": 18428
+  },
+  {
+    "slug": "glyphcheck-captcha",
+    "name": "GlyphCheck CAPTCHA",
+    "kind": "App",
+    "description": "Read an original six-character image and verify a case-sensitive answer.",
+    "engine": "glyphcheck",
+    "root": "public",
+    "path": "/",
+    "port": 18429
+  },
+  {
+    "slug": "tallyport",
+    "name": "Tallyport",
+    "kind": "App",
+    "description": "Create an INR sandbox checkout in the Tallyport payment gateway, simulate a payment, and open its receipt.",
+    "engine": "tallyport",
+    "root": ".",
+    "path": "/projects/run/tallyport/",
+    "port": 18430
+  },
+  {
+    "slug": "personal-network-shield",
+    "name": "Personal Network Shield",
+    "kind": "App",
+    "description": "Edit sample device access, change DNS block rules, and export Headscale grants and AdGuard rules.",
+    "engine": "shield",
+    "root": ".",
+    "path": "/",
+    "port": 18431
+  }
+]

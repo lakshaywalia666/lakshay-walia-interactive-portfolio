@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QueueCare | Live demo by Lakshay Walia</title>
+<link rel="canonical" href="https://lakshaywalia.com/projects/library/queuecare/">
+<meta name="description" content="Book a fictional token, then call it from the doctor screen. Each visitor has a separate queue.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lakshay Walia">
+<meta property="og:url" content="https://lakshaywalia.com/projects/library/queuecare/">
+<meta property="og:title" content="QueueCare | Live demo by Lakshay Walia">
+<meta property="og:description" content="Book a fictional token, then call it from the doctor screen. Each visitor has a separate queue.">
+<meta property="og:image" content="https://lakshaywalia.com/projects/library/images/queuecare-patient-token-queue.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="QueueCare | Live demo by Lakshay Walia">
+<meta name="twitter:description" content="Book a fictional token, then call it from the doctor screen. Each visitor has a separate queue.">
+<meta name="twitter:image" content="https://lakshaywalia.com/projects/library/images/queuecare-patient-token-queue.jpg">
+    
+<style>
+    :root { --bg: #121212; --card: #1e1e1e; --text: #ffffff; --primary: #3b82f6; --success: #22c55e; --danger: #ef4444; }
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: var(--bg); color: var(--text); margin: 0; padding: 20px; display: flex; flex-direction: column; align-items: center; }
+    .container { background-color: var(--card); padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.5); width: 100%; max-width: 400px; text-align: center; }
+    h1, h2, h3 { margin-top: 0; }
+    input { width: 90%; padding: 12px; margin-bottom: 20px; border-radius: 6px; border: 1px solid #333; background: #2a2a2a; color: white; font-size: 16px; }
+    button { width: 100%; padding: 12px; border: none; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; transition: 0.2s; color: white; margin-bottom: 10px; }
+    button.primary { background-color: var(--primary); }
+    button.primary:hover { background-color: #2563eb; }
+    button.success { background-color: var(--success); }
+    button.danger { background-color: var(--danger); }
+    .status-box { background: #2a2a2a; padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+    .big-number { font-size: 48px; font-weight: bold; color: var(--primary); margin: 10px 0; }
+    .pulse { animation: pulse-green 1.5s infinite; border: 2px solid var(--success); }
+    @keyframes pulse-green { 0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); } 70% { box-shadow: 0 0 0 15px rgba(34, 197, 94, 0); } 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); } }
+    .patient-list { text-align: left; margin-top: 20px; max-height: 250px; overflow-y: auto; }
+    .patient-item { padding: 10px; border-bottom: 1px solid #333; display: flex; justify-content: space-between; }
+    .active-patient { color: var(--success); font-weight: bold; }
+</style>
+
+</head>
+<body>
+    <div class="container" id="booking-view">
+        <h2>🏥 QueueCare · Join the Queue</h2>
+        <input type="text" id="patient-name" placeholder="Enter a fictional name" autocomplete="off">
+        <button class="primary" onclick="bookToken()">Get Token</button>
+    </div>
+
+    <div class="container" id="status-view" style="display: none;">
+        <h2>Your Status</h2>
+        <div class="status-box" id="my-status-box">
+            <p>Your Token</p>
+            <div class="big-number" id="my-token">--</div>
+            <p id="turn-message">Please wait...</p>
+        </div>
+        <div class="status-box">
+            <p>Currently Serving</p>
+            <div class="big-number" style="color: white; font-size: 32px;" id="current-token">--</div>
+            <p id="people-ahead">--</p>
+        </div>
+    </div>
+
+    <script>
+        let myToken = localStorage.getItem('portfolio_queue_token');
+        let mySession = localStorage.getItem('portfolio_queue_session');
+
+        function toggleViews() {
+            document.getElementById('booking-view').style.display = myToken ? 'none' : 'block';
+            document.getElementById('status-view').style.display = myToken ? 'block' : 'none';
+        }
+
+        async function bookToken() {
+            const name = document.getElementById('patient-name').value;
+            if (!name) return alert("Please enter your name!");
+            
+            const res = await fetch('./api.php?action=book', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({name: name})
+            });
+            const data = await res.json();
+            
+            myToken = data.token;
+            mySession = data.session_id;
+            localStorage.setItem('portfolio_queue_token', myToken);
+            localStorage.setItem('portfolio_queue_session', mySession);
+            toggleViews();
+            pollStatus();
+        }
+
+        async function pollStatus() {
+            if (!myToken) return;
+            try {
+                const res = await fetch('./api.php?action=status');
+                const data = await res.json();
+                
+                // Auto-Reset Protection Check
+                if (data.session_id !== mySession) {
+                    localStorage.removeItem('portfolio_queue_token');
+                    localStorage.removeItem('portfolio_queue_session');
+                    myToken = null;
+                    mySession = null;
+                    alert("The queue was reset by the doctor. Please re-register.");
+                    toggleViews();
+                    return;
+                }
+
+                document.getElementById('my-token').innerText = "#" + myToken;
+                document.getElementById('current-token').innerText = "#" + data.current_token;
+                
+                let ahead = parseInt(myToken) - parseInt(data.current_token);
+                let statusBox = document.getElementById('my-status-box');
+                let turnMsg = document.getElementById('turn-message');
+
+                if (ahead > 0) {
+                    document.getElementById('people-ahead').innerText = ahead + " people ahead of you";
+                    statusBox.className = "status-box";
+                    turnMsg.innerText = "Please wait in the lobby.";
+                } else if (ahead === 0) {
+                    document.getElementById('people-ahead').innerText = "It is your turn!";
+                    statusBox.className = "status-box pulse";
+                    turnMsg.innerText = "Please proceed to the doctor's cabin.";
+                } else {
+                    document.getElementById('people-ahead').innerText = "Missed / Completed";
+                    statusBox.className = "status-box";
+                    turnMsg.innerText = "Your turn has passed.";
+                }
+            } catch (e) { console.error("Polling error"); }
+        }
+
+        toggleViews();
+        if(myToken) pollStatus();
+        setInterval(pollStatus, 2000); // Polls every 2s as per architecture
+    </script>
+<a style="display:block;padding:12px;color:inherit;text-align:center" href="doctor.html">Open doctor screen</a></body>
+</html>

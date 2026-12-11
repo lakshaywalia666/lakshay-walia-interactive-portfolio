@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <script src="/js/site-preferences.js?v=20261011-16"></script>
+    <script src="/js/site-preferences.js?v=20261117-2"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lakshay Walia | SRE On-Call 3:00 AM Disaster Recovery Arcade Game</title>
@@ -49,9 +49,9 @@
             display: none;
         }
         @keyframes flash { from { opacity: 1; } to { opacity: 0.5; } }
-        
+
         main { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 40px 20px; max-width: 1000px; margin: 0 auto; width: 100%; }
-        
+
         .hud {
             display: flex;
             justify-content: space-between;
@@ -68,7 +68,7 @@
         .metric-value { font-size: 1.5rem; font-weight: 800; font-family: var(--font-mono); }
         .value-red { color: var(--red-alarm); }
         .value-cyan { color: var(--cyan); }
-        
+
         .terminal {
             background: rgba(10, 15, 25, 0.9);
             border: 1px solid #333;
@@ -91,11 +91,11 @@
             font-size: 0.9rem;
         }
         .story { color: var(--green); margin-bottom: 30px; line-height: 1.6; font-size: 1.1rem; }
-        
+
         .scenario-container { display: none; }
         .scenario-container.active { display: block; animation: fadeIn 0.5s ease-in-out; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-        
+
         .options { display: flex; flex-direction: column; gap: 15px; margin-top: 30px; }
         .option-btn {
             background: rgba(0, 240, 255, 0.05);
@@ -110,28 +110,28 @@
             transition: all 0.3s;
         }
         .option-btn:hover { background: rgba(0, 240, 255, 0.2); transform: translateX(5px); box-shadow: -5px 0 0 var(--cyan); }
-        
+
         .message-log { margin-top: 20px; color: var(--red-alarm); font-weight: bold; min-height: 24px; }
-        
+
         .victory-screen, .game-over-screen { display: none; text-align: center; width: 100%; }
         .victory-screen h2 { color: var(--green); font-size: 2.5rem; margin-bottom: 20px; }
         .game-over-screen h2 { color: var(--red-alarm); font-size: 2.5rem; margin-bottom: 20px; }
-        
+
         .cert-form { margin-top: 40px; background: rgba(255,255,255,0.05); padding: 30px; border-radius: 8px; border: 1px dashed var(--green); }
         .cert-input { padding: 12px; width: 300px; font-family: var(--font-main); font-size: 1rem; background: #0a0f18; border: 1px solid #333; color: white; border-radius: 4px; margin-right: 10px; }
         .cert-btn { padding: 12px 24px; background: var(--green); color: black; font-weight: bold; font-family: var(--font-main); border: none; cursor: pointer; border-radius: 4px; font-size: 1rem; transition: 0.3s; }
         .cert-btn:hover { background: #2dfa4a; box-shadow: 0 0 15px var(--green); }
-        
+
         .certificate { display: none; margin-top: 40px; padding: 40px; border: 2px solid #ffd700; background: linear-gradient(135deg, rgba(20,20,30,1) 0%, rgba(40,40,20,1) 100%); border-radius: 10px; position: relative; overflow: hidden; }
         .certificate::before { content: ""; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255, 215, 0, 0.03) 10px, rgba(255, 215, 0, 0.03) 20px); pointer-events: none; }
         .cert-title { color: #ffd700; font-size: 2rem; margin-bottom: 10px; letter-spacing: 2px; }
         .cert-name { font-size: 2.5rem; color: white; margin: 20px 0; font-family: 'Times New Roman', serif; font-style: italic; }
         .cert-body { color: #ccc; line-height: 1.6; }
         .cert-signature { margin-top: 40px; text-align: right; color: var(--cyan); font-family: 'Times New Roman', serif; font-style: italic; font-size: 1.5rem; }
-        
+
         .start-btn { padding: 15px 40px; background: var(--cyan); color: black; font-size: 1.2rem; font-weight: bold; border: none; border-radius: 4px; cursor: pointer; margin-top: 20px; transition: 0.3s; font-family: var(--font-mono); }
         .start-btn:hover { background: white; box-shadow: 0 0 20px var(--cyan); }
-        
+
         #game-content { display: none; width: 100%; }
         #intro { text-align: center; margin-top: 50px; }
         #intro h1 { font-size: 3rem; margin-bottom: 20px; text-shadow: 0 0 10px var(--cyan); }
@@ -140,25 +140,26 @@
     <link rel="stylesheet" href="/css/glass-labs.css?v=20260730-4">
     <link rel="stylesheet" href="/css/site-unified.css?v=20260806-2">
   <link rel="stylesheet" href="/css/future.css?v=20261011-16">
-<link rel="stylesheet" href="/css/immersive.css?v=20261011-16">
-<link rel="stylesheet" href="/css/premium.css?v=20261011-16">
-<link rel="stylesheet" href="/css/pages.css?v=20261011-16"><script defer src="/js/page-navigation.js?v=20261011-16"></script><script defer src="/js/cursor.js?v=20261011-16"></script>
+
+
+<link rel="stylesheet" href="/css/pages.css?v=20261112-1"><script defer src="/js/page-navigation.js?v=20261117-2"></script>
+<link rel="stylesheet" href="/css/editorial.css?v=20261117-2">
 </head>
-<body><div class="site-entry" data-site-loader role="status" aria-label="Loading portfolio"><div class="entry-shell"><div class="entry-orbit"><img src="/logo.svg?v=20261011-16" alt="" width="58" height="58"></div><strong class="entry-name">Lakshay Walia</strong><span class="entry-caption">BUILDING WHAT’S NEXT.</span><div class="entry-line" aria-hidden="true"><i></i></div></div></div><noscript><style>.site-entry{display:none!important}</style></noscript><div class="page-aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<body>
     <div class="alert-banner" id="alertBanner">⚠️ SYSTEM CRITICAL: PROD CLUSTER OUTAGE DETECTED ⚠️</div>
-    
+
     <nav>
         <a href="../index.html">← Back to Portfolio</a>
         <div style="font-family: var(--font-mono); font-size: 0.9rem; color: #8892b0;">user@lakshaywalia.com:~#</div>
     </nav>
-    
+
     <main>
         <div id="intro">
             <h1>SRE On-Call Arcade</h1>
             <p>It is 3:00 AM on Sunday. You are the On-Call DevOps Engineer. An alert siren blares! The production K3s Kubernetes cluster serving 50,000 active users just threw a 502 Bad Gateway and CPU utilization spiked to 100%!</p>
             <button class="start-btn" onclick="startGame()">ACKNOWLEDGE ALERT & START</button>
         </div>
-        
+
         <div id="game-content">
             <div class="hud">
                 <div class="metric">
@@ -178,7 +179,7 @@
                     <div class="metric-value value-red" id="errorRate">84%</div>
                 </div>
             </div>
-            
+
             <div class="terminal">
                 <div class="scenario-container active" id="scenario1">
                     <div class="story">
@@ -191,7 +192,7 @@
                         <button class="option-btn" onclick="handleChoice(1, 'C')">&gt; Option C: `rm -rf /var/log/*`</button>
                     </div>
                 </div>
-                
+
                 <div class="scenario-container" id="scenario2">
                     <div class="story">
                         [3:01 AM] DIAGNOSIS COMPLETE.<br>
@@ -204,7 +205,7 @@
                         <button class="option-btn" onclick="handleChoice(2, 'C')">&gt; Option C: Email developers and go back to sleep</button>
                     </div>
                 </div>
-                
+
                 <div class="scenario-container" id="scenario3">
                     <div class="story">
                         [3:02 AM] CONTAINMENT SUCCESSFUL.<br>
@@ -216,21 +217,21 @@
                         <button class="option-btn" onclick="handleChoice(3, 'B')">&gt; Option B: `redis-cli -a $REDIS_PASS --scan --pattern "session:temp:*" | xargs redis-cli del`</button>
                     </div>
                 </div>
-                
+
                 <div class="message-log" id="messageLog"></div>
             </div>
         </div>
-        
+
         <div class="victory-screen" id="victoryScreen">
             <h2>🎉 INCIDENT RESOLVED!</h2>
             <p id="victoryText" style="font-size: 1.2rem; color: #8892b0; margin-bottom: 20px;"></p>
-            
+
             <div class="cert-form">
                 <h3 style="margin-bottom: 15px; color: white;">Claim Your Award</h3>
                 <input type="text" id="playerName" class="cert-input" aria-label="Name for the completion award" placeholder="Enter your name...">
                 <button class="cert-btn" onclick="generateCert()">Claim Certificate</button>
             </div>
-            
+
             <div class="certificate" id="certificate">
                 <div class="cert-title">CERTIFICATE OF EXCELLENCE</div>
                 <div class="cert-body">This certifies that</div>
@@ -240,7 +241,7 @@
                 <button class="cert-btn" style="margin-top: 30px; font-size: 0.9rem; padding: 8px 16px;" onclick="window.print()">Print / Save PDF</button>
             </div>
         </div>
-        
+
         <div class="game-over-screen" id="gameOverScreen">
             <h2>💥 SYSTEM CRASHED</h2>
             <p style="font-size: 1.2rem; color: #8892b0; margin-bottom: 30px;">SLA Violated. Users are furious. The company stock dropped 15%.</p>
@@ -253,13 +254,13 @@
         let timerInterval;
         let gameActive = false;
         let timeUsed = 0;
-        
+
         function startGame() {
             document.getElementById('intro').style.display = 'none';
             document.getElementById('game-content').style.display = 'block';
             document.getElementById('alertBanner').style.display = 'block';
             gameActive = true;
-            
+
             timerInterval = setInterval(() => {
                 timeLeft -= 0.01;
                 timeUsed += 0.01;
@@ -270,17 +271,17 @@
                 document.getElementById('timer').innerText = Math.max(0, timeLeft).toFixed(2) + 's';
             }, 10);
         }
-        
+
         function showMessage(msg, isError) {
             const log = document.getElementById('messageLog');
             log.style.color = isError ? 'var(--red-alarm)' : 'var(--cyan)';
             log.innerText = `> ${msg}`;
             setTimeout(() => { log.innerText = ''; }, 3000);
         }
-        
+
         function handleChoice(scenario, choice) {
             if (!gameActive) return;
-            
+
             if (scenario === 1) {
                 if (choice === 'B') {
                     document.getElementById('scenario1').classList.remove('active');
@@ -323,7 +324,7 @@
                 }
             }
         }
-        
+
         function gameOver(reason) {
             gameActive = false;
             clearInterval(timerInterval);
@@ -334,7 +335,7 @@
                 document.querySelector('#gameOverScreen p').innerText = reason;
             }
         }
-        
+
         function victory() {
             gameActive = false;
             clearInterval(timerInterval);
@@ -343,7 +344,7 @@
             document.getElementById('victoryScreen').style.display = 'block';
             document.getElementById('victoryText').innerText = `🎉 INCIDENT RESOLVED IN ${timeUsed.toFixed(2)} SECONDS! 99.99% SLA PRESERVED!`;
         }
-        
+
         function generateCert() {
             const name = document.getElementById('playerName').value.trim();
             if (!name) {
@@ -354,5 +355,5 @@
             document.getElementById('certificate').style.display = 'block';
         }
     </script>
-<div class="route-curtain" data-route-curtain role="status" aria-hidden="true"><img src="/logo.svg?v=20261011-16" alt="" width="40" height="40"><span>Opening page…</span></div><script defer src="/js/premium.js?v=20261011-16"></script></body>
+</body>
 </html>

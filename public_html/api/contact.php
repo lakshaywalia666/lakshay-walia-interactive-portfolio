@@ -147,7 +147,7 @@ $config = [
     'db_user' => getenv('LW_DB_USER') ?: '',
     'db_password' => getenv('LW_DB_PASSWORD') ?: '',
     'hash_salt' => getenv('LW_CONTACT_HASH_SALT') ?: '',
-    'to_email' => getenv('LW_CONTACT_TO') ?: 'hellolakshaywalia@gmail.com',
+    'to_email' => getenv('LW_CONTACT_TO') ?: 'lakshaywaliatech@gmail.com',
     'from_email' => getenv('LW_CONTACT_FROM') ?: 'website@lakshaywalia.com',
 ];
 
@@ -166,7 +166,7 @@ foreach (['db_host', 'db_name', 'db_user', 'db_password', 'hash_salt'] as $requi
         error_log('Contact form configuration is incomplete: ' . $requiredKey);
         respond(503, [
             'ok' => false,
-            'message' => 'The secure contact service is being configured. Please email hellolakshaywalia@gmail.com.',
+            'message' => 'The secure contact service is being configured. Please email lakshaywaliatech@gmail.com.',
         ]);
     }
 }
@@ -273,7 +273,7 @@ try {
     error_log('Contact form failure [' . $publicId . ']: ' . $exception->getMessage());
     respond(503, [
         'ok' => false,
-        'message' => 'The secure form is temporarily unavailable. Please email hellolakshaywalia@gmail.com.',
+        'message' => 'The secure form is temporarily unavailable. Please email lakshaywaliatech@gmail.com.',
     ]);
 }
 

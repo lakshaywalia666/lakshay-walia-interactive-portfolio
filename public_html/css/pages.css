@@ -1,18 +1,11 @@
 /* Clear page navigation and progressive desktop cursor enhancement. */
-.site-nav>a.nav-login { display:inline-flex;align-items:center;gap:7px;border:1px solid var(--glass-edge,var(--line))!important;border-radius:9px;background:var(--glass,var(--surface-soft));padding:9px 12px!important;color:var(--text)!important; }
-.site-nav>a.nav-login svg { width:13px;height:13px;flex-shrink:0; }
-.site-nav>a.nav-login:hover { border-color:var(--accent)!important; }
-.site-nav>a[aria-current="page"]:not(.nav-login) { color:var(--accent)!important; }
+.site-nav>a[aria-current="page"] { color:var(--accent)!important; }
 .site-header .site-nav { gap:6px; }
 .site-header .site-nav>a { padding-inline:9px; }
 .site-header .nav-shell { position:relative;z-index:1;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:18px; }
 .site-header .brand { order:0;flex-shrink:0; }
 .site-header .nav-wrap { order:1;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-end;gap:14px;width:auto!important;min-width:0; }
 .site-header .nav-actions { display:flex!important;align-items:center!important;gap:7px;flex-shrink:0; }
-.dashboard-link { display:inline-flex;justify-content:center;align-items:center;width:40px;height:40px;min-width:40px;border:1px solid var(--glass-edge,var(--line));border-radius:11px;background:var(--glass,var(--surface-soft));color:var(--text);text-decoration:none;transition:border-color .2s,background .2s,transform .2s; }
-.dashboard-link svg { width:17px;height:17px; }
-.dashboard-link:hover { border-color:var(--accent);background:var(--accent-soft);transform:translateY(-1px); }
-.dashboard-link:focus-visible { outline:2px solid var(--accent);outline-offset:4px; }
 .global-site-actions:empty { display:none!important; }
 .mobile-nav-tools { display:flex;align-items:center;gap:12px;padding:10px 8px 3px; }
 .header-atmosphere { position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none;z-index:0; }
@@ -59,7 +52,6 @@ body[data-motion="paused"] .header-light { animation:none;opacity:.2;transform:n
 @media(max-width:1050px) { .site-header .site-nav>a { padding-inline:7px; } }
 @media(min-width:961px) { .site-header .site-nav { display:flex!important;flex-direction:row!important;align-items:center!important;position:static!important;width:auto!important;height:auto!important;min-height:0!important;max-height:none!important;padding:0!important;overflow:visible!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;transform:none!important; } }
 @media(max-width:960px) {
-  .dashboard-link { width:44px;height:44px;min-width:44px; }
   .site-header .menu-toggle { display:grid!important; }
   .site-header,.site-header .nav-shell { overflow:visible!important; }
   .site-header .site-nav {
@@ -72,7 +64,6 @@ body[data-motion="paused"] .header-light { animation:none;opacity:.2;transform:n
   .site-header .site-nav.is-open { opacity:1!important;visibility:visible!important;pointer-events:auto!important; }
   .site-header .site-nav>a { min-height:44px;width:100%;padding:11px 14px!important;display:flex;align-items:center;flex-shrink:0; }
   .site-header .site-nav .global-site-actions { justify-content:flex-start; }
-  .site-nav>a.nav-login { justify-content:center;margin-top:8px;min-height:44px; }
   .page-intro { padding-top:44px; }
   .page-intro>p:not(.eyebrow) { font-size:15px; }
   .page-contact #contact { padding-top:25px; }
@@ -84,7 +75,7 @@ body[data-motion="paused"] .header-light { animation:none;opacity:.2;transform:n
 @media(hover:none),(pointer:coarse) { .cursor-preference,.cursor-tracker { display:none!important; } }
 @media(prefers-reduced-motion:reduce) { .cursor-tracker { display:none!important; } .header-light { animation:none;opacity:.15;transform:none; } }
 @media(forced-colors:active) { .cursor-tracker { display:none!important; } html[data-custom-cursor="on"] :is(body,a,button,summary,label,select) { cursor:auto!important; } }
-@media print { .cursor-tracker,.cursor-preference,.nav-login { display:none!important; } }
+@media print { .cursor-tracker,.cursor-preference { display:none!important; } }
 
 /* Compact home previews lead into the full pages. */
 .page-home .home-services-preview { padding-top:65px;padding-bottom:32px; }

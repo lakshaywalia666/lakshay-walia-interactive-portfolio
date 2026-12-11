@@ -1,0 +1,100 @@
+body.page-projects{--ink:#eaf1e9;--dim:#a8bbb5;--mint:#a7e9c8;background:#0d1719;color:var(--ink);font-family:Geist,"Segoe UI",sans-serif}
+.page-projects:before,.page-projects:after{display:none}
+.page-projects .portfolio-bar{background:#101a1c;border:0}
+.page-projects .portfolio-bar-inner{width:auto;margin-inline:clamp(16px,4vw,74px);min-height:55px;border-bottom:1px solid #aec9bd22}
+.rack-workspace{margin:0 auto;width:100%;background:#111d20}
+.room-intro{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:clamp(15px,2vh,26px) clamp(18px,4vw,74px);background:linear-gradient(105deg,#172628,#101a1c)}
+.room-intro h1{margin:0;font:500 clamp(32px,4.1vw,68px)/1.05 var(--display,Georgia,serif);letter-spacing:-.05em}
+.room-intro h1 em{color:#b7dec7;font-weight:400}
+.room-intro p{color:var(--dim);margin:7px 0 0;font-size:clamp(13px,1.05vw,16px)}
+.room-intro>a,.room-about summary{color:var(--mint);font-size:.86rem;text-underline-offset:4px;white-space:nowrap}
+.rack-exhibit{position:relative;isolation:isolate}
+.racks{display:grid;align-items:start;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:24px;padding:clamp(16px,4vw,64px)}
+.rack-cabinet{background:linear-gradient(90deg,#435051,#152122 4%,#0a1012 6%,#10191a 94%,#475453 98%,#182628);border:1px solid #74847e77;box-shadow:0 16px 28px #050c0f88,inset 0 1px #b8d3c355;border-radius:9px;padding:10px 16px 20px;scroll-margin-top:12px}
+.rack-cabinet>h2{color:#d3e8da;margin:0;padding:12px 4px;font:600 .82rem/1.3 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase}
+.rack-drawer{margin:4px 0}
+.rack-face{position:relative;display:grid;gap:4px;padding:12px 36px;color:#f2f4ec;background:repeating-linear-gradient(0deg,#ffffff04 0 1px,transparent 1px 3px),linear-gradient(125deg,#435456,#233335 75%);border:1px solid #617373;border-bottom-color:#0a1112;border-radius:4px;list-style:none;cursor:pointer}
+.rack-face::-webkit-details-marker{display:none}
+.rack-face:before,.rack-face:after{content:"";position:absolute;top:20%;bottom:20%;width:5px;left:11px;border-radius:4px;background:linear-gradient(90deg,#111c1e,#73807e,#111c1e);box-shadow:1px 1px 2px #0009}
+.rack-face:after{left:auto;right:11px}
+.rack-face strong{font-size:1.04rem;font-weight:600;line-height:1.15}
+.unit-type,.detail-kind,.tech{color:#b1deca;font:500 .7rem/1.4 ui-monospace,monospace;letter-spacing:.06em}
+.rack-face:focus-visible,.bank-nav :focus-visible,.project-sheet :focus-visible{outline:3px solid #f1c58b;outline-offset:2px}
+.rack-stage[hidden],[hidden]{display:none!important}
+.has-scene{height:calc(100svh - 223px);min-height:385px;max-height:1050px;overflow:hidden;background:#152124}
+.has-scene .rack-stage,.has-scene .racks,.rack-stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.rack-stage canvas{display:block;touch-action:pan-y}
+.has-scene .racks{padding:0;display:block;pointer-events:none}
+.has-scene .rack-cabinet,.has-scene .rack-drawer{display:contents}
+.has-scene .rack-cabinet>h2,.has-scene .rack-drawer>.drawer-interior{display:none}
+.has-scene .rack-face{position:absolute;left:0;top:0;margin:0;padding:0;border:0;background:none;box-shadow:none;pointer-events:auto;touch-action:pan-y;transform-origin:0 0;border-radius:3px}
+.has-scene .rack-face :is(strong,.unit-type){position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.has-scene .rack-face:before,.has-scene .rack-face:after{display:none}
+.has-scene .rack-face:focus-visible{outline-offset:-3px}
+.bank-nav{display:flex;align-items:center;justify-content:center;gap:clamp(7px,2.5vw,40px);padding:12px clamp(12px,3vw,45px);background:#101a1c;border-top:1px solid #65786f66}
+.bank-tabs{display:flex;gap:clamp(4px,1.2vw,22px);align-items:center;overflow:auto;scrollbar-width:thin}
+.bank-tabs a{white-space:nowrap;text-decoration:none;color:#a3b8ae;padding:10px 9px;border:1px solid transparent;border-radius:5px;font-size:clamp(13px,1.05vw,17px)}
+.bank-tabs a span{font:500 .68em ui-monospace,monospace;color:#93ac9f;margin-right:4px}
+.bank-tabs [aria-current=true]{color:#e6f4e6;background:#20352f;border-color:#799e8877}
+.bank-nav button,.project-sheet button{background:#192729;color:#e0eee3;border:1px solid #61766b;border-radius:50%;min-width:44px;height:44px;cursor:pointer;font:500 20px/1 system-ui}
+.bank-nav button:disabled{opacity:.38;cursor:default}
+.project-sheet{position:fixed;inset:0 0 0 auto;margin:0;padding:0;background:#142325;color:var(--ink);border:0;border-left:1px solid #5b746a;width:min(510px,100%);max-width:100%;height:100dvh;max-height:100dvh;overflow:auto;box-shadow:-10px 0 60px #0006}
+.project-sheet::backdrop{background:#0612156b}
+body:has(.project-sheet[open]){overflow:hidden}
+.project-sheet form{display:flex;justify-content:flex-end;position:sticky;top:0;z-index:2;margin:0;padding:16px;background:#142325f2}
+.project-sheet button{border-radius:99px;width:auto;padding-inline:16px;font-size:.88rem}
+.project-sheet button span{font-size:1.25em;margin-left:8px}
+.drawer-interior{padding:clamp(16px,2.5vw,38px);background:#142325;color:var(--ink)}
+.drawer-interior h2{margin:8px 0 16px;font:500 clamp(30px,4vw,52px)/1.05 var(--display,Georgia,serif);letter-spacing:-.04em}
+.drawer-interior p,.drawer-interior li{line-height:1.6;color:#c1d1c8}
+.drawer-interior .detail-kind,.drawer-interior .tech{color:var(--mint)}
+.detail-image{display:block;width:100%;height:auto;max-height:280px;object-fit:contain;background:#0a1518;border:1px solid #78948444;border-radius:8px;margin-top:22px}
+.drawer-links{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:20px 0}
+.drawer-links a{color:var(--mint)}
+.drawer-links a:first-child{background:#b5e3c3;color:#112620;border-radius:5px;padding:10px 16px;text-decoration:none;font-weight:600}
+.stack{display:flex;gap:7px;flex-wrap:wrap;list-style:none;padding:0}.stack li{border:1px solid #50665f;padding:2px 7px;border-radius:4px;font-size:.83rem}
+.room-about{min-width:0}.room-about summary{cursor:pointer}.room-about[open]{width:100%}
+@media(prefers-reduced-motion:no-preference){.project-sheet[open]{animation:sheet-in .23s ease-out}@keyframes sheet-in{from{opacity:.25;transform:translateX(36px)}to{opacity:1;transform:none}}}
+@media(max-width:700px){.room-intro{align-items:start;padding:13px 16px}.room-intro>a{font-size:.77rem;margin-top:7px}.room-intro p{max-width:32ch}.has-scene{height:calc(100svh - 226px);min-height:350px;max-height:650px}.bank-nav{gap:5px;padding:9px 8px}.bank-tabs{gap:1px;flex:1;scrollbar-width:none}.bank-tabs a{padding:10px 8px}.bank-nav button{min-width:40px;height:44px}.page-projects .portfolio-bar-inner{min-height:50px}.room-about{width:100%}}
+@media(max-height:520px) and (min-width:650px){.has-scene{min-height:320px}.room-intro{padding-block:6px}.room-intro h1{font-size:31px}.room-intro p{margin:2px 0}}
+
+.rack-workspace{padding-bottom:0}
+.rack-workspace:has(.has-scene){display:grid;flex:none;grid-template-columns:minmax(0,1fr);height:calc(100svh - 55px);min-height:520px;grid-template-rows:auto minmax(0,1fr) auto}
+.rack-workspace .has-scene{height:auto;min-height:0;max-height:none}
+@media(max-width:700px){.rack-workspace:has(.has-scene){height:calc(100svh - 50px);min-height:530px}}
+
+/* The flat cabinet view also has physical status lenses. */
+.rack-exhibit:not(.has-scene) .unit-type::after{
+  content:"";display:inline-block;vertical-align:middle;margin-left:12px;width:5px;height:5px;border-radius:50%;
+  background:#9df49e;box-shadow:0 0 5px #8ce99488,10px 0 #e7b265;
+}
+@media(prefers-reduced-motion:no-preference){
+  .rack-exhibit:not(.has-scene) .unit-type::after{animation:rack-activity 2.8s steps(1,end) infinite}
+  .rack-exhibit:not(.has-scene) .rack-drawer:nth-child(3n) .unit-type::after{animation-delay:-1.3s;animation-duration:3.3s}
+  .rack-exhibit:not(.has-scene) .rack-drawer:nth-child(3n+1) .unit-type::after{animation-delay:-.7s;animation-duration:2.3s}
+  @keyframes rack-activity{0%,29%,52%{box-shadow:0 0 5px #8ce99488,10px 0 #665438}18%,42%,64%{box-shadow:0 0 5px #8ce99488,10px 0 #efbf72}}
+}
+
+/* A cropped chassis sprite carries the same hardware into the static drawer view. */
+.rack-exhibit:not(.has-scene) .rack-face {
+  padding-bottom: 40px;
+  background: linear-gradient(110deg,#34464c,#1e3037 66%,#45555a);
+  box-shadow: inset 0 1px #a8b7b255, inset 0 -2px #0c171d;
+}
+.rack-exhibit:not(.has-scene) .rack-face::after {
+  inset: auto 17px 6px 31px;
+  width: auto;
+  height: 27px;
+  border-radius: 1px;
+  box-shadow: 0 1px #91a19a55;
+  background: #202b30 url("/images/journey/chassis.webp") center top / 100% 300% no-repeat;
+}
+.rack-exhibit:not(.has-scene) .rack-drawer:nth-of-type(3n+2) .rack-face::after { background-position: center; }
+.rack-exhibit:not(.has-scene) .rack-drawer:nth-of-type(3n) .rack-face::after { background-position: center bottom; }
+
+.rack-exhibit:not(.has-scene) .rack-face { padding-right:62px; }
+.rack-exhibit:not(.has-scene) .rack-face strong::after {
+  content:""; position:absolute; top:11px; right:18px; width:31px; height:31px;
+  background:#223137 url("/images/journey/cooling-fan.webp") center / cover;
+  box-shadow:0 1px 2px #060c0eaa; border-radius:2px;
+}

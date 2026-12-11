@@ -3,25 +3,25 @@
 
   const storageKey = "lw-theme";
   const legacyStorageKey = "lw-site-theme";
-  const systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)");
 
   const readStoredTheme = () => {
     try {
       const stored = window.localStorage.getItem(storageKey) || window.localStorage.getItem(legacyStorageKey);
       if (stored === "light" || stored === "dark") return stored;
     } catch {
-      // The default dark theme remains available without local storage.
+      // Theme persistence is optional.
     }
     return "dark";
   };
 
   let activeTheme = readStoredTheme();
   document.documentElement.dataset.theme = activeTheme;
+  document.documentElement.setAttribute("data-portfolio-preferences", "");
   document.documentElement.style.colorScheme = activeTheme;
 
   const updateThemeColor = (theme) => {
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", theme === "dark" ? "#090b0a" : "#f4f6f0");
+    if (meta) meta.setAttribute("content", theme === "dark" ? "#000000" : "#f4f4ef");
   };
 
   const updateToggle = (button, theme) => {
@@ -38,6 +38,9 @@
     document.documentElement.style.colorScheme = theme;
     updateThemeColor(theme);
     document.querySelectorAll("[data-theme-toggle]").forEach((button) => updateToggle(button, theme));
+    document.querySelectorAll("[data-theme-choice]").forEach((button) => {
+      button.setAttribute("aria-pressed", String(button.dataset.themeChoice === theme));
+    });
 
     if (persist) {
       try {
@@ -56,12 +59,11 @@
     button.setAttribute("data-theme-toggle", "");
     button.innerHTML = '<span class="global-action-icon" aria-hidden="true"></span>';
     updateToggle(button, activeTheme);
-    button.addEventListener("click", () => setTheme(activeTheme === "dark" ? "light" : "dark"));
     return button;
   };
 
   const addGlobalActions = () => {
-    if (document.querySelector("[data-global-site-actions]")) return;
+    if (document.querySelector("[data-theme-toggle], [data-theme-choice]")) return;
     const actions = document.createElement("div");
     actions.className = "global-site-actions";
     actions.setAttribute("data-global-site-actions", "");
@@ -96,45 +98,18 @@
     });
   };
 
-  const normalizePrimaryNavigation = () => {
-    const navigation = document.querySelector("[data-site-nav]");
-    if (!navigation) return;
-    const path = window.location.pathname;
-    const links = [
-      ["Projects", "/projects.html", /projects|case-studies|gallery/.test(path)],
-      ["Services", "/services/", /services|solutions|brief|process/.test(path)],
-      ["Writing", "/writing/", path.includes("/writing/")],
-      ["About", "/about/", path.includes("/about/") || path.endsWith("/resume.html")],
-      ["Contact", "/contact/", path.includes("/contact/")],
-      ["Login", "/admin/", false]
-    ];
-    navigation.replaceChildren();
-    links.forEach(([label, href, current]) => {
-      const link = document.createElement("a");
-      link.href = href;
-      link.textContent = label;
-      if (href === "/admin/") { link.className = "nav-login"; link.title = "Owner dashboard"; }
-      if (current) link.setAttribute("aria-current", "page");
-      navigation.append(link);
-    });
-  };
-
   const initialize = () => {
     normalizeHomeLinks();
-    normalizePrimaryNavigation();
     addGlobalActions();
+    document.querySelectorAll("[data-theme-toggle]").forEach((button) => {
+      button.addEventListener("click", () => setTheme(activeTheme === "dark" ? "light" : "dark"));
+    });
+    document.querySelectorAll("[data-theme-choice]").forEach((button) => {
+      button.addEventListener("click", () => setTheme(button.dataset.themeChoice));
+    });
     setTheme(activeTheme, false);
     document.documentElement.classList.add("site-preferences-ready");
   };
-
-  systemPrefersDark.addEventListener("change", (event) => {
-    try {
-      if (window.localStorage.getItem(storageKey)) return;
-    } catch {
-      // Preserve the default dark theme when storage is unavailable.
-    }
-    setTheme("dark", false);
-  });
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", initialize, { once: true });

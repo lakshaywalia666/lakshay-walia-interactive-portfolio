@@ -1,5 +1,9 @@
 # Apache configuration for lakshaywalia.com
 
+<IfModule mod_mime.c>
+  AddType application/manifest+json .webmanifest
+</IfModule>
+
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json application/xml image/svg+xml
 </IfModule>
@@ -33,6 +37,9 @@ Header always set Permissions-Policy "accelerometer=(self), gyroscope=(self), ca
   RewriteEngine On
   RewriteCond %{HTTPS} !=on
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+  RewriteRule ^(?:(?:admin|writing)(?:/|$)|api/(?:admin|owner-writing|writing(?:-image|-media|-store)?)\.php(?:/|$)) - [G,L,NC]
+  RewriteRule ^demos/calmspace-focus-studio(?:/index\.html)?/?$ /projects/calmspace/ [R=302,L,NC,QSD]
+  RewriteRule ^(?:(?:case-studies|gallery|demos|work|sample-code|tools|evidence|solutions|brief|resume)(?:/|$)|images/original-ui(?:/|$)|(?:projects|project-simulator|demo|lab|status)\.html(?:/|$)|(?:data/projects\.json|api/testimonials\.php)(?:/|$)) / [R=302,L,NC,QSD]
 </IfModule>
 
 ErrorDocument 404 /404.html
@@ -44,7 +51,6 @@ Options -Indexes
 
 <FilesMatch "\.(?:html|webmanifest)$|^manifest\.json$">
   Header always set Cache-Control "no-cache, must-revalidate"
-  Header always set Cache-Control "private, no-store, max-age=0" "expr=%{REQUEST_URI} =~ m#^/admin(?:/|$)#"
 </FilesMatch>
 
 <FilesMatch "(^\.|contact-config\.php$|\.(?:sql|ini|log|bak)$)">

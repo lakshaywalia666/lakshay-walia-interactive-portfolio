@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><title>ansible/171-ansible-create-users.yml</title><style>body{background:#101416;color:#e5e7eb;padding:30px;font:14px/1.7 monospace}pre{white-space:pre-wrap}</style><h1>ansible/171-ansible-create-users.yml</h1><pre>- hosts: all
+  become: true
+  vars:
+    devops_user: devops
+  tasks:
+    - user:
+        name: &quot;{{ devops_user }}&quot;
+        groups: sudo
+        append: true
+        shell: /bin/bash
+</pre>

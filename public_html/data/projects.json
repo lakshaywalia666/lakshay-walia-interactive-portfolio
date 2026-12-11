@@ -519,9 +519,9 @@
   },
   {
     "id": "gtsc-gemstone-suite",
-    "name": "GTSC Gemstone Suite",
+    "name": "Gem Lab Solutions",
     "description": "Gemstone report creation, verification and business website.",
-    "explanation": "GTSC connects gemstone report creation with a public report-verification interface. PHP reads certificate details from MySQL and returns the matching report to the visitor. It is designed to make report lookup straightforward and keep the displayed information tied to a stored record; the demo uses a fictional certificate.",
+    "explanation": "Gem Lab Solutions connects gemstone report creation with a public report-verification interface. PHP reads certificate details from MySQL and returns the matching report to the visitor. It is designed to make report lookup straightforward and keep the displayed information tied to a stored record; the demo uses a fictional certificate.",
     "category": "applications",
     "technologies": [
       "PHP",
@@ -551,7 +551,7 @@
           "src": "/images/original-ui/gtsc-gemstone-suite.png",
           "title": "Gemstone report lookup",
           "caption": "An active fictional report is retrieved from the original report register, showing its number, date, weight and species. The sample report has no gemstone photograph attached.",
-          "alt": "GTSC Gemstone Suite — Gemstone report lookup",
+          "alt": "Gem Lab Solutions — Gemstone report lookup",
           "width": 1265,
           "height": 712
         }

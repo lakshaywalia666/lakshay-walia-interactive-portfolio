@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><title>docker-compose/49-compose-nginx-reverse-proxy/docker-compose.yml</title><style>body{background:#101416;color:#e5e7eb;padding:30px;font:14px/1.7 monospace}pre{white-space:pre-wrap}</style><h1>docker-compose/49-compose-nginx-reverse-proxy/docker-compose.yml</h1><pre>services:
+  nginx:
+    image: nginx:alpine
+    ports: [&quot;80:80&quot;]
+    volumes: [&quot;./default.conf:/etc/nginx/conf.d/default.conf:ro&quot;]
+</pre>

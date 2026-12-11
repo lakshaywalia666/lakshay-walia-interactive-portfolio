@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><title>ansible/175-ansible-deploy-compose-app.yml</title><style>body{background:#101416;color:#e5e7eb;padding:30px;font:14px/1.7 monospace}pre{white-space:pre-wrap}</style><h1>ansible/175-ansible-deploy-compose-app.yml</h1><pre>- hosts: app
+  become: true
+  tasks:
+    - copy:
+        src: docker-compose.yml
+        dest: /opt/app/docker-compose.yml
+    - shell: docker compose up -d
+      args:
+        chdir: /opt/app
+</pre>

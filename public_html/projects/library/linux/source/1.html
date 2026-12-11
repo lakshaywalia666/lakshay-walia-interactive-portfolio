@@ -1,0 +1,273 @@
+<!doctype html><meta charset="utf-8"><title>README.md</title><style>body{background:#101416;color:#e5e7eb;padding:30px;font:14px/1.7 monospace}pre{white-space:pre-wrap}</style><h1>README.md</h1><pre># Secure Server Bootstrap
+A **production-grade automation script** to transform a fresh Linux machine into a complete:
+
+&lt;p align=&quot;center&quot;&gt;
+  &lt;img src=&quot;./image.png&quot; alt=&quot;DevOps Home Server Architecture&quot; width=&quot;950&quot;/&gt;
+&lt;/p&gt;
+
+* 🧪 DevOps Lab
+* ☁️ Cloud Sandbox
+* 🐳 Container Platform
+* ☸️ Kubernetes Cluster
+
+---
+
+## 📌 Overview
+
+This project provides a **one-command bootstrap script** that provisions a fully configured server with:
+
+* Automated system setup &amp; updates
+* Developer environments
+* Docker + Kubernetes stack
+* Web server with SSL support
+* Security hardening
+* Monitoring dashboards
+* Automated backups
+* Performance tuning
+* Enhanced CLI experience
+
+---
+
+## 🧠 Architecture Flow
+
+```mermaid id=&quot;w9qk2x&quot;
+graph TD
+
+A[Bootstrap Script] --&gt; B[System Setup]
+A --&gt; C[Dev Environment]
+A --&gt; D[Web Stack]
+A --&gt; E[Container Platform]
+A --&gt; F[Kubernetes]
+A --&gt; G[Monitoring]
+A --&gt; H[Security]
+A --&gt; I[Backups]
+A --&gt; J[Performance]
+A --&gt; K[User Experience]
+
+B --&gt; B1[Auto Updates]
+
+C --&gt; C1[Python]
+C --&gt; C2[Node.js]
+C --&gt; C3[Java]
+C --&gt; C4[Go]
+
+D --&gt; D1[Nginx]
+D --&gt; D2[Certbot SSL]
+
+E --&gt; E1[Docker Engine]
+E --&gt; E2[Portainer]
+E --&gt; E3[Watchtower]
+
+F --&gt; F1[k3s Cluster]
+
+G --&gt; G1[Netdata Dashboard]
+G --&gt; G2[CLI Monitoring Tools]
+
+H --&gt; H1[UFW Firewall]
+H --&gt; H2[Fail2Ban]
+H --&gt; H3[psad]
+
+I --&gt; I1[Daily Backup Cron]
+
+J --&gt; J1[Swap Memory]
+
+K --&gt; K1[Aliases]
+K --&gt; K2[Custom MOTD]
+
+```
+
+---
+
+## ⚙️ Features
+
+### 🔹 System Automation
+
+* Full system update &amp; upgrade
+* Automatic security updates (unattended-upgrades)
+
+### 🔹 Developer Environment
+
+* Python (pip, venv)
+* Node.js (v20) + npm + PM2 + Yarn
+* OpenJDK 17
+* Golang
+
+### 🔹 Web Stack
+
+* Nginx (ready for reverse proxy)
+* Certbot (Let’s Encrypt SSL support)
+
+### 🔹 Container Platform
+
+* Docker Engine (auto-start enabled)
+* Portainer (Docker GUI)
+* Watchtower (auto container updates every 5 minutes)
+
+### 🔹 Kubernetes
+
+* Lightweight cluster using **k3s**
+* kubectl configured for non-root usage
+
+### 🔹 Monitoring
+
+* Netdata (real-time web dashboard)
+* CLI tools: btop, htop, glances, ncdu
+
+### 🔹 Security
+
+* UFW firewall (default deny incoming)
+* Fail2Ban (brute-force protection)
+* psad (port scan detection)
+
+### 🔹 Performance
+
+* 4GB swap file
+* Optimized memory usage
+
+### 🔹 Backups
+
+* Daily automated backups at 2 AM
+* 7-day retention policy
+
+### 🔹 UX Enhancements
+
+* Shell aliases (docker, kubectl shortcuts)
+* Dynamic MOTD dashboard on login
+
+---
+
+## 🌐 Services &amp; Ports
+
+| Service        | Port  | Description          |
+| -------------- | ----- | -------------------- |
+| SSH            | 22    | Remote access        |
+| HTTP           | 80    | Web traffic          |
+| HTTPS          | 443   | Secure web traffic   |
+| Portainer      | 9443  | Docker management UI |
+| Portainer Edge | 8000  | Edge communication   |
+| Netdata        | 19999 | Monitoring dashboard |
+
+---
+
+## 🚀 Installation
+
+### 1. Clone Repository
+
+```bash id=&quot;r5w92k&quot;
+git clone https://github.com/yourusername/your-repo.git
+cd your-repo
+```
+
+### 2. Run Bootstrap Script
+
+```bash id=&quot;xw9p3z&quot;
+chmod +x bootstrap.sh
+sudo ./bootstrap.sh
+```
+
+### 3. Reboot System
+
+```bash id=&quot;k1m4sz&quot;
+sudo reboot
+```
+
+---
+
+## 🖥️ Access After Setup
+
+### 🌐 Web Interfaces
+
+* Portainer:
+  `https://&lt;server-ip&gt;:9443`
+
+* Netdata Dashboard:
+  `http://&lt;server-ip&gt;:19999`
+
+---
+
+### ☸️ Kubernetes
+
+```bash id=&quot;r9t2v1&quot;
+k get nodes
+```
+
+---
+
+### 🐳 Docker
+
+```bash id=&quot;j3s8qn&quot;
+docker ps
+```
+
+---
+
+### 📊 Monitoring
+
+```bash id=&quot;g8u1yx&quot;
+btop
+htop
+glances
+```
+
+---
+
+## 🔐 Security Notes
+
+* Firewall enabled by default
+* Fail2Ban actively protects SSH
+* Only required ports are exposed
+
+⚠️ Recommended:
+
+* Configure SSH key authentication
+* Disable password login
+* Disable root login after setup
+
+---
+
+## 💾 Backup System
+
+* Runs daily at **02:00 AM**
+* Location:
+
+```id=&quot;t8y6bz&quot;
+/opt/backups
+```
+
+* Automatically deletes backups older than 7 days
+
+---
+
+## 🧩 Use Cases
+
+* DevOps practice lab
+* Kubernetes learning environment
+* Self-hosted cloud services
+* Container experimentation
+* Homelab server
+
+---
+
+## 📈 Future Improvements
+
+* Reverse proxy automation (Traefik/Nginx configs)
+* CI/CD pipeline integration
+* Grafana + Prometheus stack
+* VPN (WireGuard) setup
+* Cloudflare tunnel integration
+
+---
+
+## 📜 License
+
+MIT License
+
+---
+
+## 👨‍💻 Author
+
+**Mr. Walia**
+DevOps &amp; Cloud Engineering Enthusiast 🚀
+
+---
+</pre>

@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8"><title>docker-compose/44-compose-wordpress-mysql/docker-compose.yml</title><style>body{background:#101416;color:#e5e7eb;padding:30px;font:14px/1.7 monospace}pre{white-space:pre-wrap}</style><h1>docker-compose/44-compose-wordpress-mysql/docker-compose.yml</h1><pre>services:
+  wordpress:
+    image: wordpress:latest
+    ports: [&quot;8080:80&quot;]
+    environment:
+      WORDPRESS_DB_HOST: mysql
+      WORDPRESS_DB_USER: wp
+      WORDPRESS_DB_PASSWORD: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD}
+      WORDPRESS_DB_NAME: wordpress
+    depends_on: [mysql]
+  mysql:
+    image: mysql:8
+    environment:
+      MYSQL_DATABASE: wordpress
+      MYSQL_USER: wp
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD}
+    volumes: [&quot;mysql_data:/var/lib/mysql&quot;]
+volumes:
+  mysql_data:
+</pre>

@@ -1,0 +1,539 @@
+<!doctype html><meta charset="utf-8"><title>MAIN_README.md</title><style>body{background:#101416;color:#e5e7eb;padding:30px;font:14px/1.7 monospace}pre{white-space:pre-wrap}</style><h1>MAIN_README.md</h1><pre>&lt;div align=&quot;center&quot;&gt;
+
+# ⚡ DevOps Automation Toolkit
+
+### 🚀 Learning scripts, templates, and automation labs for Linux, Docker, Kubernetes, CI/CD, GitOps, Monitoring, Security, Backup, Cloud, and Homelab Engineering.
+
+&lt;br/&gt;
+
+![DevOps](https://img.shields.io/badge/DevOps-Automation-blue?style=for-the-badge&amp;logo=githubactions)
+![Linux](https://img.shields.io/badge/Linux-Server%20Ops-black?style=for-the-badge&amp;logo=linux)
+![Docker](https://img.shields.io/badge/Docker-Containers-2496ED?style=for-the-badge&amp;logo=docker&amp;logoColor=white)
+![Kubernetes](https://img.shields.io/badge/Kubernetes-Orchestration-326CE5?style=for-the-badge&amp;logo=kubernetes&amp;logoColor=white)
+![Terraform](https://img.shields.io/badge/Terraform-IaC-844FBA?style=for-the-badge&amp;logo=terraform&amp;logoColor=white)
+![Ansible](https://img.shields.io/badge/Ansible-Automation-EE0000?style=for-the-badge&amp;logo=ansible&amp;logoColor=white)
+
+&lt;br/&gt;
+
+&gt; **From fresh Linux server → secured system → containers → Kubernetes → GitOps → monitoring → backups → disaster recovery.**
+
+&lt;/div&gt;
+
+---
+
+## 🧠 What is this repository?
+
+`devops-linux-toolbox` is a complete hands-on DevOps engineering repository containing scripts and templates for real-world infrastructure work.
+
+It is designed for:
+
+| Area | Purpose |
+|---|---|
+| 🐧 Linux | Server health, users, logs, firewall, services |
+| 🐳 Docker | Install, cleanup, backup, restore, health checks |
+| ☸️ Kubernetes | Deployments, rollback, debugging, secrets, PVC backup |
+| ⛵ Helm | Install, upgrade, backup, and manage platform charts |
+| 🚀 Argo CD | GitOps setup, sync, export, disaster recovery |
+| 📊 Monitoring | Prometheus, Grafana, node-exporter, status pages |
+| 🔐 Security | Linux hardening, SSH audit, Docker/K8s security checks |
+| 💾 Backup | Full server, DB, Docker volume, S3/rclone backup |
+| ☁️ Cloud | AWS CLI, EC2, S3, ECR, free-tier cost guard |
+| 🧱 Terraform | AWS, Docker, Kubernetes, GitHub infrastructure templates |
+| 🤖 Ansible | Linux automation, Docker, Nginx, PostgreSQL, K3s |
+| 🏠 Homelab | K3s, Argo CD, Grafana, Prometheus, Jenkins automation |
+| 🧪 Labs | Troubleshooting and interview practice projects |
+
+---
+
+## 🏗️ Repository Architecture
+
+```mermaid
+flowchart TD
+    A[&quot;⚡ DevOps Automation Toolkit&quot;] --&gt; B[&quot;🐧 Linux Scripts&quot;]
+    A --&gt; C[&quot;🐳 Docker Automation&quot;]
+    A --&gt; D[&quot;☸️ Kubernetes Ops&quot;]
+    A --&gt; E[&quot;🚀 CI/CD Workflows&quot;]
+    A --&gt; F[&quot;📊 Monitoring Stack&quot;]
+    A --&gt; G[&quot;🔐 Security Toolkit&quot;]
+    A --&gt; H[&quot;💾 Backup &amp; DR&quot;]
+    A --&gt; I[&quot;☁️ Cloud Scripts&quot;]
+    A --&gt; J[&quot;🧱 Terraform Labs&quot;]
+    A --&gt; K[&quot;🤖 Ansible Playbooks&quot;]
+    A --&gt; L[&quot;🏠 Homelab GitOps&quot;]
+
+    D --&gt; D1[&quot;Debug Pods&quot;]
+    D --&gt; D2[&quot;Rollback Apps&quot;]
+    D --&gt; D3[&quot;Backup PVCs&quot;]
+    D --&gt; D4[&quot;Manage Secrets&quot;]
+
+    E --&gt; E1[&quot;GitHub Actions&quot;]
+    E --&gt; E2[&quot;Docker Build Push&quot;]
+    E --&gt; E3[&quot;Deploy to VPS&quot;]
+    E --&gt; E4[&quot;Deploy to K8s&quot;]
+
+    L --&gt; L1[&quot;K3s&quot;]
+    L --&gt; L2[&quot;Argo CD&quot;]
+    L --&gt; L3[&quot;Grafana&quot;]
+    L --&gt; L4[&quot;Prometheus&quot;]
+    L --&gt; L5[&quot;Jenkins&quot;]
+```
+
+---
+
+## 📦 Folder Structure
+
+```text
+devops-linux-toolbox/
+├── scripts/
+│   ├── linux/              # Linux admin scripts
+│   ├── sysadmin/           # Daily server operations
+│   ├── docker/             # Docker install, cleanup, backup
+│   ├── kubernetes/         # K8s deployment/debug/backup tools
+│   ├── helm/               # Helm install/upgrade helpers
+│   ├── argocd/             # GitOps automation
+│   ├── monitoring/         # Prometheus/Grafana utilities
+│   ├── logging/            # Log scanners and analyzers
+│   ├── database/           # PostgreSQL/MySQL/Redis scripts
+│   ├── security/           # Hardening and audit tools
+│   ├── backup/             # Backup and restore automation
+│   ├── cloud/              # AWS helper scripts
+│   ├── terraform/          # Terraform wrapper scripts
+│   ├── homelab/            # Homelab platform automation
+│   └── pro/                # Advanced deployment utilities
+├── docker-compose/         # Production-style Compose templates
+├── github-actions/         # Reusable CI/CD workflows
+├── .github/workflows/      # Ready GitHub Actions workflows
+├── terraform/              # IaC labs and examples
+├── ansible/                # Server automation playbooks
+├── k8s/                    # Kubernetes sample manifests
+├── homelab-gitops-platform/# K3s + Argo CD + monitoring + Jenkins
+├── ultra-pro-projects/     # Advanced portfolio project ideas
+├── MANIFEST.md             # Full script list
+├── setup.sh                # Make scripts executable
+└── README.md
+```
+
+---
+
+## 🚀 Quick Start
+
+```bash
+git clone https://github.com/YOUR_USERNAME/devops-linux-toolbox.git
+cd devops-linux-toolbox
+chmod +x setup.sh
+./setup.sh
+```
+
+Run your first Linux health script:
+
+```bash
+./scripts/linux/01-system-info.sh
+```
+
+Run a dry-run safe script:
+
+```bash
+./scripts/docker/32-docker-cleanup.sh --dry-run
+```
+
+---
+
+## 🧭 DevOps Workflow
+
+```mermaid
+sequenceDiagram
+    participant Dev as 👨‍💻 Developer
+    participant Git as 🧬 GitHub
+    participant CI as ⚙️ GitHub Actions
+    participant Docker as 🐳 Docker Registry
+    participant K8s as ☸️ Kubernetes
+    participant Argo as 🚀 Argo CD
+    participant Mon as 📊 Monitoring
+
+    Dev-&gt;&gt;Git: Push code/scripts
+    Git-&gt;&gt;CI: Trigger workflow
+    CI-&gt;&gt;CI: Lint + test + scan
+    CI-&gt;&gt;Docker: Build and push image
+    Git-&gt;&gt;Argo: Update manifests
+    Argo-&gt;&gt;K8s: Sync desired state
+    K8s-&gt;&gt;Mon: Export metrics/logs
+    Mon-&gt;&gt;Dev: Alert if failure
+```
+
+---
+
+## 🧰 Script Categories
+
+### 🐧 Linux Essentials
+
+| Script | Description |
+|---|---|
+| `01-system-info.sh` | Full system information |
+| `02-disk-usage-alert.sh` | Disk usage alert |
+| `03-memory-check.sh` | Memory usage report |
+| `04-cpu-top-processes.sh` | Top CPU processes |
+| `05-service-status.sh` | Check systemd services |
+| `10-basic-firewall-setup.sh` | UFW firewall baseline |
+| `11-update-linux-server.sh` | Update and clean server |
+
+---
+
+### 🐳 Docker Operations
+
+```mermaid
+flowchart LR
+    A[&quot;Install Docker&quot;] --&gt; B[&quot;Run Containers&quot;]
+    B --&gt; C[&quot;Monitor Health&quot;]
+    C --&gt; D[&quot;Backup Volumes&quot;]
+    D --&gt; E[&quot;Cleanup Images&quot;]
+    E --&gt; F[&quot;Redeploy Stack&quot;]
+```
+
+| Script | Description |
+|---|---|
+| `31-docker-install-ubuntu.sh` | Install Docker on Ubuntu |
+| `32-docker-cleanup.sh` | Clean unused Docker resources |
+| `33-docker-container-health.sh` | Show unhealthy containers |
+| `36-docker-backup-volumes.sh` | Backup Docker volumes |
+| `38-docker-compose-updated-redeploy.sh` | Pull and redeploy Compose stack |
+
+---
+
+### ☸️ Kubernetes Operations
+
+| Script | Description |
+|---|---|
+| `73-kubectl-context-switcher.sh` | Switch K8s context |
+| `75-k8s-app-deploy.sh` | Deploy manifests |
+| `76-k8s-rollout-status.sh` | Check rollout status |
+| `77-k8s-rollback-deployment.sh` | Roll back deployment |
+| `78-k8s-pod-debug.sh` | Debug pods |
+| `79-k8s-node-health.sh` | Node health report |
+| `82-k8s-secret-create-env.sh` | Create secret from `.env` |
+| `87-k8s-backup-manifests.sh` | Export manifests |
+
+---
+
+## 🏠 Homelab Platform
+
+This repo includes a homelab automation skeleton for:
+
+```mermaid
+flowchart TD
+    A[&quot;Fresh Ubuntu Server&quot;] --&gt; B[&quot;Install Dependencies&quot;]
+    B --&gt; C[&quot;Install K3s&quot;]
+    C --&gt; D[&quot;Install Argo CD&quot;]
+    D --&gt; E[&quot;Install Monitoring&quot;]
+    E --&gt; F[&quot;Install Jenkins&quot;]
+    F --&gt; G[&quot;Deploy Demo App&quot;]
+    G --&gt; H[&quot;Health Check&quot;]
+    H --&gt; I[&quot;Backup Platform&quot;]
+```
+
+### Default Homelab Stack
+
+| Tool | Purpose |
+|---|---|
+| K3s | Lightweight Kubernetes |
+| Argo CD | GitOps deployment |
+| Prometheus | Metrics collection |
+| Grafana | Dashboards |
+| Jenkins | CI/CD server |
+| PostgreSQL | App database |
+| Docker | Container runtime/dev tool |
+
+---
+
+## 📊 Monitoring Architecture
+
+```mermaid
+flowchart TD
+    A[&quot;Linux Server&quot;] --&gt; B[&quot;node-exporter&quot;]
+    C[&quot;Docker Containers&quot;] --&gt; D[&quot;cAdvisor / Docker Stats&quot;]
+    E[&quot;Kubernetes Cluster&quot;] --&gt; F[&quot;kube-state-metrics&quot;]
+    B --&gt; G[&quot;Prometheus&quot;]
+    D --&gt; G
+    F --&gt; G
+    G --&gt; H[&quot;Grafana Dashboards&quot;]
+    G --&gt; I[&quot;Alertmanager&quot;]
+    I --&gt; J[&quot;Email / Slack / Webhook&quot;]
+```
+
+---
+
+## 🔐 Security Model
+
+```mermaid
+mindmap
+  root((Security Toolkit))
+    Linux Hardening
+      UFW Firewall
+      Fail2ban
+      SSH Hardening
+      Auto Updates
+    Auditing
+      Open Ports
+      Sudo Users
+      SUID Files
+      World Writable Files
+    Docker Security
+      Privileged Containers
+      Root Containers
+      Docker Socket Mounts
+    Kubernetes Security
+      Privileged Pods
+      hostPath Volumes
+      Root Containers
+      Secrets Audit
+    Repository Security
+      Secret Scanner
+      Pre-commit Checks
+      GitHub Actions Scan
+```
+
+---
+
+## 💾 Backup &amp; Disaster Recovery
+
+```mermaid
+stateDiagram-v2
+    [*] --&gt; DetectData
+    DetectData --&gt; BackupConfigs
+    BackupConfigs --&gt; BackupDatabases
+    BackupDatabases --&gt; BackupDockerVolumes
+    BackupDockerVolumes --&gt; BackupKubernetes
+    BackupKubernetes --&gt; EncryptArchive
+    EncryptArchive --&gt; UploadRemote
+    UploadRemote --&gt; VerifyBackup
+    VerifyBackup --&gt; [*]
+```
+
+| Backup Type | Included |
+|---|---|
+| Linux configs | `/etc`, systemd units, app configs |
+| Docker | Volumes, Compose files |
+| PostgreSQL | SQL dumps |
+| Kubernetes | YAML exports, secrets, PVC data |
+| Remote | S3/rclone-ready scripts |
+| Restore | Server and homelab restore templates |
+
+---
+
+## 🚀 CI/CD Pipeline
+
+```mermaid
+flowchart LR
+    A[&quot;Code Push&quot;] --&gt; B[&quot;Lint&quot;]
+    B --&gt; C[&quot;Test&quot;]
+    C --&gt; D[&quot;Secret Scan&quot;]
+    D --&gt; E[&quot;Build Docker Image&quot;]
+    E --&gt; F[&quot;Push Registry&quot;]
+    F --&gt; G[&quot;Deploy&quot;]
+    G --&gt; H[&quot;Health Check&quot;]
+    H --&gt; I{&quot;Healthy?&quot;}
+    I -- Yes --&gt; J[&quot;✅ Release Complete&quot;]
+    I -- No --&gt; K[&quot;↩️ Auto Rollback&quot;]
+```
+
+---
+
+## 🧱 Terraform Labs
+
+| Lab | Description |
+|---|---|
+| `161-terraform-aws-ec2` | EC2 instance with security group |
+| `162-terraform-aws-s3-backup` | S3 backup bucket |
+| `163-terraform-vpc-basic` | VPC and subnet |
+| `164-terraform-docker-local` | Local Docker with Terraform |
+| `165-terraform-k8s-namespace` | Kubernetes namespace |
+| `166-terraform-github-repo` | GitHub repository automation |
+| `167-terraform-modules` | Reusable module area |
+
+---
+
+## 🤖 Ansible Playbooks
+
+| Playbook | Purpose |
+|---|---|
+| `169-ansible-install-docker.yml` | Install Docker |
+| `170-ansible-install-nginx.yml` | Install Nginx |
+| `171-ansible-create-users.yml` | Create users |
+| `172-ansible-linux-hardening.yml` | Harden Linux |
+| `173-ansible-postgres-setup.yml` | Install PostgreSQL |
+| `176-ansible-k3s-install.yml` | Install K3s |
+| `177-ansible-homelab-bootstrap.yml` | Bootstrap homelab |
+
+---
+
+## 🧪 Ultra Pro Portfolio Projects
+
+```mermaid
+quadrantChart
+    title DevOps Project Difficulty vs Portfolio Impact
+    x-axis Low Difficulty --&gt; High Difficulty
+    y-axis Low Impact --&gt; High Impact
+    quadrant-1 &quot;Elite Portfolio&quot;
+    quadrant-2 &quot;Quick Wins&quot;
+    quadrant-3 &quot;Practice&quot;
+    quadrant-4 &quot;Hard But Hidden&quot;
+    &quot;Linux Toolbox&quot;: [0.35, 0.70]
+    &quot;Docker Compose Templates&quot;: [0.40, 0.65]
+    &quot;Monitoring Stack&quot;: [0.55, 0.80]
+    &quot;Secure Linux Baseline&quot;: [0.65, 0.85]
+    &quot;GitOps Homelab Platform&quot;: [0.82, 0.95]
+    &quot;K8s Disaster Recovery Kit&quot;: [0.88, 0.92]
+    &quot;DevOps Command Center&quot;: [0.90, 0.96]
+```
+
+| Project | Why it is valuable |
+|---|---|
+| `self-healing-server-agent` | Shows automation and troubleshooting |
+| `gitops-homelab-platform` | Shows real platform engineering |
+| `devops-command-center` | Shows dashboard + backend + ops skills |
+| `k8s-disaster-recovery-kit` | Shows serious Kubernetes knowledge |
+| `cloud-cost-guardian` | Shows AWS cost-control awareness |
+| `secure-linux-baseline` | Shows security mindset |
+| `ci-cd-template-factory` | Shows reusable pipeline design |
+| `observability-stack-template` | Shows monitoring/logging experience |
+| `production-readiness-checker` | Shows real production thinking |
+| `troubleshooting-labs` | Shows teaching/interview readiness |
+
+---
+
+## 🧑‍💻 Recommended Usage Path
+
+```mermaid
+journey
+    title DevOps Learning Path
+    section Linux
+      System info scripts: 5: Beginner
+      Logs and services: 5: Beginner
+      Firewall and users: 4: Beginner
+    section Docker
+      Install Docker: 5: Intermediate
+      Compose stacks: 5: Intermediate
+      Volume backups: 4: Intermediate
+    section Kubernetes
+      Deploy apps: 4: Advanced
+      Debug pods: 5: Advanced
+      Rollback deployments: 5: Advanced
+    section GitOps
+      Install Argo CD: 4: Pro
+      Sync apps from Git: 5: Pro
+      Disaster recovery: 5: Pro
+    section Platform
+      Monitoring: 5: Ultra Pro
+      Security hardening: 5: Ultra Pro
+      Full homelab rebuild: 5: Ultra Pro
+```
+
+---
+
+## 🛡️ Safety Rules
+
+Before running any script:
+
+```bash
+./script-name.sh --help
+./script-name.sh --dry-run
+```
+
+Recommended rules:
+
+- ✅ Read the script before running it.
+- ✅ Use `--dry-run` where available.
+- ✅ Never commit `.env` files.
+- ✅ Never commit real cloud keys.
+- ✅ Test on a local VM before production.
+- ✅ Backup before destructive operations.
+- ✅ Use least privilege access.
+
+---
+
+## 📌 Example Commands
+
+### Make all scripts executable
+
+```bash
+chmod +x setup.sh
+./setup.sh
+```
+
+### Check Linux server health
+
+```bash
+./scripts/linux/01-system-info.sh
+./scripts/linux/02-disk-usage-alert.sh
+./scripts/linux/03-memory-check.sh
+```
+
+### Check Docker health
+
+```bash
+./scripts/docker/33-docker-container-health.sh
+```
+
+### Debug Kubernetes pod
+
+```bash
+./scripts/kubernetes/78-k8s-pod-debug.sh default my-pod-name
+```
+
+### Backup PostgreSQL
+
+```bash
+DB_NAME=mydb DB_USER=postgres ./scripts/database/125-postgres-backup.sh
+```
+
+---
+
+## 🌟 Portfolio Message
+
+This repository proves that I can:
+
+```mermaid
+flowchart TD
+    A[&quot;Take a fresh Linux server&quot;] --&gt; B[&quot;Secure it&quot;]
+    B --&gt; C[&quot;Install Docker&quot;]
+    C --&gt; D[&quot;Deploy apps&quot;]
+    D --&gt; E[&quot;Move to Kubernetes&quot;]
+    E --&gt; F[&quot;Automate with CI/CD&quot;]
+    F --&gt; G[&quot;Manage with GitOps&quot;]
+    G --&gt; H[&quot;Monitor with Grafana&quot;]
+    H --&gt; I[&quot;Backup and restore&quot;]
+    I --&gt; J[&quot;Run like production&quot;]
+```
+
+&gt; **Goal:** become the kind of DevOps engineer who can build, deploy, monitor, secure, and recover real systems.
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome.
+
+Good contributions:
+
+- Add safer error handling
+- Add `--dry-run` support
+- Improve README examples
+- Add tests
+- Add real-world troubleshooting labs
+- Add production-ready Docker/Kubernetes templates
+
+---
+
+## 📜 License
+
+MIT License.
+
+---
+
+&lt;div align=&quot;center&quot;&gt;
+
+## ⭐ Star this repo if it helps you learn DevOps
+
+### Built with ❤️ for Linux, DevOps, Kubernetes, GitOps, and Homelab Engineering.
+
+&lt;/div&gt;
+</pre>

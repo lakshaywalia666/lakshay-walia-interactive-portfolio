@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <script src="/js/site-preferences.js?v=20261011-16"></script>
+    <script src="/js/site-preferences.js?v=20261117-2"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kobo Command Center</title>
@@ -196,7 +196,7 @@
             box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
             transform: translateY(-2px);
         }
-        
+
         .topo-node.selected {
             border-color: var(--violet);
             box-shadow: 0 0 20px rgba(167, 139, 250, 0.3);
@@ -215,7 +215,7 @@
             background: #eab308;
             box-shadow: 0 0 8px #eab308;
         }
-        
+
         .status-dot.red {
             background: #ef4444;
             box-shadow: 0 0 8px #ef4444;
@@ -263,7 +263,7 @@
         .panel-detail {
             font-size: 0.9rem;
         }
-        
+
         .panel-detail-row {
             display: flex;
             justify-content: space-between;
@@ -271,7 +271,7 @@
             padding-bottom: 0.75rem;
             border-bottom: 1px dashed var(--border);
         }
-        
+
         .panel-label { color: var(--text-muted); }
 
         /* --- Tab 2: Terminal --- */
@@ -282,13 +282,13 @@
             max-width: 900px;
             margin: 0 auto;
         }
-        
+
         .terminal-controls {
             display: flex;
             justify-content: flex-end;
             margin-bottom: 1rem;
         }
-        
+
         .btn {
             background: var(--surface);
             border: 1px solid var(--border);
@@ -300,7 +300,7 @@
             font-size: 0.85rem;
             transition: all 0.2s;
         }
-        
+
         .btn:hover {
             border-color: var(--cyan);
             color: var(--cyan);
@@ -323,7 +323,7 @@
             margin-bottom: 0.3rem;
             white-space: pre-wrap;
         }
-        
+
         .term-cyan { color: var(--cyan); }
         .term-green { color: var(--emerald); }
         .term-yellow { color: #eab308; }
@@ -357,7 +357,7 @@
             padding: 1.5rem;
             transition: transform 0.2s, box-shadow 0.2s;
         }
-        
+
         .dash-card:hover {
             transform: translateY(-4px);
             box-shadow: 0 10px 20px rgba(0,0,0,0.2);
@@ -370,7 +370,7 @@
             align-items: center;
             margin-bottom: 1.25rem;
         }
-        
+
         .card-title {
             font-size: 1rem;
             font-weight: 600;
@@ -405,7 +405,7 @@
             width: 0%;
             transition: width 0.5s ease;
         }
-        
+
         .card-footer {
             display: flex;
             justify-content: space-between;
@@ -426,18 +426,18 @@
             padding: 2.5rem;
             box-shadow: 0 20px 40px rgba(0,0,0,0.3);
         }
-        
+
         .form-group {
             margin-bottom: 1.5rem;
         }
-        
+
         .form-group label {
             display: block;
             margin-bottom: 0.5rem;
             font-weight: 500;
             color: var(--text-main);
         }
-        
+
         .form-control {
             width: 100%;
             background: #04060a;
@@ -448,20 +448,20 @@
             font-family: inherit;
             transition: border-color 0.2s;
         }
-        
+
         .form-control:focus {
             outline: none;
             border-color: var(--cyan);
             box-shadow: 0 0 0 2px rgba(0, 240, 255, 0.1);
         }
-        
+
         .toggle-group {
             display: flex;
             align-items: center;
             gap: 1rem;
             margin-bottom: 2rem;
         }
-        
+
         .btn-primary {
             background: linear-gradient(135deg, var(--cyan), #3b82f6);
             color: #000;
@@ -473,15 +473,15 @@
             width: 100%;
             transition: opacity 0.2s, transform 0.1s;
         }
-        
+
         .btn-primary:hover { opacity: 0.9; }
         .btn-primary:active { transform: scale(0.98); }
-        
+
         .env-output-wrapper {
             margin-top: 2rem;
             display: none;
         }
-        
+
         .env-output {
             background: #000;
             padding: 1.5rem;
@@ -494,7 +494,7 @@
             overflow-y: auto;
             position: relative;
         }
-        
+
         .action-buttons {
             display: flex;
             gap: 1rem;
@@ -637,11 +637,12 @@
     <link rel="stylesheet" href="/css/glass-labs.css?v=20260730-4">
     <link rel="stylesheet" href="/css/site-unified.css?v=20260806-2">
   <link rel="stylesheet" href="/css/future.css?v=20261011-16">
-<link rel="stylesheet" href="/css/immersive.css?v=20261011-16">
-<link rel="stylesheet" href="/css/premium.css?v=20261011-16">
-<link rel="stylesheet" href="/css/pages.css?v=20261011-16"><script defer src="/js/page-navigation.js?v=20261011-16"></script><script defer src="/js/cursor.js?v=20261011-16"></script>
+
+
+<link rel="stylesheet" href="/css/pages.css?v=20261112-1"><script defer src="/js/page-navigation.js?v=20261117-2"></script>
+<link rel="stylesheet" href="/css/editorial.css?v=20261117-2">
 </head>
-<body><div class="site-entry" data-site-loader role="status" aria-label="Loading portfolio"><div class="entry-shell"><div class="entry-orbit"><img src="/logo.svg?v=20261011-16" alt="" width="58" height="58"></div><strong class="entry-name">Lakshay Walia</strong><span class="entry-caption">BUILDING WHAT’S NEXT.</span><div class="entry-line" aria-hidden="true"><i></i></div></div></div><noscript><style>.site-entry{display:none!important}</style></noscript><div class="page-aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<body>
 
     <nav>
         <div class="nav-left">
@@ -698,29 +699,29 @@
         <div id="envgen" class="tab-content">
             <div class="env-container">
                 <h2 style="margin-bottom: 2rem; color: var(--cyan);">Generate Configuration</h2>
-                
+
                 <div class="form-group">
                     <label for="env-project">Project Name</label>
                     <input type="text" id="env-project" class="form-control" value="kobo-prod">
                 </div>
-                
+
                 <div class="form-group">
                     <label for="env-domain">Domain Name</label>
                     <input type="text" id="env-domain" class="form-control" value="kobo.example.com">
                 </div>
-                
+
                 <div class="form-group">
                     <label for="env-db">Database Name</label>
                     <input type="text" id="env-db" class="form-control" value="kobotoolbox">
                 </div>
-                
+
                 <div class="toggle-group">
                     <input type="checkbox" id="env-random" checked>
                     <label for="env-random" style="margin:0; font-weight:normal;">Generate secure random passwords</label>
                 </div>
-                
+
                 <button class="btn-primary" id="btn-generate">Generate .env File</button>
-                
+
                 <div class="env-output-wrapper" id="env-wrapper">
                     <div class="env-output" id="env-output"></div>
                     <div class="action-buttons">
@@ -765,7 +766,7 @@
             btn.addEventListener('click', () => {
                 document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
                 document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-                
+
                 btn.classList.add('active');
                 const targetId = btn.getAttribute('data-target');
                 document.getElementById(targetId).classList.add('active');
@@ -778,7 +779,7 @@
         function renderTopology() {
             const canvas = document.getElementById('topo-canvas');
             const svg = document.getElementById('topo-svg');
-            
+
             // Clear existing nodes (except SVG)
             const existingNodes = canvas.querySelectorAll('.topo-node');
             existingNodes.forEach(n => n.remove());
@@ -795,7 +796,7 @@
                 const node = document.createElement('div');
                 node.className = 'topo-node';
                 node.id = `node-${svc.id}`;
-                
+
                 node.innerHTML = `
                     <div class="status-dot"></div>
                     <div class="node-info">
@@ -806,10 +807,10 @@
 
                 const x = 20 + svc.col * colWidth;
                 const y = startY + svc.row * rowHeight;
-                
+
                 node.style.left = `${x}px`;
                 node.style.top = `${y}px`;
-                
+
                 canvas.appendChild(node);
                 nodesMap[svc.id] = { x: x + 110, y: y + 25, el: node, data: svc };
 
@@ -840,7 +841,7 @@
         function showNodeDetails(svc) {
             const title = document.getElementById('panel-title');
             const detail = document.getElementById('panel-detail');
-            
+
             title.textContent = svc.name;
             detail.innerHTML = `
                 <div class="panel-detail-row">
@@ -947,12 +948,12 @@
             const step = terminalScript[termIndex];
             const div = document.createElement('div');
             div.className = 'term-line';
-            
+
             if (step.type === 'cmd') div.classList.add('term-cyan');
             if (step.type === 'success') div.classList.add('term-green');
             if (step.type === 'info') div.classList.add('term-gray');
             if (step.type === 'sys') div.classList.add('term-yellow');
-            
+
             div.textContent = step.text;
             termWindow.appendChild(div);
             termWindow.scrollTop = termWindow.scrollHeight;
@@ -962,7 +963,7 @@
         }
 
         document.getElementById('term-restart').addEventListener('click', runTerminal);
-        
+
         // Start terminal only when tab is active to save resources, but for demo let's just start it once tab is clicked
         let termStarted = false;
         document.querySelector('[data-target="terminal"]').addEventListener('click', () => {
@@ -975,13 +976,13 @@
 
         // --- Tab 3: Dashboard Logic ---
         const dashboardGrid = document.getElementById('dashboard-grid');
-        
+
         function initDashboard() {
             dashboardGrid.innerHTML = '';
             services.forEach(svc => {
                 const initCpu = Math.floor(Math.random() * 30) + 5;
                 const initMem = Math.floor(Math.random() * 40) + 20;
-                
+
                 const card = document.createElement('div');
                 card.className = 'dash-card';
                 card.id = `dash-${svc.id}`;
@@ -992,7 +993,7 @@
                             ${svc.name}
                         </div>
                     </div>
-                    
+
                     <div class="metric">
                         <div class="metric-header">
                             <span>CPU Usage</span>
@@ -1002,7 +1003,7 @@
                             <div class="bar-fill" id="cpu-bar-${svc.id}" style="width: ${initCpu}%"></div>
                         </div>
                     </div>
-                    
+
                     <div class="metric">
                         <div class="metric-header">
                             <span>Memory</span>
@@ -1012,7 +1013,7 @@
                             <div class="bar-fill" id="mem-bar-${svc.id}" style="width: ${initMem}%"></div>
                         </div>
                     </div>
-                    
+
                     <div class="card-footer">
                         <span>Port: ${svc.port}</span>
                         <span id="uptime-${svc.id}">Uptime: 14d 02h</span>
@@ -1103,5 +1104,5 @@ AWS_SECRET_ACCESS_KEY=${genPass()}
         });
 
     </script>
-<div class="route-curtain" data-route-curtain role="status" aria-hidden="true"><img src="/logo.svg?v=20261011-16" alt="" width="40" height="40"><span>Opening page…</span></div><script defer src="/js/premium.js?v=20261011-16"></script></body>
+</body>
 </html>

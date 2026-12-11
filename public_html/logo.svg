@@ -1,12 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
-  <title id="title">Lakshay Walia monogram</title>
-  <defs>
-    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d9ff9d"/><stop offset=".5" stop-color="#a5d75c"/><stop offset="1" stop-color="#80c8cc"/></linearGradient>
-    <linearGradient id="metal" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#e9ffd0"/><stop offset=".45" stop-color="#c4f76b"/><stop offset="1" stop-color="#82bcc0"/></linearGradient>
-  </defs>
-  <path d="M17 2H47L62 17V47L47 62H17L2 47V17Z" fill="#0c120e" stroke="url(#edge)" stroke-width="1.5"/>
-  <path d="M18 7H46L57 18V46L46 57H18L7 46V18Z" fill="none" stroke="#8dba70" stroke-width=".6" opacity=".3"/>
-  <path d="M16 17V46H29M28 18L34 46L43 29L51 46L57 18" fill="none" stroke="url(#metal)" stroke-width="5" stroke-linejoin="bevel" stroke-linecap="square"/>
-  <path d="M12 11H23M11 12V22M41 53H52" fill="none" stroke="#d9ff9d" stroke-width="1" opacity=".65"/>
-  <circle cx="49" cy="11" r="1.5" fill="#c4f76b"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Lakshay Walia LW monogram</title>
+  <rect width="64" height="64" rx="13" fill="#192c36"/>
+  <polygon points="10,15 17,15 17,42 28,42 28,49 10,49" fill="#fff1db"/>
+  <polygon points="21,15 28,15 33,38 37,25 42,25 47,38 52,15 59,15 50,49 44,49 39.5,35 35,49 29,49" fill="#e8a368"/>
 </svg>

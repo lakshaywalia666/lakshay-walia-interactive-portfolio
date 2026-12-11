@@ -2,7 +2,7 @@ HOSTINGER CONTACT FORM SETUP
 ============================
 
 The website stores every valid inquiry in MySQL first, then asks Hostinger PHP
-to send a notification to hellolakshaywalia@gmail.com. A failed email notification
+to send a notification to lakshaywaliatech@gmail.com. A failed email notification
 does not delete the stored inquiry.
 
 1. In Hostinger hPanel, open Databases > MySQL Databases.
@@ -16,7 +16,7 @@ does not delete the stored inquiry.
    and password.
 8. Replace hash_salt with at least 32 random characters. This salt protects visitor
    IP addresses used only for rate limiting.
-9. Keep to_email as hellolakshaywalia@gmail.com.
+9. Keep to_email as lakshaywaliatech@gmail.com.
 10. Set from_email to an email address on your own domain. Create that mailbox in
    Hostinger first for the best delivery reliability.
 11. If an older public_html/api/contact-config.php exists, delete it after confirming

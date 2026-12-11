@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <script src="/js/site-preferences.js?v=20261011-16"></script>
+    <script src="/js/site-preferences.js?v=20261117-2"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lakshay Walia | Institutional 38-Page Production Operator Handover Report (Sanitized Sample)</title>
@@ -31,7 +31,7 @@
             height: 100vh;
             overflow: hidden;
         }
-        
+
         /* Top Navigation */
         .top-nav {
             background: #fff;
@@ -135,7 +135,7 @@
             border: 1px solid var(--border);
             border-radius: 2px;
         }
-        
+
         .doc-header {
             border-bottom: 2px solid var(--text-main);
             padding-bottom: 20px;
@@ -143,12 +143,12 @@
         }
         .doc-title { font-size: 2.2rem; font-weight: 700; margin-bottom: 10px; color: #111; }
         .doc-subtitle { color: var(--text-muted); font-size: 1.1rem; }
-        
+
         .section { margin-bottom: 50px; }
         .section-title { font-size: 1.5rem; font-weight: 600; margin-bottom: 20px; color: #111; border-bottom: 1px solid #eee; padding-bottom: 10px; }
-        
+
         p { margin-bottom: 16px; color: #333; }
-        
+
         /* Formatting elements */
         .terminal-block {
             background: var(--code-bg);
@@ -164,7 +164,7 @@
         .terminal-block .cmd { color: #569cd6; }
         .terminal-block .arg { color: #ce9178; }
         .terminal-block .comment { color: #6a9955; }
-        
+
         .warning-box {
             background: #fff3cd;
             border: 1px solid #ffe69c;
@@ -175,7 +175,7 @@
             color: #664d03;
         }
         .warning-box strong { display: block; margin-bottom: 5px; color: #997404; }
-        
+
         .sign-off {
             margin-top: 60px;
             padding: 30px;
@@ -349,11 +349,12 @@
     <link rel="stylesheet" href="/css/glass-labs.css?v=20260730-4">
     <link rel="stylesheet" href="/css/site-unified.css?v=20260806-2">
   <link rel="stylesheet" href="/css/future.css?v=20261011-16">
-<link rel="stylesheet" href="/css/immersive.css?v=20261011-16">
-<link rel="stylesheet" href="/css/premium.css?v=20261011-16">
-<link rel="stylesheet" href="/css/pages.css?v=20261011-16"><script defer src="/js/page-navigation.js?v=20261011-16"></script><script defer src="/js/cursor.js?v=20261011-16"></script>
+
+
+<link rel="stylesheet" href="/css/pages.css?v=20261112-1"><script defer src="/js/page-navigation.js?v=20261117-2"></script>
+<link rel="stylesheet" href="/css/editorial.css?v=20261117-2">
 </head>
-<body><div class="site-entry" data-site-loader role="status" aria-label="Loading portfolio"><div class="entry-shell"><div class="entry-orbit"><img src="/logo.svg?v=20261011-16" alt="" width="58" height="58"></div><strong class="entry-name">Lakshay Walia</strong><span class="entry-caption">BUILDING WHAT’S NEXT.</span><div class="entry-line" aria-hidden="true"><i></i></div></div></div><noscript><style>.site-entry{display:none!important}</style></noscript><div class="page-aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<body>
 
     <div class="top-nav">
         <div class="nav-links">
@@ -468,7 +469,7 @@
             // Update active state
             document.querySelectorAll('.toc-item').forEach(el => el.classList.remove('active'));
             element.classList.add('active');
-            
+
             // Scroll to section smoothly
             const target = document.getElementById(id);
             if (target) {
@@ -480,7 +481,7 @@
         function filterDocs(query) {
             const sections = document.querySelectorAll('.section');
             const term = query.toLowerCase();
-            
+
             sections.forEach(sec => {
                 const text = sec.innerText.toLowerCase();
                 if (text.includes(term) || term === '') {
@@ -490,13 +491,13 @@
                 }
             });
         }
-        
+
         // Highlight active section on scroll
         const contentArea = document.getElementById('contentArea');
         contentArea.addEventListener('scroll', () => {
             let current = '';
             const sections = document.querySelectorAll('.section');
-            
+
             sections.forEach(section => {
                 const sectionTop = section.offsetTop;
                 if (contentArea.scrollTop >= sectionTop - 100) {
@@ -514,5 +515,5 @@
             }
         });
     </script>
-<div class="route-curtain" data-route-curtain role="status" aria-hidden="true"><img src="/logo.svg?v=20261011-16" alt="" width="40" height="40"><span>Opening page…</span></div><script defer src="/js/premium.js?v=20261011-16"></script></body>
+</body>
 </html>

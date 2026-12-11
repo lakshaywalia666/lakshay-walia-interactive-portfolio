@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><title>github-actions/72-reusable-security-scan.yml</title><style>body{background:#101416;color:#e5e7eb;padding:30px;font:14px/1.7 monospace}pre{white-space:pre-wrap}</style><h1>github-actions/72-reusable-security-scan.yml</h1><pre>name: Reusable Security Scan
+on:
+  workflow_call:
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: grep -RInE &#x27;password|secret|token&#x27; . --exclude-dir=.git || true
+</pre>

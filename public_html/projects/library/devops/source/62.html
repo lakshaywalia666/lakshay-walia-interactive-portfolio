@@ -1,0 +1,68 @@
+<!doctype html><meta charset="utf-8"><title>scripts/cloud/154-aws-ec2-create.sh</title><style>body{background:#101416;color:#e5e7eb;padding:30px;font:14px/1.7 monospace}pre{white-space:pre-wrap}</style><h1>scripts/cloud/154-aws-ec2-create.sh</h1><pre>#!/usr/bin/env bash
+set -euo pipefail
+
+SCRIPT_NAME=&quot;$(basename &quot;$0&quot;)&quot;
+DRY_RUN=false
+VERBOSE=false
+
+log() {
+  printf &#x27;[%s] %s\n&#x27; &quot;$(date &#x27;+%Y-%m-%d %H:%M:%S&#x27;)&quot; &quot;$*&quot;
+}
+
+err() {
+  printf &#x27;[ERROR] %s\n&#x27; &quot;$*&quot; &gt;&amp;2
+}
+
+run() {
+  if [[ &quot;$DRY_RUN&quot; == &quot;true&quot; ]]; then
+    echo &quot;[DRY-RUN] $*&quot;
+  else
+    &quot;$@&quot;
+  fi
+}
+
+need_cmd() {
+  command -v &quot;$1&quot; &gt;/dev/null 2&gt;&amp;1 || {
+    err &quot;Missing required command: $1&quot;
+    exit 1
+  }
+}
+
+usage() {
+  cat &lt;&lt;&#x27;EOF&#x27;
+USAGE:
+  ./154-aws-ec2-create.sh [options]
+
+DESCRIPTION:
+  Creates AWS EC2 instance
+
+OPTIONS:
+  --dry-run      Show what would happen without changing anything
+  --verbose      Print extra information
+  -h, --help     Show this help
+
+EXAMPLES:
+  ./154-aws-ec2-create.sh --dry-run
+  ./154-aws-ec2-create.sh
+EOF
+}
+
+while [[ $# -gt 0 ]]; do
+  case &quot;$1&quot; in
+    --dry-run) DRY_RUN=true; shift ;;
+    --verbose) VERBOSE=true; shift ;;
+    -h|--help) usage; exit 0 ;;
+    *) err &quot;Unknown option: $1&quot;; usage; exit 1 ;;
+  esac
+done
+
+main() {
+  log &quot;Starting: $SCRIPT_NAME&quot;
+  # TODO: customize this script for your environment.
+  # Safe starter command:
+  uname -a
+  log &quot;Finished: $SCRIPT_NAME&quot;
+}
+
+main &quot;$@&quot;
+</pre>

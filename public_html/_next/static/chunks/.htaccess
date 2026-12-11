@@ -1,0 +1,2 @@
+RewriteEngine On
+RewriteRule ^(layout-segment-context-Cz2WVrWc|rolldown-runtime-C60lm6uB|command-center-7CUnJgAP|framework-BaE7mD_r|navigation-errors-wvgRKjB-|deployment-id-DFhHa9wO|protocol-headers-URL33uU5|query-DWOJKAZx|record-BdkTR7AP)\.js$ /projects/library/titan/_next/static/chunks/$1.js [R=302,L]

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <script src="/js/site-preferences.js?v=20261011-16"></script>
+    <script src="/js/site-preferences.js?v=20261117-2"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lakshay Walia | Cloud Optimization & Architecture Diagnostic</title>
@@ -24,7 +24,7 @@
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
-        
+
         body {
             background-color: var(--bg);
             color: var(--text-main);
@@ -105,7 +105,7 @@
             animation: fadeIn 0.4s ease forwards;
         }
         .step-content.active { display: block; }
-        
+
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
@@ -160,7 +160,7 @@
 
         /* Report */
         .report { display: none; }
-        
+
         .score-card {
             text-align: center;
             padding: 2rem;
@@ -189,7 +189,7 @@
             align-items: center;
             gap: 0.5rem;
         }
-        
+
         .action-item {
             background: var(--surface-light);
             padding: 1.5rem;
@@ -251,7 +251,7 @@
             .wizard-panel { padding: 2rem 1.5rem; }
             .report-actions { grid-template-columns: 1fr; }
         }
-        
+
         @media print {
             body { background: #fff; color: #000; }
             nav, .report-actions { display: none; }
@@ -264,11 +264,12 @@
     <link rel="stylesheet" href="/css/glass-labs.css?v=20260730-4">
     <link rel="stylesheet" href="/css/site-unified.css?v=20260806-2">
   <link rel="stylesheet" href="/css/future.css?v=20261011-16">
-<link rel="stylesheet" href="/css/immersive.css?v=20261011-16">
-<link rel="stylesheet" href="/css/premium.css?v=20261011-16">
-<link rel="stylesheet" href="/css/pages.css?v=20261011-16"><script defer src="/js/page-navigation.js?v=20261011-16"></script><script defer src="/js/cursor.js?v=20261011-16"></script>
+
+
+<link rel="stylesheet" href="/css/pages.css?v=20261112-1"><script defer src="/js/page-navigation.js?v=20261117-2"></script>
+<link rel="stylesheet" href="/css/editorial.css?v=20261117-2">
 </head>
-<body><div class="site-entry" data-site-loader role="status" aria-label="Loading portfolio"><div class="entry-shell"><div class="entry-orbit"><img src="/logo.svg?v=20261011-16" alt="" width="58" height="58"></div><strong class="entry-name">Lakshay Walia</strong><span class="entry-caption">BUILDING WHAT’S NEXT.</span><div class="entry-line" aria-hidden="true"><i></i></div></div></div><noscript><style>.site-entry{display:none!important}</style></noscript><div class="page-aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<body>
     <nav>
         <a href="../index.html">← Back to Portfolio</a>
         <div style="font-size: 0.9rem; color: var(--text-muted);">Architecture Diagnostic</div>
@@ -351,17 +352,17 @@
 
                 <div class="action-items">
                     <h3>🛠️ Personalized Engineering Action Plan</h3>
-                    
+
                     <div class="action-item">
                         <strong>1. Containerize & Automate Infrastructure</strong>
                         <p id="action1">Package multi-service stack into an automated Docker Compose or Kubernetes platform with integrated health probes to eliminate manual deploy errors.</p>
                     </div>
-                    
+
                     <div class="action-item">
                         <strong>2. Implement CI/CD Pipeline & GitOps</strong>
                         <p id="action2">Set up GitHub Actions to Argo CD for automated, zero-downtime rollouts, removing the need for manual SSH access.</p>
                     </div>
-                    
+
                     <div class="action-item">
                         <strong>3. Cloud Cost & Resilience Optimization</strong>
                         <p id="action3">Migrate to a right-sized, scalable architecture. Separate database layer from compute and implement automated S3 snapshots.</p>
@@ -386,10 +387,10 @@
 
         function nextStep(step, scoreValue) {
             totalScore += scoreValue;
-            
+
             // Hide current step
             document.querySelector(`.step-content[data-step="${step}"]`).classList.remove('active');
-            
+
             // Update dots
             const dots = document.querySelectorAll('.step-dot');
             dots[step - 1].classList.remove('active');
@@ -445,5 +446,5 @@
             }
         }
     </script>
-<div class="route-curtain" data-route-curtain role="status" aria-hidden="true"><img src="/logo.svg?v=20261011-16" alt="" width="40" height="40"><span>Opening page…</span></div><script defer src="/js/premium.js?v=20261011-16"></script></body>
+</body>
 </html>

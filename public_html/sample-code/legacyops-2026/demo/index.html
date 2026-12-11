@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <script src="/js/site-preferences.js?v=20261011-16"></script>
+    <script src="/js/site-preferences.js?v=20261117-2"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RetailOps Delivery Lab - Demo</title>
@@ -26,14 +26,14 @@
         nav { display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 3rem; border-bottom: 1px solid var(--border); background: rgba(4, 6, 10, 0.8); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 100; }
         .logo { font-size: 1.25rem; font-weight: 700; display: flex; align-items: center; gap: 0.5rem; }
         .logo span { color: var(--primary); }
-        
+
         .container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
-        
+
         .tabs { display: flex; gap: 1rem; border-bottom: 1px solid var(--border); margin-bottom: 2rem; overflow-x: auto; }
         .tab-btn { background: none; border: none; color: var(--text-muted); padding: 1rem 1.5rem; cursor: pointer; font-family: inherit; font-size: 1rem; font-weight: 500; border-bottom: 2px solid transparent; transition: all 0.3s; white-space: nowrap; }
         .tab-btn:hover { color: var(--text-main); }
         .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
-        
+
         .tab-content { display: none; animation: fadeIn 0.4s ease; }
         .tab-content.active { display: block; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
@@ -44,41 +44,41 @@
         button.btn:hover { filter: brightness(1.1); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(167, 139, 250, 0.3); }
         button.btn-outline { background: transparent; border: 1px solid var(--border); }
         button.btn-outline:hover { border-color: var(--primary); color: var(--primary); box-shadow: none; }
-        
+
         pre, code { font-family: 'JetBrains Mono', 'Fira Code', monospace; font-size: 0.9rem; }
-        
+
         /* Tab 1: Pipeline */
         .pipeline-layout { display: grid; grid-template-columns: 1fr; gap: 2rem; }
         @media(min-width: 900px) { .pipeline-layout { grid-template-columns: 3fr 2fr; } }
-        
+
         .pipeline-stages { display: flex; justify-content: space-between; align-items: center; margin: 2rem 0; position: relative; overflow-x: auto; padding-bottom: 1rem; }
         .pipeline-stages::before { content: ''; position: absolute; top: 40px; left: 50px; right: 50px; height: 2px; background: var(--border); z-index: 1; }
-        
+
         .stage { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 0.75rem; min-width: 120px; }
         .stage-icon { width: 50px; height: 50px; border-radius: 50%; background: var(--bg-color); border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; transition: all 0.3s; }
         .stage.active .stage-icon { border-color: var(--cyan); box-shadow: 0 0 15px rgba(0, 240, 255, 0.4); }
         .stage.active .stage-icon::after { content: ''; width: 24px; height: 24px; border: 2px solid transparent; border-top-color: var(--cyan); border-radius: 50%; animation: spin 1s linear infinite; position: absolute; }
         .stage.completed .stage-icon { border-color: var(--emerald); background: rgba(16, 185, 129, 0.1); color: var(--emerald); }
-        
+
         .stage-name { font-weight: 500; font-size: 0.9rem; }
         .stage-duration { font-size: 0.8rem; color: var(--text-muted); }
-        
+
         .terminal { background: #0d1117; border-radius: 8px; padding: 1rem; border: 1px solid var(--border); height: 300px; overflow-y: auto; color: #e6edf3; font-family: monospace; font-size: 0.85rem; }
         .terminal-line { margin-bottom: 0.25rem; }
         .terminal-line.cmd { color: var(--primary); }
         .terminal-line.success { color: var(--emerald); }
         .terminal-line.info { color: var(--cyan); }
-        
+
         /* Tab 2: Build */
         .build-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; height: 500px; }
         .code-panel { background: #1e1e1e; border-radius: 8px; padding: 1rem; border: 1px solid var(--border); overflow-y: auto; }
         .code-line { padding: 0.25rem 0.5rem; border-radius: 4px; display: flex; gap: 1rem; }
         .code-line .line-num { color: #6e7681; user-select: none; width: 20px; text-align: right; }
         .code-line.active { background: rgba(167, 139, 250, 0.2); border-left: 2px solid var(--primary); }
-        
+
         .build-stats { display: flex; gap: 2rem; margin-top: 1.5rem; padding: 1rem; background: rgba(16, 185, 129, 0.1); border-radius: 8px; border: 1px solid rgba(16, 185, 129, 0.2); opacity: 0; transition: opacity 0.5s; }
         .build-stats.show { opacity: 1; }
-        
+
         /* Tab 3: Compare */
         .compare-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
         .compare-card { cursor: pointer; transition: transform 0.3s, box-shadow 0.3s; }
@@ -87,31 +87,31 @@
         .compare-icon { width: 40px; height: 40px; border-radius: 8px; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
         .compare-details { display: none; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
         .compare-card.expanded .compare-details { display: block; animation: fadeIn 0.3s ease; }
-        
+
         .tag { display: inline-block; padding: 0.2rem 0.6rem; border-radius: 12px; font-size: 0.75rem; font-weight: 600; background: rgba(255,255,255,0.1); margin-right: 0.5rem; margin-bottom: 0.5rem; }
-        
+
         /* Tab 4: Health */
         .probe-controls { display: flex; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
         select, input { background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: var(--text-main); padding: 0.75rem 1rem; border-radius: 8px; font-family: inherit; font-size: 1rem; outline: none; }
         select:focus, input:focus { border-color: var(--primary); }
         input { flex: 1; min-width: 250px; }
-        
+
         .quick-endpoints { display: flex; gap: 0.5rem; margin-bottom: 2rem; flex-wrap: wrap; }
         .quick-btn { background: transparent; border: 1px solid var(--border); color: var(--text-muted); padding: 0.4rem 0.8rem; border-radius: 6px; font-size: 0.85rem; cursor: pointer; }
         .quick-btn:hover { background: rgba(255,255,255,0.05); color: var(--text-main); }
-        
+
         .response-panel { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
         @media(min-width: 800px) { .response-panel { grid-template-columns: 1fr 2fr; } }
-        
+
         .status-badge { display: inline-block; padding: 0.25rem 0.75rem; border-radius: 4px; font-weight: 600; font-size: 1.2rem; }
         .status-200 { background: rgba(16, 185, 129, 0.2); color: var(--emerald); }
         .status-503 { background: rgba(239, 68, 68, 0.2); color: #ef4444; }
         .status-wait { background: rgba(245, 158, 11, 0.2); color: #f59e0b; }
-        
+
         .history-table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
         .history-table th, .history-table td { padding: 0.75rem; text-align: left; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
         .history-table th { color: var(--text-muted); font-weight: 500; }
-        
+
         @keyframes spin { 100% { transform: rotate(360deg); } }
 
         :focus-visible {
@@ -217,11 +217,12 @@
     <link rel="stylesheet" href="/css/glass-labs.css?v=20260730-4">
     <link rel="stylesheet" href="/css/site-unified.css?v=20260806-2">
   <link rel="stylesheet" href="/css/future.css?v=20261011-16">
-<link rel="stylesheet" href="/css/immersive.css?v=20261011-16">
-<link rel="stylesheet" href="/css/premium.css?v=20261011-16">
-<link rel="stylesheet" href="/css/pages.css?v=20261011-16"><script defer src="/js/page-navigation.js?v=20261011-16"></script><script defer src="/js/cursor.js?v=20261011-16"></script>
+
+
+<link rel="stylesheet" href="/css/pages.css?v=20261112-1"><script defer src="/js/page-navigation.js?v=20261117-2"></script>
+<link rel="stylesheet" href="/css/editorial.css?v=20261117-2">
 </head>
-<body><div class="site-entry" data-site-loader role="status" aria-label="Loading portfolio"><div class="entry-shell"><div class="entry-orbit"><img src="/logo.svg?v=20261011-16" alt="" width="58" height="58"></div><strong class="entry-name">Lakshay Walia</strong><span class="entry-caption">BUILDING WHAT’S NEXT.</span><div class="entry-line" aria-hidden="true"><i></i></div></div></div><noscript><style>.site-entry{display:none!important}</style></noscript><div class="page-aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<body>
     <nav>
         <h1 class="logo">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--primary);"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
@@ -249,7 +250,7 @@
                     <button class="btn" onclick="runPipeline()" id="run-pipe-btn">▶ Run Pipeline</button>
                 </div>
             </div>
-            
+
             <div class="card" style="margin-bottom: 2rem;">
                 <div class="pipeline-stages">
                     <div class="stage" id="stage-1">
@@ -279,7 +280,7 @@
                     </div>
                 </div>
             </div>
-            
+
             <div class="pipeline-layout">
                 <div class="card">
                     <h3 style="margin-bottom: 1rem; font-size: 1rem; color: var(--text-muted);">Pipeline Logs</h3>
@@ -298,21 +299,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      
+
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
-        
+
       - name: Login to GHCR
         uses: docker/login-action@v3
         with:
           registry: ghcr.io
-          
+
       - name: Build and push
         uses: docker/build-push-action@v5
         with:
           push: true
           tags: ghcr.io/lakshaywalia666/legacyops-backend:latest
-          
+
       - name: Deploy to K3s
         run: kubectl rollout restart deploy</code></pre>
                 </div>
@@ -325,11 +326,11 @@ jobs:
                 <h2>Container Build</h2>
                 <button class="btn" onclick="runBuild()" id="run-build-btn">🔨 Start Build</button>
             </div>
-            
+
             <div style="height: 4px; background: var(--border); border-radius: 2px; margin-bottom: 1.5rem; overflow: hidden;">
                 <div id="build-progress" style="height: 100%; width: 0%; background: var(--cyan); transition: width 0.3s ease;"></div>
             </div>
-            
+
             <div class="build-layout">
                 <div class="code-panel" id="dockerfile-panel">
                     <div class="code-line" id="df-1"><span class="line-num">1</span><span style="color:#ff7b72; margin-right: 8px;">FROM</span> node:20-alpine</div>
@@ -341,12 +342,12 @@ jobs:
                     <div class="code-line" id="df-7"><span class="line-num">7</span><span style="color:#ff7b72; margin-right: 8px;">USER</span> node</div>
                     <div class="code-line" id="df-8"><span class="line-num">8</span><span style="color:#ff7b72; margin-right: 8px;">CMD</span> ["node", "src/server.js"]</div>
                 </div>
-                
+
                 <div class="terminal" id="build-logs" style="height: 100%;">
                     <div class="terminal-line info">Ready to build image...</div>
                 </div>
             </div>
-            
+
             <div class="build-stats" id="build-stats">
                 <div>
                     <div style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase;">Final Image Size</div>
@@ -364,7 +365,7 @@ jobs:
         <!-- Tab 3: Compare -->
         <div id="compare" class="tab-content">
             <h2 style="margin-bottom: 1.5rem;">Deployment Architectures</h2>
-            
+
             <div class="compare-grid">
                 <!-- Docker Compose -->
                 <div class="card compare-card" onclick="this.classList.toggle('expanded')">
@@ -380,7 +381,7 @@ jobs:
                         <span class="tag">Local Dev</span>
                         <span class="tag">Simple Apps</span>
                     </div>
-                    
+
                     <div class="compare-details">
                         <div style="margin-bottom: 1rem;">
                             <strong>Command:</strong>
@@ -429,7 +430,7 @@ jobs:
                         <span class="tag">Production</span>
                         <span class="tag">Enterprise</span>
                     </div>
-                    
+
                     <div class="compare-details">
                         <div style="margin-bottom: 1rem;">
                             <strong>Command:</strong>
@@ -465,7 +466,7 @@ spec:
       app: web</code></pre>
                     </div>
                 </div>
-                
+
                 <!-- Helm -->
                 <div class="card compare-card" onclick="this.classList.toggle('expanded')">
                     <div class="compare-header">
@@ -480,7 +481,7 @@ spec:
                         <span class="tag">Templated</span>
                         <span class="tag">Distributable</span>
                     </div>
-                    
+
                     <div class="compare-details">
                         <div style="margin-bottom: 1rem;">
                             <strong>Command:</strong>
@@ -522,7 +523,7 @@ service:
         <!-- Tab 4: Health -->
         <div id="health" class="tab-content">
             <h2 style="margin-bottom: 1.5rem;">Health Probe Tester</h2>
-            
+
             <div class="card" style="margin-bottom: 2rem;">
                 <div class="probe-controls">
                     <select id="probe-method" aria-label="HTTP probe method">
@@ -532,14 +533,14 @@ service:
                     </select>
                     <input type="text" id="probe-url" aria-label="Probe URL" value="https://api.example.com/health">
                     <button class="btn" onclick="sendProbe()" id="probe-btn">Send Request</button>
-                    
+
                     <select id="probe-scenario" aria-label="Probe response scenario" style="margin-left: auto;">
                         <option value="healthy">Scenario: Healthy</option>
                         <option value="degraded">Scenario: Degraded (Slow)</option>
                         <option value="down">Scenario: Down (503 / Timeout)</option>
                     </select>
                 </div>
-                
+
                 <div class="quick-endpoints">
                     <span style="color: var(--text-muted); font-size: 0.9rem; align-self: center;">Quick fill:</span>
                     <button class="quick-btn" onclick="document.getElementById('probe-url').value='https://api.example.com/health'">/health</button>
@@ -547,12 +548,12 @@ service:
                     <button class="quick-btn" onclick="document.getElementById('probe-url').value='https://api.example.com/metrics'">/metrics</button>
                     <button class="quick-btn" onclick="document.getElementById('probe-url').value='https://api.example.com/api/v1/status'">/api/v1/status</button>
                 </div>
-                
+
                 <div class="response-panel">
                     <div>
                         <h3 style="font-size: 1rem; color: var(--text-muted); margin-bottom: 1rem;">Status</h3>
                         <div id="probe-status" class="status-badge" style="background: rgba(255,255,255,0.05); color: var(--text-muted);">---</div>
-                        
+
                         <h3 style="font-size: 1rem; color: var(--text-muted); margin-bottom: 0.5rem; margin-top: 1.5rem;">Meta</h3>
                         <div style="font-size: 0.9rem;">
                             <div style="display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid var(--border);">
@@ -571,7 +572,7 @@ service:
                     </div>
                 </div>
             </div>
-            
+
             <h3 style="font-size: 1.1rem; margin-bottom: 1rem;">Recent Requests</h3>
             <div class="card" style="padding: 0; overflow-x: auto;">
                 <table class="history-table" id="history-table">
@@ -596,7 +597,7 @@ service:
         function switchTab(tabId) {
             document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
             document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
-            
+
             document.querySelector(`.tab-btn[onclick="switchTab('${tabId}')"]`).classList.add('active');
             document.getElementById(tabId).classList.add('active');
         }
@@ -605,13 +606,13 @@ service:
         async function runPipeline() {
             const btn = document.getElementById('run-pipe-btn');
             if (btn.disabled) return;
-            
+
             btn.disabled = true;
             btn.innerHTML = 'Running...';
-            
+
             const logs = document.getElementById('pipe-logs');
             logs.innerHTML = '';
-            
+
             const timeEl = document.getElementById('pipe-time');
             let startTime = Date.now();
             let timerInt = setInterval(() => {
@@ -642,21 +643,21 @@ service:
             for (let stage of stages) {
                 let stageEl = document.getElementById(`stage-${stage.id}`);
                 stageEl.classList.add('active');
-                
+
                 logs.innerHTML += `<div class="terminal-line cmd">==> Running: ${stage.name}</div>`;
                 logs.scrollTop = logs.scrollHeight;
-                
+
                 for(let logLine of stage.logs) {
                     await new Promise(r => setTimeout(r, stage.duration / stage.logs.length));
                     logs.innerHTML += `<div class="terminal-line">${logLine}</div>`;
                     logs.scrollTop = logs.scrollHeight;
                 }
-                
+
                 stageEl.classList.remove('active');
                 stageEl.classList.add('completed');
                 stageEl.querySelector('.stage-duration').innerText = `${(stage.duration/1000).toFixed(1)}s`;
                 stageEl.querySelector('.stage-icon').innerText = '✓';
-                
+
                 logs.innerHTML += `<div class="terminal-line success">✓ ${stage.name} completed</div><br>`;
                 logs.scrollTop = logs.scrollHeight;
             }
@@ -673,13 +674,13 @@ service:
             const btn = document.getElementById('run-build-btn');
             if(btn.disabled) return;
             btn.disabled = true;
-            
+
             document.getElementById('build-stats').classList.remove('show');
             const logs = document.getElementById('build-logs');
             logs.innerHTML = '';
             const progress = document.getElementById('build-progress');
             progress.style.width = '0%';
-            
+
             document.querySelectorAll('.code-line').forEach(el => el.classList.remove('active'));
 
             const steps = [
@@ -697,17 +698,17 @@ service:
                 const step = steps[i];
                 document.querySelectorAll('.code-line').forEach(el => el.classList.remove('active'));
                 document.getElementById(step.id).classList.add('active');
-                
+
                 for(let line of step.logs) {
                     let className = line.startsWith('Successfully') ? 'success' : '';
                     logs.innerHTML += `<div class="terminal-line ${className}">${line}</div>`;
                     logs.scrollTop = logs.scrollHeight;
                     await new Promise(r => setTimeout(r, 100 + Math.random() * 200));
                 }
-                
+
                 progress.style.width = `${((i+1)/steps.length)*100}%`;
             }
-            
+
             document.querySelectorAll('.code-line').forEach(el => el.classList.remove('active'));
             setTimeout(() => {
                 document.getElementById('build-stats').classList.add('show');
@@ -719,25 +720,25 @@ service:
         async function sendProbe() {
             const btn = document.getElementById('probe-btn');
             if(btn.disabled) return;
-            
+
             const url = document.getElementById('probe-url').value;
             const method = document.getElementById('probe-method').value;
             const scenario = document.getElementById('probe-scenario').value;
-            
+
             const statusEl = document.getElementById('probe-status');
             const timeEl = document.getElementById('probe-time');
             const typeEl = document.getElementById('probe-type');
             const bodyEl = document.getElementById('probe-body');
-            
+
             btn.disabled = true;
             statusEl.className = 'status-badge status-wait';
             statusEl.innerText = 'WAIT...';
             bodyEl.innerText = 'Request in flight...';
             timeEl.innerText = '-';
             typeEl.innerText = '-';
-            
+
             let delay, status, statusText, bodyStr, timeMs;
-            
+
             if (scenario === 'healthy') {
                 delay = 100 + Math.random() * 150;
                 status = 200;
@@ -754,16 +755,16 @@ service:
                 statusText = '503 Service Unavailable';
                 bodyStr = JSON.stringify({ error: 'Service Unavailable', message: 'Upstream connection timeout' }, null, 2);
             }
-            
+
             await new Promise(r => setTimeout(r, delay));
             timeMs = Math.floor(delay);
-            
+
             statusEl.className = `status-badge ${status === 200 ? 'status-200' : 'status-503'}`;
             statusEl.innerText = statusText;
             timeEl.innerText = `${timeMs} ms`;
             typeEl.innerText = 'application/json';
             bodyEl.innerText = bodyStr;
-            
+
             // Add to history
             const tbody = document.querySelector('#history-table tbody');
             const row = document.createElement('tr');
@@ -777,9 +778,9 @@ service:
             `;
             tbody.insertBefore(row, tbody.firstChild);
             if(tbody.children.length > 5) tbody.removeChild(tbody.lastChild);
-            
+
             btn.disabled = false;
         }
     </script>
-<div class="route-curtain" data-route-curtain role="status" aria-hidden="true"><img src="/logo.svg?v=20261011-16" alt="" width="40" height="40"><span>Opening page…</span></div><script defer src="/js/premium.js?v=20261011-16"></script></body>
+</body>
 </html>

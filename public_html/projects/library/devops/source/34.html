@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><title>github-actions/69-terraform-apply-manual.yml</title><style>body{background:#101416;color:#e5e7eb;padding:30px;font:14px/1.7 monospace}pre{white-space:pre-wrap}</style><h1>github-actions/69-terraform-apply-manual.yml</h1><pre>name: Terraform Apply Manual
+on:
+  workflow_dispatch:
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform init
+      - run: terraform apply -auto-approve
+</pre>

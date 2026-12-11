@@ -2,85 +2,143 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://lakshaywalia.com/</loc>
-    <lastmod>2026-08-06</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://lakshaywalia.com/projects.html</loc>
-    <lastmod>2026-08-06</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <loc>https://lakshaywalia.com/about/</loc>
   </url>
   <url>
-    <loc>https://lakshaywalia.com/project-simulator.html</loc>
-    <lastmod>2026-08-06</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <loc>https://lakshaywalia.com/contact/</loc>
   </url>
   <url>
-    <loc>https://lakshaywalia.com/work/kobo-command-center.html</loc>
-    <lastmod>2026-07-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <loc>https://lakshaywalia.com/process/</loc>
   </url>
   <url>
-    <loc>https://lakshaywalia.com/work/educenter-os.html</loc>
-    <lastmod>2026-07-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://lakshaywalia.com/projects/</loc>
   </url>
   <url>
-    <loc>https://lakshaywalia.com/work/legacyops.html</loc>
-    <lastmod>2026-07-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://lakshaywalia.com/projects/calmspace/</loc>
   </url>
   <url>
-    <loc>https://lakshaywalia.com/lab.html</loc>
-    <lastmod>2026-07-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://lakshaywalia.com/projects/calmspace/tools/breathing.html</loc>
   </url>
   <url>
-    <loc>https://lakshaywalia.com/writing/</loc>
-    <lastmod>2026-07-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://lakshaywalia.com/projects/calmspace/tools/calculator.html</loc>
   </url>
   <url>
-    <loc>https://lakshaywalia.com/writing/deploying-13-service-stacks.html</loc>
-    <lastmod>2026-07-29</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://lakshaywalia.com/projects/calmspace/tools/draw.html</loc>
   </url>
   <url>
-    <loc>https://lakshaywalia.com/writing/gitops-argocd-k3s.html</loc>
-    <lastmod>2026-07-29</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://lakshaywalia.com/projects/calmspace/tools/dropballs.html</loc>
   </url>
   <url>
-    <loc>https://lakshaywalia.com/writing/terraform-vpc.html</loc>
-    <lastmod>2026-07-29</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://lakshaywalia.com/projects/calmspace/tools/focus.html</loc>
+  </url>
+  <url>
+    <loc>https://lakshaywalia.com/projects/calmspace/tools/gravity.html</loc>
+  </url>
+  <url>
+    <loc>https://lakshaywalia.com/projects/calmspace/tools/noisegen.html</loc>
+  </url>
+  <url>
+    <loc>https://lakshaywalia.com/projects/calmspace/tools/rocket.html</loc>
+  </url>
+  <url>
+    <loc>https://lakshaywalia.com/projects/calmspace/tools/stressburster.html</loc>
+  </url>
+  <url>
+    <loc>https://lakshaywalia.com/projects/calmspace/tools/sxenagame.html</loc>
+  </url>
+  <url>
+    <loc>https://lakshaywalia.com/projects/calmspace/tools/thecalmspace.html</loc>
+  </url>
+  <url>
+    <loc>https://lakshaywalia.com/projects/library/</loc>
+  </url>
+  <url>
+    <loc>https://lakshaywalia.com/projects/library/aimforge/</loc>
+  </url>
+  <url>
+    <loc>https://lakshaywalia.com/projects/library/cloudpos/</loc>
+  </url>
+  <url>
+    <loc>https://lakshaywalia.com/projects/library/educenter/</loc>
+  </url>
+  <url>
+    <loc>https://lakshaywalia.com/projects/library/erp/</loc>
+  </url>
+  <url>
+    <loc>https://lakshaywalia.com/projects/library/forge/</loc>
+  </url>
+  <url>
+    <loc>https://lakshaywalia.com/projects/library/gemlab/</loc>
+  </url>
+  <url>
+    <loc>https://lakshaywalia.com/projects/library/khayalgali/</loc>
+  </url>
+  <url>
+    <loc>https://lakshaywalia.com/projects/library/learning/</loc>
+  </url>
+  <url>
+    <loc>https://lakshaywalia.com/projects/library/lw-tv/</loc>
+  </url>
+  <url>
+    <loc>https://lakshaywalia.com/projects/library/queuecare/</loc>
+  </url>
+  <url>
+    <loc>https://lakshaywalia.com/projects/library/retailops/</loc>
+  </url>
+  <url>
+    <loc>https://lakshaywalia.com/projects/library/titan/</loc>
+  </url>
+  <url>
+    <loc>https://lakshaywalia.com/projects/run/argocd/</loc>
+  </url>
+  <url>
+    <loc>https://lakshaywalia.com/projects/run/astracloud/</loc>
+  </url>
+  <url>
+    <loc>https://lakshaywalia.com/projects/run/cloudmart/</loc>
+  </url>
+  <url>
+    <loc>https://lakshaywalia.com/projects/run/devops/</loc>
+  </url>
+  <url>
+    <loc>https://lakshaywalia.com/projects/run/fieldops/</loc>
+  </url>
+  <url>
+    <loc>https://lakshaywalia.com/projects/run/glyphcheck/</loc>
+  </url>
+  <url>
+    <loc>https://lakshaywalia.com/projects/run/gold-office/</loc>
+  </url>
+  <url>
+    <loc>https://lakshaywalia.com/projects/run/gtsc/</loc>
+  </url>
+  <url>
+    <loc>https://lakshaywalia.com/projects/run/homelab/demo</loc>
+  </url>
+  <url>
+    <loc>https://lakshaywalia.com/projects/run/linux/</loc>
+  </url>
+  <url>
+    <loc>https://lakshaywalia.com/projects/run/resilienceops/</loc>
+  </url>
+  <url>
+    <loc>https://lakshaywalia.com/projects/run/personal-network-shield/</loc>
+  </url>
+  <url>
+    <loc>https://lakshaywalia.com/projects/run/tallyport/</loc>
+  </url>
+  <url>
+    <loc>https://lakshaywalia.com/projects/run/ubuntu/</loc>
+  </url>
+  <url>
+    <loc>https://lakshaywalia.com/projects/run/vajramesh/</loc>
   </url>
   <url>
     <loc>https://lakshaywalia.com/resume.html</loc>
-    <lastmod>2026-08-06</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
   </url>
-<url><loc>https://lakshaywalia.com/solutions/</loc><lastmod>2026-10-11</lastmod></url>
-<url><loc>https://lakshaywalia.com/brief/</loc><lastmod>2026-10-11</lastmod></url>
-<url><loc>https://lakshaywalia.com/evidence/</loc><lastmod>2026-10-11</lastmod></url>
-<url><loc>https://lakshaywalia.com/case-studies/lw-erp/</loc><lastmod>2026-10-11</lastmod></url>
-<url><loc>https://lakshaywalia.com/case-studies/queuecare-clinic-queue/</loc><lastmod>2026-10-11</lastmod></url>
-<url><loc>https://lakshaywalia.com/case-studies/resilienceops-control-plane/</loc><lastmod>2026-10-11</lastmod></url>
-<url><loc>https://lakshaywalia.com/services/</loc><lastmod>2026-10-11</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-<url><loc>https://lakshaywalia.com/about/</loc><lastmod>2026-10-11</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-<url><loc>https://lakshaywalia.com/contact/</loc><lastmod>2026-10-11</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-<url><loc>https://lakshaywalia.com/process/</loc><lastmod>2026-10-11</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-<url><loc>https://lakshaywalia.com/case-studies/</loc><lastmod>2026-10-11</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url>
+    <loc>https://lakshaywalia.com/services/</loc>
+  </url>
 </urlset>

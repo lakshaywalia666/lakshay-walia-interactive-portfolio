@@ -3,3 +3,5 @@ runtime
 .env*
 private
 *.log
+public_html/database/
+public_html/hostinger-setup/

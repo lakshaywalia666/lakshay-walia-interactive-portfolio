@@ -1,0 +1,21 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;font-family:Geist,"Segoe UI",sans-serif;background:#11251f;color:#f2f4e9}
+body{min-height:100svh;margin:0;display:grid;place-items:center;padding:24px 16px;background:radial-gradient(ellipse at 75% 12%,#344c3c55,transparent 62%),repeating-linear-gradient(90deg,transparent 0 47px,#d7e9bb06 47px 48px)}
+main{width:min(100%,548px)}
+.mast{display:flex;align-items:center;gap:10px;margin:0 0 15px 3px;font-weight:650;letter-spacing:-.025em}
+.mark{display:grid;grid-template-columns:7px 7px;gap:3px;transform:rotate(-8deg)}
+.mark i{width:7px;height:7px;background:#b6de85}.mark i:last-child{border-radius:4px 0;background:#edebc5}
+.console{border:1px solid #77917c77;border-radius:18px;padding:clamp(22px,5vw,42px);background:linear-gradient(150deg,#21392e,#172d25 68%);box-shadow:0 24px 90px #030c0766,inset 0 1px #d0e4b91a}
+h1{font:500 clamp(42px,8vw,66px)/1.02 Georgia,serif;letter-spacing:-.055em;margin:0 0 10px;color:#eef0d9}
+p{color:#c1cfc3;font-size:1rem;line-height:1.55;margin:0 0 22px}
+.display{position:relative;background:#dfebd0;margin:26px 0 20px;padding:4px;border:5px solid #0c2019;border-radius:11px;box-shadow:0 1px #a9c1a755}
+.display img{width:100%;height:auto;display:block}
+.input-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+label{font-weight:600;color:#e5ebda}.refresh{background:none;color:#c6deaf;border:0;padding:10px 0 10px 10px;font-size:.89rem}
+input#answer{display:block;width:100%;background:#11251d;color:#eff5df;border:1px solid #607561;border-radius:7px;padding:13px 14px;font:500 1.12rem/1.3 ui-monospace,monospace;letter-spacing:.12em}
+input::placeholder{font-size:.95rem;letter-spacing:.02em;color:#a1b1a2}
+button{font:inherit;cursor:pointer}.verify{display:flex;justify-content:space-between;align-items:center;width:100%;background:#cce5a5;color:#1c321f;border:1px solid #d5eabe;border-radius:8px;margin-top:15px;padding:13px 16px;font-weight:700}.verify:hover{background:#d9edb6}.verify span{font-size:1.22rem}
+.expiry{margin:15px 0 0;font-size:.81rem;color:#b2c2b3}.notice{background:#463c29;color:#ffdfaa;padding:10px 13px;border-radius:6px;font-size:.9rem}.success-sign{font-size:2rem;color:#cce5a5;margin-bottom:12px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+:focus-visible{outline:3px solid #f6d395;outline-offset:3px}
+
+.back{margin-left:auto;color:#d0dfc9;font-size:.83rem;font-weight:500;text-underline-offset:4px}

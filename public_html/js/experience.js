@@ -44,7 +44,7 @@
       event.preventDefault();if (!form.reportValidity()) return;
       const button = $('button[type=submit]',form), status = $('[data-brief-status]',form);button.disabled=true;button.setAttribute('aria-busy','true');status.textContent='Sending your project brief…';
       try {const body = new FormData(form);const r = await fetch(form.action,{method:'POST',credentials:'same-origin',headers:{Accept:'application/json'},body});const data = await r.json().catch(()=>({}));if (!r.ok || !data.ok) throw Error(data.message || 'The enquiry service is temporarily unavailable.');status.textContent=`Your brief was received. Reference: ${data.reference}. Keep or download your copy for the discussion.`;form.elements.started_at.value=String(Math.floor(Date.now()/1000));}
-      catch(e){status.textContent=`${e.message} Your draft is still here. You can also email hellolakshaywalia@gmail.com.`;}
+      catch(e){status.textContent=`${e.message} Your draft is still here. You can also email lakshaywaliatech@gmail.com.`;}
       finally {button.disabled=false;button.removeAttribute('aria-busy');}
     });
   }
@@ -55,7 +55,7 @@
     const dialog = document.createElement('dialog');dialog.className='search-dialog';dialog.setAttribute('aria-labelledby','palette-label');dialog.innerHTML='<div class="search-dialog-head"><div><label id="palette-label" for="palette-query">Search projects, technologies and services</label><input id="palette-query" type="search" autocomplete="off" placeholder="What would you like to explore?"></div><button type="button" aria-label="Close search">✕</button></div><div class="search-results" aria-live="polite"></div><div class="search-dialog-foot">↑ ↓ navigate · Enter open · Esc close</div>';document.body.append(dialog);
     let projects = [], opener = null;
     const query = $('#palette-query',dialog), results = $('.search-results',dialog);
-    const actions = [{name:'Owner dashboard login',detail:'Private writing and enquiry workspace',url:'/admin/'},{name:'About Lakshay',detail:'Experience, SIGN 3 and MCA at IGNOU',url:'/about/'},{name:'Find my solution',detail:'Match your use case to software, AI and infrastructure',url:'/solutions/'},{name:'Build a project brief',detail:'Requirements, timeline and optional planning budget',url:'/brief/'},{name:'Project evidence',detail:'Original UI and verified technical checks',url:'/evidence/'},{name:'Software & cloud services',detail:'Apps, AI, on premises, AWS, Azure and GCP',url:'/services/'}, {name:'All projects',detail:'Explore the complete portfolio',url:'/projects.html'}];
+    const actions = [{name:'About Lakshay',detail:'Experience, SIGN 3 and MCA at IGNOU',url:'/about/'},{name:'Find my solution',detail:'Match your use case to software, AI and infrastructure',url:'/solutions/'},{name:'Build a project brief',detail:'Requirements, timeline and optional planning budget',url:'/brief/'},{name:'Project evidence',detail:'Original UI and verified technical checks',url:'/evidence/'},{name:'Software & cloud services',detail:'Apps, AI, on premises, AWS, Azure and GCP',url:'/services/'}, {name:'All projects',detail:'Explore the complete portfolio',url:'/projects.html'}];
     function renderSearch() {
       const words = query.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
       const list = [...actions,...projects.map(p=>({name:p.name,detail:[...(p.stack || p.technologies || []),p.description].join(' · '),search:p.explanation+' '+(p.gallery?.useCase||''),url:p.caseStudyUrl || p.publicDemoUrl}))];

@@ -1,52 +1,59 @@
-const CACHE_NAME = "lw-portfolio-v51";
+const CACHE_NAME = "lw-portfolio-release-20261203-crew1";
 const CORE_ASSETS = [
-  "/services/", "/about/", "/contact/", "/process/", "/case-studies/",
-  "/css/pages.css?v=20261011-16", "/js/page-navigation.js?v=20261011-16", "/js/cursor.js?v=20261011-16",
-  "/images/cursor-arrow.svg?v=20261011-16", "/images/cursor-arrow-large.svg?v=20261011-16",
-  "/",
-  "/index.html",
-  "/projects.html",
-  "/gallery/",
-  "/css/gallery.css?v=20261011-16",
-  "/js/gallery.js?v=20261011-16",
-  "/demo.html",
-  "/data/projects.json?v=20261011-16",
-  "/js/demo.js?v=20261011-16",
-  "/js/project-demo-links.js?v=20261011-16",
-  "/resume.html",
-  "/css/portfolio.css?v=20261011-16",
-  "/js/portfolio.js?v=20261011-16",
-  "/js/inquiries.js?v=20261011-16",
-  "/css/future.css?v=20261011-16",
-  "/js/future.js?v=20261011-16",
-  "/js/site-preferences.js?v=20261011-16",
-  "/logo.svg?v=20261011-16",
-  "/favicon.svg?v=20261011-16",
-  "/css/immersive.css?v=20261011-16",
-  "/css/delivery.css?v=20261011-16",
-  "/css/premium.css?v=20261011-16",
-  "/js/premium.js?v=20261011-16",
-  "/js/immersive.js?v=20261011-16",
-  "/demos/aimforge-3d-trainer/vendor/three/three.module.js",
-  "/demos/browser/",
-  "/demos/browser/demo.css?v=20261011-16",
-  "/demos/browser/demo.js?v=20261011-16",
-  "/demos/browser/logic.js?v=20261011-16",
-  "/demos/browser/config.json?v=20261011-16",
-  "/manifest.json",
-  "/404.html"
+  "/js/maintenance-robots.js?v=20261203-crew1", "/js/cooling-fans.js?v=20261127-cooling1", "/images/journey/cooling-fan.webp",
+  "/css/portfolio-glass.css?v=20261127-1",
+  "/js/entrance-switch.js?v=20261126-switch1",
+  "/js/rack-hardware.js?v=20261126-metal1", "/js/project-rack-scene.js?v=20261203-crew1", "/images/journey/chassis.webp",
+  "/css/portfolio-actions.css?v=20261126-buttons2",
+  "/css/project-rack.css?v=20261127-cooling1", "/js/project-rack.js?v=20261203-crew1",
+  "/", "/index.html", "/services/", "/projects/", "/process/", "/about/", "/resume.html", "/contact/", "/404.html",
+  "/css/journey.css?v=20261203-flow1", "/js/journey.js?v=20261203-crew1", "/js/journey-world.js?v=20261203-crew1",
+  "/js/drawer-internals.js?v=20261127-chassis1", "/js/server-room.js?v=20261127-chassis1",
+  "/css/portfolio-shell.css?v=20261122-silent1", "/js/portfolio-shell.js?v=20261122-silent1", "/images/journey/server-room.webp?v=4",
+  "/css/minimal.css?v=20261118-9", "/js/page-atmosphere.js?v=20261118-9", "/images/journey/cloud-horizon.webp?v=1",
+  "/images/projects/calmspace-focus-room.jpg", "/js/portfolio.js?v=20261126-contact", "/js/inquiries.js?v=20261118-1",
+  "/css/page-transition.css?v=20261118-15", "/js/site-interactions.js?v=20261118-11", "/logo.svg?v=20261118-5", "/manifest.json"
 ];
 
+function bypassCache(pathname) {
+  if (pathname.startsWith("/projects/library/") || pathname.startsWith("/projects/run/")) return true;
+  return /^\/(?:api|admin|writing|case-studies|gallery|demos|work|sample-code|tools|evidence|solutions|brief|resume)(?:\/|$)/i.test(pathname)
+    || /^\/projects\/calmspace(?:\/|$)/i.test(pathname)
+    || /^\/images\/original-ui(?:\/|$)/i.test(pathname)
+    || /^\/(?:projects|project-simulator|demo|lab|status)\.html(?:\/|$)/i.test(pathname)
+    || pathname === "/data/projects.json";
+}
+
+function canCacheResponse(response) {
+  if (!response.ok || !response.url) return false;
+  const finalUrl = new URL(response.url);
+  return finalUrl.origin === self.location.origin
+    && !bypassCache(finalUrl.pathname)
+    && !/(?:^|,)\s*(?:no-store|private)\s*(?:=|,|$)/i.test(response.headers.get("Cache-Control") || "");
+}
+
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS.map(url => new Request(url, { cache: "reload" })))));
-  self.skipWaiting();
+  event.waitUntil((async () => {
+    const assets = await Promise.all(CORE_ASSETS.map(async (url) => {
+      const response = await fetch(url, { cache: "reload" });
+      if (!response.ok) throw new Error(`Could not precache ${url}`);
+      return { url, response };
+    }));
+    const cache = await caches.open(CACHE_NAME);
+    await Promise.all(assets
+      .filter(({ response }) => canCacheResponse(response))
+      .map(({ url, response }) => cache.put(url, response)));
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches
       .keys()
-      .then((keys) => Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))))
+      .then((keys) => Promise.all(keys
+        .filter((key) => key.startsWith("lw-portfolio-") && key !== CACHE_NAME)
+        .map((key) => caches.delete(key))))
       .then(() => self.clients.claim())
   );
 });
@@ -55,28 +62,31 @@ self.addEventListener("fetch", (event) => {
   const request = event.request;
   const url = new URL(request.url);
   if (request.method !== "GET" || url.origin !== self.location.origin) return;
-  if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/admin/') || (url.pathname.startsWith('/writing/') && url.pathname.endsWith('.php'))) return;
+  if (bypassCache(url.pathname)) return;
+  const cacheOptions = { cacheName: CACHE_NAME };
 
   if (request.mode === "navigate") {
     event.respondWith(
       fetch(request, { cache: "no-cache" })
         .then((response) => {
-          if (response.ok) {
+          if (canCacheResponse(response)) {
             const copy = response.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
           }
           return response;
         })
-        .catch(async () => (await caches.match(request)) || (await caches.match("/index.html")) || (await caches.match("/404.html")))
+        .catch(async () => (await caches.match(request, cacheOptions))
+          || (await caches.match("/index.html", cacheOptions))
+          || (await caches.match("/404.html", cacheOptions)))
     );
     return;
   }
 
   event.respondWith(
-    caches.match(request).then((cached) => {
+    caches.match(request, cacheOptions).then((cached) => {
       if (cached) return cached;
       return fetch(request).then((response) => {
-        if (response.ok && response.type === "basic") {
+        if (response.type === "basic" && canCacheResponse(response)) {
           const copy = response.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
         }

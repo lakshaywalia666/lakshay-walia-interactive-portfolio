@@ -1,7 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /admin/
 Disallow: /api/
 
 Sitemap: https://lakshaywalia.com/sitemap.xml
-Sitemap: https://lakshaywalia.com/writing/sitemap.php

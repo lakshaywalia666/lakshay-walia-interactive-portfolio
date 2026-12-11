@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="Try the Personal Network Shield dashboard. Edit sample device grants and DNS rules and export your policy." />
+    <meta name="theme-color" content="#142832" />
+    <title>Personal Network Shield · Portfolio demo</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <div id="shell" hidden>
+      <aside>
+        <div class="brand"><i class="mark"></i> Shield</div>
+        <div class="wordmark">NETWORK ADMINISTRATION</div>
+        <nav aria-label="Main navigation" id="nav"></nav>
+        <footer>
+          <span class="avatar">A</span>
+          <div>Administrator<small>Demo workspace</small></div>
+          <button id="logout" title="Reset demo workspace" aria-label="Reset demo workspace">↪</button>
+        </footer>
+      </aside>
+      <main>
+        <header>
+          <div class="crumb">Workspace <span>/</span> <b id="crumb">Overview</b></div>
+          <span class="local"><i></i> Demo · This tab</span>
+        </header>
+        <section class="page">
+          <div class="heading">
+            <div>
+              <p id="eyebrow" class="eyebrow"></p>
+              <h1 id="title"></h1>
+            </div>
+            <button id="primary" hidden></button>
+          </div>
+          <div id="content"></div>
+        </section>
+      </main>
+    </div>
+    <dialog id="dialog">
+      <form id="form">
+        <div class="heading">
+          <h2 id="formTitle"></h2>
+          <button type="button" id="close" class="quiet" aria-label="Close dialog">×</button>
+        </div>
+        <div id="fields"></div>
+        <p id="formError" class="error" role="alert"></p>
+        <div class="actions">
+          <button type="button" class="secondary" id="cancel">Cancel</button
+          ><button type="submit" id="submit">Save changes</button>
+        </div>
+      </form>
+    </dialog>
+    <p role="status" id="toast" hidden></p>
+  </body>
+</html>

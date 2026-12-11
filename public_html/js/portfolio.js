@@ -2,7 +2,7 @@
   "use strict";
 
   const root = document.documentElement;
-  const themeButton = document.querySelector("[data-theme-toggle]");
+  const themeButton = root.hasAttribute("data-portfolio-preferences") ? null : document.querySelector("[data-theme-toggle]");
   const menuButton = document.querySelector("[data-menu-toggle]");
   const navigation = document.querySelector("[data-site-nav]");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -10,7 +10,7 @@
   const setTheme = (theme, persist = false) => {
     root.dataset.theme = theme;
     const themeColor = document.querySelector('meta[name="theme-color"]');
-    if (themeColor) themeColor.content = theme === "dark" ? "#090b0a" : "#f4f6f0";
+    if (themeColor) themeColor.content = theme === "dark" ? "#10120f" : "#f5f3ea";
     if (themeButton) {
       themeButton.setAttribute("aria-label", theme === "dark" ? "Use light theme" : "Use dark theme");
       themeButton.setAttribute("aria-pressed", String(theme === "dark"));
@@ -24,7 +24,7 @@
     }
   };
 
-  setTheme(root.dataset.theme === "dark" ? "dark" : "light");
+  if (themeButton) setTheme(root.dataset.theme === "light" ? "light" : "dark");
 
   themeButton?.addEventListener("click", () => {
     setTheme(root.dataset.theme === "dark" ? "light" : "dark", true);
@@ -275,7 +275,7 @@
       } catch (error) {
         if (status) {
           status.classList.add("is-error");
-          status.textContent = `${error.message} You can also email hellolakshaywalia@gmail.com.`;
+          status.textContent = `${error.message} You can also email lakshaywaliatech@gmail.com.`;
         }
       } finally {
         submitButton?.removeAttribute("aria-busy");

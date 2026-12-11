@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><title>ansible/176-ansible-k3s-install.yml</title><style>body{background:#101416;color:#e5e7eb;padding:30px;font:14px/1.7 monospace}pre{white-space:pre-wrap}</style><h1>ansible/176-ansible-k3s-install.yml</h1><pre>- hosts: k3s
+  become: true
+  tasks:
+    - shell: curl -sfL https://get.k3s.io | sh -
+      args:
+        creates: /usr/local/bin/k3s
+</pre>

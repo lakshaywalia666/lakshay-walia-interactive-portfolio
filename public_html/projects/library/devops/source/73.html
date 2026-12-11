@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><title>scripts/database/126-postgres-restore.sh</title><style>body{background:#101416;color:#e5e7eb;padding:30px;font:14px/1.7 monospace}pre{white-space:pre-wrap}</style><h1>scripts/database/126-postgres-restore.sh</h1><pre>#!/usr/bin/env bash
+set -euo pipefail
+DB_NAME=&quot;${DB_NAME:-appdb}&quot;
+DB_USER=&quot;${DB_USER:-postgres}&quot;
+FILE=&quot;${1:-}&quot;
+[[ -f &quot;$FILE&quot; ]] || { echo &quot;Usage: $0 &lt;backup.sql.gz&gt;&quot;; exit 1; }
+gunzip -c &quot;$FILE&quot; | psql -U &quot;$DB_USER&quot; &quot;$DB_NAME&quot;
+</pre>

@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><title>ansible/173-ansible-postgres-setup.yml</title><style>body{background:#101416;color:#e5e7eb;padding:30px;font:14px/1.7 monospace}pre{white-space:pre-wrap}</style><h1>ansible/173-ansible-postgres-setup.yml</h1><pre>- hosts: all
+  become: true
+  tasks:
+    - apt:
+        name: postgresql
+        state: present
+        update_cache: true
+    - service:
+        name: postgresql
+        state: started
+        enabled: true
+</pre>

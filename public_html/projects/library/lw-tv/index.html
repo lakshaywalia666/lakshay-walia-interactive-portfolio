@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>LW TV | Browser app by Lakshay Walia</title>
+<link rel="canonical" href="https://lakshaywalia.com/projects/library/lw-tv/">
+<meta name="description" content="Navigate the project’s browser edition with the arrow keys and Enter.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lakshay Walia">
+<meta property="og:url" content="https://lakshaywalia.com/projects/library/lw-tv/">
+<meta property="og:title" content="LW TV | Browser app by Lakshay Walia">
+<meta property="og:description" content="Navigate the project’s browser edition with the arrow keys and Enter.">
+<meta property="og:image" content="https://lakshaywalia.com/projects/library/images/TV-APP.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LW TV | Browser app by Lakshay Walia">
+<meta name="twitter:description" content="Navigate the project’s browser edition with the arrow keys and Enter.">
+<meta name="twitter:image" content="https://lakshaywalia.com/projects/library/images/TV-APP.jpg">
+  <style>
+    :root {
+      --ink: #f7f4ff;
+      --muted: #bcb9cf;
+      --accent: #d9bdff;
+      --line: #af91e237;
+      --edge: clamp(24px, 5vw, 96px);
+      font: 16px/1.35 "Segoe UI", system-ui, sans-serif;
+      color: var(--ink);
+      background: #0d0c19;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; min-width: 320px; }
+    h1, h2, h3, p { margin: 0; }
+    [hidden] { display: none !important; }
+    button { color: inherit; font: inherit; cursor: pointer; }
+    button:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+      box-shadow: 0 0 24px #b784ff48;
+    }
+    .wallpaper {
+      position: fixed;
+      z-index: -1;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 79% 3%, #534075 0%, transparent 48%),
+        radial-gradient(ellipse at 3% 72%, #202446 0%, transparent 54%),
+        linear-gradient(145deg, #18172f, #0d0c19 74%);
+    }
+    .wallpaper::before, .wallpaper::after {
+      content: "";
+      position: absolute;
+      inset: auto -23% 38% -22%;
+      height: 61vh;
+      border-radius: 50%;
+      transform: rotate(-13deg);
+      border-bottom: 2px solid #d9caff4d;
+      box-shadow: 0 18px 48px #8a72d346, inset 0 -19px 77px #9377df40;
+    }
+    .wallpaper::after {
+      bottom: 35%;
+      transform: rotate(-17deg);
+      border-color: #9f84ee38;
+      box-shadow: 0 12px 68px #5d65b43b, inset 0 -20px 44px #9a83cf28;
+    }
+    .shell { width: min(100%, 1920px); margin: auto; padding: 30px var(--edge) 36px; }
+    header { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 18px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: clamp(22px, 1.65vw, 31px); white-space: nowrap; }
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: clamp(34px, 2.5vw, 48px);
+      height: clamp(34px, 2.5vw, 48px);
+      border-radius: 10px;
+      background: var(--accent);
+      color: #26133f;
+      font: 900 clamp(13px, 1.05vw, 20px)/1 system-ui, sans-serif;
+      letter-spacing: -.08em;
+    }
+    nav { display: flex; gap: 6px; }
+    .nav-button, .menu, .close {
+      border: 1px solid transparent;
+      background: transparent;
+      border-radius: 999px;
+      min-height: 42px;
+    }
+    .nav-button { padding: 8px 18px; color: var(--muted); font-size: clamp(16px, 1.2vw, 22px); font-weight: 650; white-space: nowrap; }
+    .nav-button[aria-current="page"] { color: var(--ink); background: #e0c8ff21; border-color: #e0c8ff29; }
+    .nav-button:hover, .menu:hover, .close:hover { background-color: #e0c8ff2a; color: var(--ink); }
+    .top-actions { display: flex; align-items: center; justify-self: end; gap: 17px; }
+    .clock { font-size: clamp(22px, 1.65vw, 31px); font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .menu, .close { min-width: 42px; padding: 0 12px; border-color: var(--line); background: #1a142a73; font-size: 21px; }
+    main { padding-top: clamp(35px, 7vh, 86px); }
+    main:has(#settings:not([hidden])) { padding-top: clamp(28px, 4.5vh, 52px); }
+    .home-hero { display: grid; grid-template-columns: minmax(0, 1fr) clamp(270px, 24vw, 435px); align-items: center; gap: 35px; }
+    .date { color: var(--accent); font-weight: 650; font-size: clamp(17px, 1.2vw, 23px); margin-bottom: 8px; }
+    h1 { font-size: clamp(42px, 4.4vw, 82px); font-weight: 650; line-height: 1.05; letter-spacing: -.052em; text-wrap: balance; }
+    .page-title { margin-bottom: 30px; font-size: clamp(42px, 4.35vw, 70px); }
+    #settings .page-title { margin-bottom: 22px; }
+    .weather {
+      width: 100%;
+      border: 1px solid #d7b7ff44;
+      padding: clamp(17px, 1.3vw, 24px);
+      border-radius: 19px;
+      background: linear-gradient(135deg, #3a2d54cf, #1f1934ee);
+      text-align: left;
+    }
+    .weather:hover { border-color: #dec7ff9c; }
+    .weather-top, .weather-data { display: flex; align-items: center; justify-content: space-between; gap: 13px; }
+    .weather-top { color: #e5daf2; font-size: clamp(14px, 1.1vw, 20px); font-weight: 650; margin-bottom: 10px; }
+    .open-icon { font-size: 18px; color: var(--accent); }
+    .weather-reading { display: flex; align-items: center; gap: 12px; }
+    .sun { font-size: 32px; color: #ffd58c; line-height: 1; }
+    .temperature { display: block; font-size: clamp(30px, 2.05vw, 39px); line-height: 1.05; font-weight: 650; letter-spacing: -.04em; }
+    .condition { color: var(--muted); font-size: clamp(14px, 1vw, 18px); }
+    .aqi { border-left: 1px solid #e2c5ff39; padding-left: 13px; color: #ffd39e; white-space: nowrap; font-size: clamp(13px, .9vw, 17px); }
+    .aqi strong { display: block; font-size: clamp(17px, 1.2vw, 22px); }
+    .favorites { margin-top: clamp(34px, 6vh, 76px); }
+    .section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 18px; margin-bottom: 17px; }
+    h2 { font-size: clamp(24px, 2.3vw, 36px); font-weight: 650; letter-spacing: -.035em; }
+    .count { color: var(--muted); font-size: 15px; }
+    .app-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .tile {
+      display: flex;
+      align-items: center;
+      gap: clamp(10px, 1.2vw, 24px);
+      min-width: 0;
+      min-height: clamp(88px, 17vh, 182px);
+      padding: clamp(12px, 1.55vw, 28px);
+      border: 1px solid var(--line);
+      border-radius: 19px;
+      background: radial-gradient(ellipse at 1% 0%, var(--tint, #3c2d57), transparent 79%), #1b192c;
+      text-align: left;
+      transition: background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+    }
+    .tile:hover { background-color: #302342; border-color: #d9bdff90; }
+    .tile:focus-visible { background-color: #302342; border-color: transparent; }
+    .app-icon {
+      display: grid;
+      place-items: center;
+      width: clamp(39px, 4.9vw, 78px);
+      aspect-ratio: 1;
+      flex: none;
+      border: 1px solid #ffffff26;
+      border-radius: 22%;
+      background: #110e19;
+      box-shadow: 0 7px 17px #0805114f;
+      font-weight: 800;
+    }
+    .label { min-width: 0; font-size: clamp(15px, 1.56vw, 25px); font-weight: 650; overflow-wrap: anywhere; }
+    .tile small { display: block; margin-top: 3px; color: var(--muted); font-size: 13px; font-weight: 500; }
+    .hotstar { background: linear-gradient(145deg, #008cff, #7135eb 62%, #a90b8c); font-size: clamp(24px, 3.6vw, 50px); color: #ffeccd; }
+    .lionsgate { font: 900 clamp(7px, .78vw, 12px)/1.1 system-ui, sans-serif; text-align: center; color: #f9ef78; }
+    .netflix { font: 900 clamp(30px, 4.4vw, 58px)/1 "Arial Black", system-ui, sans-serif; color: #fb1432; }
+    .play::before { content: ""; width: 55%; height: 58%; background: conic-gradient(from 15deg, #fbc64c 0 25%, #fa5b66 0 48%, #51bbff 0 78%, #50e59a 0); clip-path: polygon(3% 0, 100% 50%, 3% 100%); }
+    .prime { background: #0866c8; font: 750 clamp(9px, 1.25vw, 19px)/1 system-ui, sans-serif; }
+    .sony { background: linear-gradient(145deg, #121020 32%, #582bc6 54%, #b81e70 62%, #f4712e 82%, #271637); font: 900 clamp(13px, 1.85vw, 28px)/1 system-ui, sans-serif; }
+    .youtube::before { content: "▶"; display: grid; place-items: center; width: 75%; height: 52%; border-radius: 25%; background: #ff1741; color: white; font-size: clamp(12px, 1.65vw, 25px); padding-left: 2px; }
+    .browse { --tint: #362847; }
+    .browse .app-icon, .input-icon { background: #c6a5f317; color: var(--accent); font-size: clamp(20px, 2.4vw, 34px); }
+    .remote { display: flex; flex-wrap: wrap; gap: 11px 23px; margin-top: 25px; color: var(--muted); font-size: 14px; }
+    .remote span { display: inline-flex; align-items: center; gap: 8px; }
+    kbd { padding: 2px 7px; border-radius: 5px; border: 1px solid #dfcaff3d; color: var(--ink); background: #e0c8ff12; font: inherit; font-size: 12px; font-weight: 600; }
+    .settings-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .settings-group { border: 1px solid var(--line); border-radius: 21px; padding: 15px 18px; background: #1e1930d9; }
+    .settings-group h2 { font-size: clamp(22px, 1.5vw, 29px); margin: 0 5px 11px; }
+    .setting, .option {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      min-height: 47px;
+      padding: 10px 13px;
+      text-align: left;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      background: transparent;
+      font-size: clamp(16px, 1.1vw, 21px);
+      font-weight: 600;
+    }
+    .setting:hover, .option:hover, .option[aria-pressed="true"] { background: #dfc1ff17; }
+    .setting small { color: var(--muted); font-size: clamp(14px, .95vw, 17px); text-align: right; font-weight: 500; }
+    dialog {
+      width: min(92vw, 440px);
+      max-height: 85vh;
+      padding: 24px;
+      border-radius: 24px;
+      border: 1px solid #d7b7ff65;
+      background: #252036;
+      color: var(--ink);
+      box-shadow: 0 18px 85px #090611a8;
+    }
+    dialog::backdrop { background: #0806129e; }
+    .dialog-header { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 15px; }
+    dialog p { color: var(--muted); }
+    .weather-details { display: grid; grid-template-columns: auto 1fr; gap: 12px 24px; margin: 20px 0; }
+    .weather-details dd { margin: 0; text-align: right; color: var(--accent); }
+    .shell:has(#settings:not([hidden])) { padding-bottom: 14px; }
+    @media (max-width: 1000px) { .nav-button { padding-inline: 12px; } }
+    @media (max-width: 760px) {
+      header { grid-template-columns: 1fr 1fr; }
+      nav { grid-column: 1 / -1; grid-row: 2; flex-wrap: wrap; }
+      .home-hero { grid-template-columns: 1fr; gap: 21px; }
+      .weather { max-width: 380px; }
+      .app-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .settings-grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <div class="wallpaper" aria-hidden="true"></div>
+  <div class="shell">
+    <header>
+      <div class="brand"><span class="brand-mark" aria-hidden="true">LW</span>LW TV</div>
+      <nav aria-label="Launcher">
+        <button class="nav-button" data-page="home" aria-current="page">Home</button>
+        <button class="nav-button" data-page="apps">All apps</button>
+        <button class="nav-button" data-page="inputs">Inputs</button>
+        <button class="nav-button" data-page="settings">Settings</button>
+      </nav>
+      <div class="top-actions">
+        <time class="clock" datetime="10:48">10:48 AM</time>
+        <button id="quick" class="menu" aria-label="Quick settings">≡</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="home" aria-labelledby="greeting">
+        <div class="home-hero">
+          <div>
+            <p class="date">Monday, 9 November</p>
+            <h1 id="greeting">Good morning</h1>
+          </div>
+          <button class="weather" id="weather" aria-label="New Delhi weather details, 25 degrees, clear, estimated Indian AQI 238, poor">
+            <span class="weather-top">New Delhi <span class="open-icon" aria-hidden="true">↗</span></span>
+            <span class="weather-data">
+              <span class="weather-reading"><span class="sun" aria-hidden="true">☀</span><span><strong class="temperature">25°C</strong><span class="condition">Clear</span></span></span>
+              <span class="aqi"><strong>238 AQI</strong>Poor · estimated</span>
+            </span>
+          </button>
+        </div>
+        <section class="favorites" aria-labelledby="favorites-title">
+          <div class="section-heading"><h2 id="favorites-title">Favorites</h2><span class="count">7 pinned</span></div>
+          <div class="app-grid" id="favorites"></div>
+        </section>
+      </section>
+      <section id="apps" aria-labelledby="apps-title" hidden>
+        <h1 class="page-title" id="apps-title">All apps</h1>
+        <div class="app-grid" id="installed"></div>
+      </section>
+      <section id="inputs" aria-labelledby="inputs-title" hidden>
+        <h1 class="page-title" id="inputs-title">Inputs</h1>
+        <div class="app-grid">
+          <button class="tile" data-input="HDMI 1"><span class="app-icon input-icon" aria-hidden="true">1</span><span class="label">HDMI 1<small>Connected</small></span></button>
+          <button class="tile" data-input="HDMI 2"><span class="app-icon input-icon" aria-hidden="true">2</span><span class="label">HDMI 2<small>No signal</small></span></button>
+          <button class="tile" data-input="Live TV"><span class="app-icon input-icon" aria-hidden="true">▣</span><span class="label">Live TV<small>TV tuner</small></span></button>
+        </div>
+      </section>
+      <section id="settings" aria-labelledby="settings-title" hidden>
+        <h1 class="page-title" id="settings-title">Settings</h1>
+        <div class="settings-grid" id="groups"></div>
+      </section>
+    </main>
+
+    <footer class="remote" aria-label="Preview controls">
+      <span><kbd>↑ ↓ ← →</kbd> Move</span>
+      <span><kbd>Enter</kbd> Select</span>
+      <span><kbd>Esc</kbd> Back</span>
+    </footer>
+  </div>
+
+  <dialog aria-labelledby="dialog-title">
+    <div class="dialog-header"><h2 id="dialog-title"></h2><button class="close" aria-label="Close">×</button></div>
+    <div id="dialog-body"></div>
+  </dialog>
+
+  <script>
+    const sampleApps = [
+      ['Netflix', 'netflix', 'N', '#542037'],
+      ['Prime Video', 'prime', 'prime', '#1b3b66'],
+      ['YouTube', 'youtube', '', '#51203a'],
+      ['JioHotstar', 'hotstar', '✦', '#302b64'],
+      ['Sony LIV', 'sony', 'LIV', '#4b284d'],
+      ['Lionsgate Play', 'lionsgate', 'LIONSGATE PLAY', '#193d3b'],
+      ['Play Store', 'play', '', '#203d46']
+    ];
+    const settingsGroups = {
+      Appearance: {
+        'Color theme': ['Amethyst', 'Aurora', 'Midnight', 'Rosewood', 'Ember'],
+        Wallpaper: ['Aurora', 'Misty Mountains', 'Flowing Silk', 'Abstract Landscape'],
+        'Glass finish': ['Smoked Glass', 'Frosted Glass', 'Obsidian'],
+        'App tile size': ['Large', 'Standard', 'Compact'],
+        'Icon size': ['Medium', 'Small', 'Large'],
+        'Reset appearance': 'Restore defaults'
+      },
+      'Lighting & motion': {
+        'Scene lighting': ['Automatic', 'Daylight', 'Evening', 'Night', 'Theme colors'],
+        'Ambient light': ['Balanced', 'Off', 'Soft', 'Vivid'],
+        '3D depth': ['Moderate', 'Flat', 'Gentle', 'Pronounced'],
+        Motion: ['Subtle', 'Off', 'Standard', 'Full']
+      },
+      'Home & weather': {
+        'Personal greeting': 'Add your name',
+        'Weather on Home': ['On', 'Off'],
+        'Weather location': 'New Delhi',
+        'Clock design': ['Floating Digital', 'Glass Analog', 'Aurora Clock'],
+        'Idle clock': ['After 30 minutes', 'Off', 'After 1 minute', 'After 2 minutes', 'After 5 minutes', 'After 10 minutes'],
+        'Open idle clock': 'Preview'
+      },
+      'TV & system': {
+        'TV settings': 'Network, sound and device',
+        'Default Home app': 'Choose launcher'
+      }
+    };
+    const $ = selector => document.querySelector(selector);
+    const make = (tag, className, value = '') => {
+      const element = document.createElement(tag);
+      element.className = className;
+      element.textContent = value;
+      return element;
+    };
+    const tabs = [...document.querySelectorAll('[data-page]')];
+    const dialog = $('dialog');
+    const dialogBody = $('#dialog-body');
+    const lastFocus = new Map();
+    let page = 'home';
+    let dialogTrigger;
+
+    function openDialog(title, body) {
+      dialogTrigger = document.activeElement;
+      $('#dialog-title').textContent = title;
+      dialogBody.replaceChildren(...body);
+      dialog.showModal();
+      (dialogBody.querySelector('button') || $('.close')).focus();
+    }
+
+    function showMessage(title, message) {
+      openDialog(title, [make('p', '', message)]);
+    }
+
+    function showPage(target) {
+      for (const tab of tabs) {
+        const active = tab.dataset.page === target;
+        if (active) tab.setAttribute('aria-current', 'page');
+        else tab.removeAttribute('aria-current');
+        document.getElementById(tab.dataset.page).hidden = !active;
+      }
+      page = target;
+      window.scrollTo(0, 0);
+      (lastFocus.get(page) || $(`#${page} button`)).focus();
+    }
+
+    function appTile(name, logoClass, mark, tint, action) {
+      const button = make('button', 'tile');
+      button.style.setProperty('--tint', tint);
+      const icon = make('span', `app-icon ${logoClass}`, mark);
+      icon.setAttribute('aria-hidden', 'true');
+      button.append(icon, make('span', 'label', name));
+      button.addEventListener('click', action);
+      return button;
+    }
+
+    function weatherDetails() {
+      const details = make('dl', 'weather-details');
+      for (const [label, value] of [['Conditions', '25°C · Clear'], ['Indian AQI', '238 · Poor'], ['Model time', '9 Nov · 10:30 AM']]) {
+        details.append(make('dt', '', label), make('dd', '', value));
+      }
+      openDialog('New Delhi weather', [details, make('p', '', 'Sample readings from the existing launcher screenshots.')]);
+    }
+
+    function settingRow(name, description) {
+      const row = make('button', 'setting');
+      const value = make('small', '', Array.isArray(description) ? description[0] : description);
+      row.append(make('span', '', name), value);
+      row.addEventListener('click', () => {
+        if (!Array.isArray(description)) {
+          showMessage(name, 'This action is available in the Android TV app.');
+          return;
+        }
+        const group = make('div', '');
+        group.setAttribute('role', 'group');
+        group.setAttribute('aria-label', name);
+        for (const choice of description) {
+          const option = make('button', 'option', choice);
+          const selected = choice === value.textContent;
+          option.setAttribute('aria-pressed', String(selected));
+          option.classList.toggle('chosen', selected);
+          option.addEventListener('click', () => {
+            value.textContent = choice;
+            if (name === 'Weather on Home') {
+              $('#weather').hidden = choice === 'Off';
+              if (choice === 'Off' && lastFocus.get('home') === $('#weather')) lastFocus.delete('home');
+            }
+            dialog.close();
+          });
+          group.append(option);
+        }
+        openDialog(name, [group]);
+        group.querySelector('.chosen').focus();
+      });
+      return row;
+    }
+
+    function directionTarget(current, dx, dy) {
+      const scope = dialog.open ? dialog : document;
+      const origin = current.getBoundingClientRect();
+      const originX = origin.left + origin.width / 2;
+      const originY = origin.top + origin.height / 2;
+      let best;
+      let bestScore = Infinity;
+      for (const candidate of scope.querySelectorAll('button')) {
+        if (candidate === current || !candidate.getClientRects().length) continue;
+        const rect = candidate.getBoundingClientRect();
+        const x = rect.left + rect.width / 2 - originX;
+        const y = rect.top + rect.height / 2 - originY;
+        const forward = dx * x + dy * y;
+        const sideways = Math.abs(dx * y + dy * x);
+        const overlaps = dx ? Math.min(origin.bottom, rect.bottom) > Math.max(origin.top, rect.top)
+          : Math.min(origin.right, rect.right) > Math.max(origin.left, rect.left);
+        if (forward <= 8 || (dx && !overlaps)) continue;
+        const score = forward + sideways * 1.4 + (overlaps ? 0 : 180);
+        if (score < bestScore) {
+          best = candidate;
+          bestScore = score;
+        }
+      }
+      return best;
+    }
+
+    function returnFocus() {
+      const trigger = dialogTrigger;
+      dialogTrigger = null;
+      if (trigger?.getClientRects().length) trigger.focus();
+    }
+
+    for (const app of sampleApps) {
+      $('#favorites').append(appTile(...app, () => showMessage(app[0], 'Selecting this tile opens the app on Android TV.')));
+    }
+    const browse = appTile('Browse apps', '', '↗', '#3b2d54', () => showPage('apps'));
+    browse.classList.add('browse');
+    $('#favorites').append(browse);
+    for (const app of [...sampleApps].sort((a, b) => a[0].localeCompare(b[0]))) {
+      $('#installed').append(appTile(...app, () => showMessage(app[0], 'Selecting this tile opens the app on Android TV.')));
+    }
+    for (const [groupName, settings] of Object.entries(settingsGroups)) {
+      const group = make('section', 'settings-group');
+      group.append(make('h2', '', groupName));
+      for (const [name, description] of Object.entries(settings)) group.append(settingRow(name, description));
+      $('#groups').append(group);
+    }
+
+    for (const tab of tabs) tab.addEventListener('click', () => showPage(tab.dataset.page));
+    for (const input of document.querySelectorAll('[data-input]')) {
+      input.addEventListener('click', () => showMessage(input.dataset.input, 'This input opens on compatible Android TV hardware.'));
+    }
+    $('#weather').addEventListener('click', weatherDetails);
+    $('#quick').addEventListener('click', () => {
+      const actions = [['Appearance', 'settings'], ['HDMI inputs', 'inputs']].map(([label, target]) => {
+        const button = make('button', 'option', label);
+        button.addEventListener('click', () => {
+          dialogTrigger = null;
+          dialog.close();
+          showPage(target);
+        });
+        return button;
+      });
+      openDialog('Quick settings', actions);
+    });
+    $('.close').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', returnFocus);
+    $('main').addEventListener('focusin', event => lastFocus.set(page, event.target));
+    document.addEventListener('keydown', event => {
+      const direction = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }[event.key];
+      if (direction) {
+        event.preventDefault();
+        const active = document.activeElement;
+        const next = active instanceof HTMLButtonElement ? directionTarget(active, ...direction) : $(`#${page} button`);
+        next?.focus();
+      } else if (event.key === 'Escape' && !dialog.open && page !== 'home') {
+        event.preventDefault();
+        showPage('home');
+      }
+    });
+    $('#favorites button').focus({ preventScroll: true });
+  </script>
+</body>
+</html>

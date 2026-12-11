@@ -1,0 +1,5 @@
+DirectoryIndex entry.php
+RewriteEngine On
+RewriteRule ^$ entry.php [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^ entry.php [L]

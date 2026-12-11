@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><title>docker-compose/46-compose-node-postgres/docker-compose.yml</title><style>body{background:#101416;color:#e5e7eb;padding:30px;font:14px/1.7 monospace}pre{white-space:pre-wrap}</style><h1>docker-compose/46-compose-node-postgres/docker-compose.yml</h1><pre>services:
+  node:
+    image: node:22-alpine
+    working_dir: /app
+    command: sh -c &quot;npm install &amp;&amp; npm run dev&quot;
+    ports: [&quot;3000:3000&quot;]
+    volumes: [&quot;./app:/app&quot;]
+    depends_on: [postgres]
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: appdb
+      POSTGRES_USER: appuser
+      POSTGRES_PASSWORD: ${DEMO_DB_PASSWORD:?Set DEMO_DB_PASSWORD}
+</pre>

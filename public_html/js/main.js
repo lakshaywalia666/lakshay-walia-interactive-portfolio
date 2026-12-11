@@ -177,7 +177,7 @@
       } catch (error) {
         if (contactStatus) {
           contactStatus.classList.add("is-error");
-          contactStatus.textContent = `${error.message} You can also email hellolakshaywalia@gmail.com.`;
+          contactStatus.textContent = `${error.message} You can also email lakshaywaliatech@gmail.com.`;
         }
       } finally {
         if (submitButton) {

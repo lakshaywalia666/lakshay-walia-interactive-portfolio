@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <script src="/js/site-preferences.js?v=20261011-16"></script>
+    <script src="/js/site-preferences.js?v=20261117-2"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lakshay Walia | Cloud Cost vs. Reliability Architecture Calculator</title>
@@ -23,7 +23,7 @@
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
-        
+
         body {
             background-color: var(--bg);
             color: var(--text-main);
@@ -109,7 +109,7 @@
             flex-direction: column;
             gap: 0.75rem;
         }
-        
+
         .option-label {
             display: flex;
             align-items: center;
@@ -122,7 +122,7 @@
         }
 
         .option-label:hover { border-color: var(--cyan); }
-        
+
         input[type="radio"] { margin-right: 1rem; accent-color: var(--cyan); width: 1.2rem; height: 1.2rem; }
         input[type="radio"]:checked + .option-text { color: var(--cyan); font-weight: 600; }
         input[type="radio"]:checked ~ .option-label { border-color: var(--cyan); box-shadow: 0 0 10px var(--glow); }
@@ -157,7 +157,7 @@
             align-items: baseline;
             gap: 0.5rem;
         }
-        
+
         .cost-display span { font-size: 1.2rem; color: var(--text-muted); font-weight: 400; }
 
         .breakdown {
@@ -251,11 +251,12 @@
     <link rel="stylesheet" href="/css/glass-labs.css?v=20260730-4">
     <link rel="stylesheet" href="/css/site-unified.css?v=20260806-2">
   <link rel="stylesheet" href="/css/future.css?v=20261011-16">
-<link rel="stylesheet" href="/css/immersive.css?v=20261011-16">
-<link rel="stylesheet" href="/css/premium.css?v=20261011-16">
-<link rel="stylesheet" href="/css/pages.css?v=20261011-16"><script defer src="/js/page-navigation.js?v=20261011-16"></script><script defer src="/js/cursor.js?v=20261011-16"></script>
+
+
+<link rel="stylesheet" href="/css/pages.css?v=20261112-1"><script defer src="/js/page-navigation.js?v=20261117-2"></script>
+<link rel="stylesheet" href="/css/editorial.css?v=20261117-2">
 </head>
-<body><div class="site-entry" data-site-loader role="status" aria-label="Loading portfolio"><div class="entry-shell"><div class="entry-orbit"><img src="/logo.svg?v=20261011-16" alt="" width="58" height="58"></div><strong class="entry-name">Lakshay Walia</strong><span class="entry-caption">BUILDING WHAT’S NEXT.</span><div class="entry-line" aria-hidden="true"><i></i></div></div></div><noscript><style>.site-entry{display:none!important}</style></noscript><div class="page-aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<body>
     <nav>
         <a href="../index.html">← Back to Portfolio</a>
         <div style="font-size: 0.9rem; color: var(--text-muted);">Cloud Architecture Calculator</div>
@@ -351,7 +352,7 @@
         <!-- Right Panel: Output -->
         <div class="panel output-panel">
             <div class="tier-badge" id="tierBadge">Tier 1: Minimalist Setup</div>
-            
+
             <div class="cost-display">
                 <span style="color:var(--text-main)">$</span><span id="totalCost" style="color:var(--text-main); font-size: 3rem;">35</span> 
                 <span id="hostingLabel">/ mo on AWS</span>
@@ -388,7 +389,7 @@
             // Get inputs
             const traffic = parseInt(document.getElementById('traffic').value);
             document.getElementById('trafficVal').innerText = traffic.toLocaleString() + ' req/day';
-            
+
             const sla = document.querySelector('input[name="sla"]:checked').value;
             const hosting = document.querySelector('input[name="hosting"]:checked').value;
             const db = document.querySelector('input[name="db"]:checked').value;
@@ -428,7 +429,7 @@
             // Update UI
             document.getElementById('totalCost').innerText = Math.round(total).toLocaleString();
             document.getElementById('hostingLabel').innerText = '/ mo on ' + hostName;
-            
+
             document.getElementById('costCompute').innerText = '$' + Math.round(computeBase).toLocaleString();
             document.getElementById('costDb').innerText = '$' + Math.round(dbBase).toLocaleString();
             document.getElementById('costBw').innerText = '$' + Math.round(bwBase).toLocaleString();
@@ -491,5 +492,5 @@
         // Initialize
         updateCalculator();
     </script>
-<div class="route-curtain" data-route-curtain role="status" aria-hidden="true"><img src="/logo.svg?v=20261011-16" alt="" width="40" height="40"><span>Opening page…</span></div><script defer src="/js/premium.js?v=20261011-16"></script></body>
+</body>
 </html>

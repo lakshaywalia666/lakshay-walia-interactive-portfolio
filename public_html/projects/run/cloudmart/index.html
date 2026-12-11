@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CloudMart | Live demo by Lakshay Walia</title>
+<link rel="canonical" href="https://lakshaywalia.com/projects/run/cloudmart/">
+<meta name="description" content="Place a sample order and run the worker to see it change from pending to processed.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lakshay Walia">
+<meta property="og:url" content="https://lakshaywalia.com/projects/run/cloudmart/">
+<meta property="og:title" content="CloudMart | Live demo by Lakshay Walia">
+<meta property="og:description" content="Place a sample order and run the worker to see it change from pending to processed.">
+<meta property="og:image" content="https://lakshaywalia.com/projects/library/images/cloudmart-async-order-pipeline.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CloudMart | Live demo by Lakshay Walia">
+<meta name="twitter:description" content="Place a sample order and run the worker to see it change from pending to processed.">
+<meta name="twitter:image" content="https://lakshaywalia.com/projects/library/images/cloudmart-async-order-pipeline.jpg"><link rel="stylesheet" href="../demo.css"><main><a href="/projects/library/">← Project library</a><h1>CloudMart</h1><p>Place a sample order, then refresh its status. The FastAPI routes and worker use a session-specific SQLite queue on this host.</p><form><label>Product <select id="product"></select></label><label>Quantity<input type="number" value="1" min="1" max="999" required id="quantity"></label><button>Place order</button></form><section><h2>Orders</h2><button id="refresh">Refresh status</button><pre id="orders" aria-live="polite"></pre></section><a href="openapi.json">API schema</a></main><script src="orders.js"></script></html>

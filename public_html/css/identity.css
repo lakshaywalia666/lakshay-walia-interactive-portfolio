@@ -1,0 +1,51 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Geist:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap");
+
+:root,
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #10120f;
+  --surface: #191c17;
+  --surface-soft: #22271d;
+  --text: #f5f3e9;
+  --muted: #babeb0;
+  --line: #373d32;
+  --line-strong: #666f60;
+  --accent: #c3f477;
+  --accent-strong: #dcffa6;
+  --accent-soft: #2b3820;
+  --success: #b3df91;
+  --danger: #ff9d83;
+  --amber: #ffad69;
+  --header: #10120ff0;
+  --button-ink: #151b10;
+  --ink-button: #c3f477;
+  --accent-rgb: 195, 244, 119;
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f5f3ea;
+  --surface: #fffdf6;
+  --surface-soft: #eaece0;
+  --text: #191d16;
+  --muted: #50564a;
+  --line: #ccd0c2;
+  --line-strong: #818a77;
+  --accent: #41601d;
+  --accent-strong: #283e13;
+  --accent-soft: #e0ecc8;
+  --success: #386347;
+  --danger: #a52e2a;
+  --amber: #8d4617;
+  --header: #f5f3eaf0;
+  --button-ink: #fffdf6;
+  --ink-button: #283e13;
+  --accent-rgb: 65, 96, 29;
+}
+
+:root {
+  --body-font: Geist, "Segoe UI", sans-serif;
+  --display-font: "Bricolage Grotesque", Geist, "Segoe UI", sans-serif;
+  --serif-font: "Instrument Serif", Georgia, serif;
+  --mono-font: "IBM Plex Mono", Consolas, monospace;
+}

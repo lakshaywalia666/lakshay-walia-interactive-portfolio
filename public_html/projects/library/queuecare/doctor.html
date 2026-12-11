@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QueueCare · Doctor Dashboard</title>
+    
+<style>
+    :root { --bg: #121212; --card: #1e1e1e; --text: #ffffff; --primary: #3b82f6; --success: #22c55e; --danger: #ef4444; }
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: var(--bg); color: var(--text); margin: 0; padding: 20px; display: flex; flex-direction: column; align-items: center; }
+    .container { background-color: var(--card); padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.5); width: 100%; max-width: 400px; text-align: center; }
+    h1, h2, h3 { margin-top: 0; }
+    input { width: 90%; padding: 12px; margin-bottom: 20px; border-radius: 6px; border: 1px solid #333; background: #2a2a2a; color: white; font-size: 16px; }
+    button { width: 100%; padding: 12px; border: none; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; transition: 0.2s; color: white; margin-bottom: 10px; }
+    button.primary { background-color: var(--primary); }
+    button.primary:hover { background-color: #2563eb; }
+    button.success { background-color: var(--success); }
+    button.danger { background-color: var(--danger); }
+    .status-box { background: #2a2a2a; padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+    .big-number { font-size: 48px; font-weight: bold; color: var(--primary); margin: 10px 0; }
+    .pulse { animation: pulse-green 1.5s infinite; border: 2px solid var(--success); }
+    @keyframes pulse-green { 0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); } 70% { box-shadow: 0 0 0 15px rgba(34, 197, 94, 0); } 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); } }
+    .patient-list { text-align: left; margin-top: 20px; max-height: 250px; overflow-y: auto; }
+    .patient-item { padding: 10px; border-bottom: 1px solid #333; display: flex; justify-content: space-between; }
+    .active-patient { color: var(--success); font-weight: bold; }
+</style>
+
+</head>
+<body>
+    <div class="container" style="max-width: 600px;">
+        <h2>👨‍⚕️ QueueCare Doctor Dashboard</h2>
+        
+        <div class="status-box">
+            <p>Currently Serving</p>
+            <div class="big-number" id="current-token">--</div>
+        </div>
+
+        <button class="success" onclick="callNext()">🔊 Call Next Patient</button>
+        <button class="danger" onclick="resetQueue()">⚠️ Reset Queue</button>
+
+        <div class="patient-list" id="patient-list">
+            </div>
+    </div>
+
+    <script>
+        async function fetchQueue() {
+            const res = await fetch('./api.php?action=status');
+            const data = await res.json();
+            
+            document.getElementById('current-token').innerText = "#" + data.current_token;
+            
+            let listHTML = "<h3>Queue List</h3>";
+            if (data.queue.length === 0) listHTML += "<p>No patients in queue.</p>";
+            
+            const escapeText = text => String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+            data.queue.forEach(p => {
+                let isActive = p.token == data.current_token ? "active-patient" : "";
+                let status = p.token < data.current_token ? "(Done)" : "";
+                if (p.token == data.current_token) status = "👈 Serving";
+                
+                listHTML += `<div class="patient-item ${isActive}">
+                    <span><b>#${p.token}</b> ${escapeText(p.name)}</span>
+                    <span>${status}</span>
+                </div>`;
+            });
+            
+            document.getElementById('patient-list').innerHTML = listHTML;
+        }
+
+        async function callNext() {
+            await fetch('./api.php?action=next', {method: 'POST'});
+            fetchQueue();
+        }
+
+        async function resetQueue() {
+            if(confirm("Are you sure? This will wipe the queue and reset all patient screens.")) {
+                await fetch('./api.php?action=reset', {method: 'POST'});
+                fetchQueue();
+            }
+        }
+
+        fetchQueue();
+        setInterval(fetchQueue, 2000);
+    </script>
+<a style="display:block;padding:12px;color:inherit;text-align:center" href="./">Open patient screen</a></body>
+</html>

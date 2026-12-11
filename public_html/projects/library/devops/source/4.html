@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><title>ansible/169-ansible-install-docker.yml</title><style>body{background:#101416;color:#e5e7eb;padding:30px;font:14px/1.7 monospace}pre{white-space:pre-wrap}</style><h1>ansible/169-ansible-install-docker.yml</h1><pre>- hosts: all
+  become: true
+  tasks:
+    - apt:
+        name: [ca-certificates, curl, gnupg]
+        update_cache: true
+    - shell: curl -fsSL https://get.docker.com | sh
+      args:
+        creates: /usr/bin/docker
+</pre>

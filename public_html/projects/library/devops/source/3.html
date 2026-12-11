@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><title>setup.sh</title><style>body{background:#101416;color:#e5e7eb;padding:30px;font:14px/1.7 monospace}pre{white-space:pre-wrap}</style><h1>setup.sh</h1><pre>#!/usr/bin/env bash
+set -euo pipefail
+find scripts homelab-gitops-platform ultra-pro-projects -name &quot;*.sh&quot; -exec chmod +x {} \;
+echo &quot;Scripts are executable.&quot;
+echo &quot;Try: ./scripts/linux/01-system-info.sh&quot;
+</pre>

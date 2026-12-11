@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <script src="/js/site-preferences.js?v=20261011-16"></script>
+    <script src="/js/site-preferences.js?v=20261117-2"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lakshay Walia | DevOps Security & Dockerfile Linter</title>
@@ -305,11 +305,12 @@
     <link rel="stylesheet" href="/css/glass-labs.css?v=20260730-4">
     <link rel="stylesheet" href="/css/site-unified.css?v=20260806-2">
   <link rel="stylesheet" href="/css/future.css?v=20261011-16">
-<link rel="stylesheet" href="/css/immersive.css?v=20261011-16">
-<link rel="stylesheet" href="/css/premium.css?v=20261011-16">
-<link rel="stylesheet" href="/css/pages.css?v=20261011-16"><script defer src="/js/page-navigation.js?v=20261011-16"></script><script defer src="/js/cursor.js?v=20261011-16"></script>
+
+
+<link rel="stylesheet" href="/css/pages.css?v=20261112-1"><script defer src="/js/page-navigation.js?v=20261117-2"></script>
+<link rel="stylesheet" href="/css/editorial.css?v=20261117-2">
 </head>
-<body><div class="site-entry" data-site-loader role="status" aria-label="Loading portfolio"><div class="entry-shell"><div class="entry-orbit"><img src="/logo.svg?v=20261011-16" alt="" width="58" height="58"></div><strong class="entry-name">Lakshay Walia</strong><span class="entry-caption">BUILDING WHAT’S NEXT.</span><div class="entry-line" aria-hidden="true"><i></i></div></div></div><noscript><style>.site-entry{display:none!important}</style></noscript><div class="page-aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<body>
 
     <nav class="navbar">
         <a href="../index.html" class="navbar-brand">
@@ -353,9 +354,9 @@ RUN npm install
 CMD ["npm", "start"]
                 </textarea>
             </div>
-            
+
             <button class="btn-audit" onclick="runAudit('docker')">🔍 Run Security & Performance Audit</button>
-            
+
             <div id="docker-progress" class="progress-container">
                 <h3 id="docker-status">Scanning layers for vulnerabilities...</h3>
                 <div class="progress-bar-wrap">
@@ -481,9 +482,9 @@ resource "aws_security_group" "web_sg" {
 }
                 </textarea>
             </div>
-            
+
             <button class="btn-audit" onclick="runAudit('aws')">🔍 Run Cloud Security Audit</button>
-            
+
             <div id="aws-progress" class="progress-container">
                 <h3 id="aws-status">Analyzing Terraform plan for misconfigurations...</h3>
                 <div class="progress-bar-wrap">
@@ -571,10 +572,10 @@ resource "aws_security_group" "web_sg" {
         function switchTab(tabId) {
             document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
             document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
-            
+
             event.target.classList.add('active');
             document.getElementById(tabId + '-tab').classList.add('active');
-            
+
             // Reset results when switching
             document.getElementById(tabId + '-results').style.display = 'none';
             document.getElementById(tabId + '-progress').style.display = 'none';
@@ -585,11 +586,11 @@ resource "aws_security_group" "web_sg" {
             const bar = document.getElementById(type + '-bar');
             const results = document.getElementById(type + '-results');
             const status = document.getElementById(type + '-status');
-            
+
             progress.style.display = 'block';
             results.style.display = 'none';
             bar.style.width = '0%';
-            
+
             const messages = [
                 "Analyzing syntax...",
                 "Running static application security testing (SAST)...",
@@ -599,15 +600,15 @@ resource "aws_security_group" "web_sg" {
 
             let width = 0;
             let msgIdx = 0;
-            
+
             const interval = setInterval(() => {
                 width += 2;
                 bar.style.width = width + '%';
-                
+
                 if (width % 25 === 0 && msgIdx < messages.length) {
                     status.textContent = messages[msgIdx++];
                 }
-                
+
                 if (width >= 100) {
                     clearInterval(interval);
                     setTimeout(() => {
@@ -622,7 +623,7 @@ resource "aws_security_group" "web_sg" {
             const el = document.getElementById(id);
             el.select();
             document.execCommand('copy');
-            
+
             const btn = event.target;
             const originalText = btn.textContent;
             btn.textContent = '✅ Copied!';
@@ -631,5 +632,5 @@ resource "aws_security_group" "web_sg" {
             }, 2000);
         }
     </script>
-<div class="route-curtain" data-route-curtain role="status" aria-hidden="true"><img src="/logo.svg?v=20261011-16" alt="" width="40" height="40"><span>Opening page…</span></div><script defer src="/js/premium.js?v=20261011-16"></script></body>
+</body>
 </html>

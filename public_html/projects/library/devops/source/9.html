@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><title>ansible/174-ansible-monitoring-agent.yml</title><style>body{background:#101416;color:#e5e7eb;padding:30px;font:14px/1.7 monospace}pre{white-space:pre-wrap}</style><h1>ansible/174-ansible-monitoring-agent.yml</h1><pre>- hosts: all
+  become: true
+  tasks:
+    - debug:
+        msg: &quot;Install node_exporter here or call scripts/monitoring/107-install-node-exporter.sh&quot;
+</pre>

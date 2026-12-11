@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><title>scripts/database/125-postgres-backup.sh</title><style>body{background:#101416;color:#e5e7eb;padding:30px;font:14px/1.7 monospace}pre{white-space:pre-wrap}</style><h1>scripts/database/125-postgres-backup.sh</h1><pre>#!/usr/bin/env bash
+set -euo pipefail
+DB_NAME=&quot;${DB_NAME:-appdb}&quot;
+DB_USER=&quot;${DB_USER:-postgres}&quot;
+BACKUP_DIR=&quot;${BACKUP_DIR:-./backups/postgres}&quot;
+mkdir -p &quot;$BACKUP_DIR&quot;
+FILE=&quot;$BACKUP_DIR/${DB_NAME}-$(date +%F-%H%M%S).sql.gz&quot;
+pg_dump -U &quot;$DB_USER&quot; &quot;$DB_NAME&quot; | gzip &gt; &quot;$FILE&quot;
+echo &quot;Backup created: $FILE&quot;
+</pre>

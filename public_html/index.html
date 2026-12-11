@@ -3,174 +3,161 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script>
-    (() => {
-      try {
-        const saved = localStorage.getItem("lw-theme");
-        document.documentElement.dataset.theme = (saved === "light" || saved === "dark") ? saved : "dark";
-      } catch { document.documentElement.dataset.theme = "dark"; }
-    })();
-  </script>
-  <title>Lakshay Walia — Cloud, DevOps & AI Engineer</title>
-  <meta name="description" content="Portfolio of Lakshay Walia: cloud platforms, DevOps automation, Kubernetes, security engineering, applied AI, and operator-ready software.">
-  <meta name="author" content="Lakshay Walia">
-  <meta name="theme-color" content="#090b0a">
-  <link rel="canonical" href="https://lakshaywalia.com/">
-  <link rel="icon" href="/favicon.svg?v=20261011-16" type="image/svg+xml">
+  <meta name="theme-color" content="#263a49">
+  <title>Lakshay Walia | Software &amp; DevOps Engineer in Delhi</title>
+<link rel="canonical" href="https://lakshaywalia.com/">
+<meta name="description" content="Walk through a release from commit to recovery in Lakshay Walia’s 3D server room, or explore his software projects, cloud infrastructure work and résumé.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lakshay Walia">
+<meta property="og:url" content="https://lakshaywalia.com/">
+<meta property="og:title" content="Lakshay Walia | Software &amp; DevOps Engineer in Delhi">
+<meta property="og:description" content="Walk through a release from commit to recovery in Lakshay Walia’s 3D server room, or explore his software projects, cloud infrastructure work and résumé.">
+<meta property="og:image" content="https://lakshaywalia.com/images/journey/server-room.webp?v=4">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lakshay Walia | Software &amp; DevOps Engineer in Delhi">
+<meta name="twitter:description" content="Walk through a release from commit to recovery in Lakshay Walia’s 3D server room, or explore his software projects, cloud infrastructure work and résumé.">
+<meta name="twitter:image" content="https://lakshaywalia.com/images/journey/server-room.webp?v=4">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://lakshaywalia.com/#page", "url": "https://lakshaywalia.com/", "name": "Lakshay Walia | Software & DevOps Engineer in Delhi", "description": "Walk through a release from commit to recovery in Lakshay Walia’s 3D server room, or explore his software projects, cloud infrastructure work and résumé.", "isPartOf": {"@id": "https://lakshaywalia.com/#website"}, "about": {"@id": "https://lakshaywalia.com/#lakshay"}}, {"@type": "Person", "@id": "https://lakshaywalia.com/#lakshay", "name": "Lakshay Walia", "url": "https://lakshaywalia.com/about/", "email": "lakshaywaliatech@gmail.com", "jobTitle": "Software and DevOps Engineer", "sameAs": ["https://in.linkedin.com/in/lakshaywalia18", "https://github.com/lakshaywalia666"]}, {"@type": "WebSite", "@id": "https://lakshaywalia.com/#website", "url": "https://lakshaywalia.com/", "name": "Lakshay Walia", "creator": {"@id": "https://lakshaywalia.com/#lakshay"}}]}</script>
+  <link rel="icon" href="/favicon.ico?v=20261118-5" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="/logo.svg?v=20261118-5" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/images/brand/lw-180.png?v=20261118-5" sizes="180x180">
   <link rel="manifest" href="/manifest.json">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Lakshay Walia — Cloud, DevOps & AI Engineer">
-  <meta property="og:description" content="Cloud systems, delivery platforms, and applied AI—built to be operated.">
-  <meta property="og:url" content="https://lakshaywalia.com/">
-  <meta property="og:image" content="https://lakshaywalia.com/og.png">
-  <meta property="og:image:width" content="1731">
-  <meta property="og:image:height" content="909">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Lakshay Walia — Cloud, DevOps & AI Engineer">
-  <meta name="twitter:description" content="Cloud systems, delivery platforms, and applied AI—built to be operated.">
-  <meta name="twitter:image" content="https://lakshaywalia.com/og.png">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Lakshay Walia",
-    "url": "https://lakshaywalia.com/",
-    "jobTitle": "DevOps Intern",
-    "worksFor": {"@type": "Organization", "name": "SIGN 3"},
-    "email": "mailto:hellolakshaywalia@gmail.com",
-    "homeLocation": {"@type": "Place", "name": "Delhi, India"},
-    "sameAs": [
-      "https://github.com/lakshaywalia666",
-      "https://in.linkedin.com/in/lakshaywalia18"
-    ],
-    "knowsAbout": ["AWS", "Kubernetes", "Docker", "GitOps", "Terraform", "Linux", "Platform Engineering", "MLOps", "Security Engineering"]
-  }
-  </script>
-  <link rel="stylesheet" href="/css/portfolio.css?v=20261011-16">
-  <script defer src="/js/future.js?v=20261011-16"></script>
-  <script defer src="/js/portfolio.js?v=20261011-16"></script>
-  <link rel="stylesheet" href="/css/future.css?v=20261011-16">
-<link rel="stylesheet" href="/css/immersive.css?v=20261011-16">
-<link rel="stylesheet" href="/css/premium.css?v=20261011-16">
-<link rel="stylesheet" href="/css/gallery.css?v=20261011-16">
-<link rel="stylesheet" href="/css/delivery.css?v=20261011-16">
-<script defer src="/js/inquiries.js?v=20261011-16"></script>
-<link rel="stylesheet" href="/css/experience.css?v=20261011-16"><script defer src="/js/experience.js?v=20261011-16"></script>
-<link rel="stylesheet" href="/css/pages.css?v=20261011-16"><script defer src="/js/page-navigation.js?v=20261011-16"></script><script defer src="/js/cursor.js?v=20261011-16"></script>
+  <link rel="preload" href="/images/journey/server-room.webp?v=4" as="image">
+  <link rel="stylesheet" href="/css/journey.css?v=20261203-flow1">
+  <link rel="stylesheet" href="/css/page-transition.css?v=20261118-15">
+  <script type="module" src="/js/journey.js?v=20261203-crew1"></script>
+  <link rel="stylesheet" href="/css/portfolio-shell.css?v=20261122-silent1">
+  <script defer src="/js/portfolio-shell.js?v=20261122-silent1"></script>
+<link rel="stylesheet" href="/css/portfolio-actions.css?v=20261126-buttons2">
+<link rel="stylesheet" href="/css/portfolio-glass.css?v=20261127-1">
 </head>
-<body class="page-home"><div class="site-entry" data-site-loader role="status" aria-label="Loading portfolio"><div class="entry-shell"><div class="entry-orbit"><img src="/logo.svg?v=20261011-16" alt="" width="58" height="58"></div><strong class="entry-name">Lakshay Walia</strong><span class="entry-caption">BUILDING WHAT’S NEXT.</span><div class="entry-line" aria-hidden="true"><i></i></div></div></div><noscript><style>.site-entry{display:none!important}</style></noscript><div class="page-aurora" aria-hidden="true"><i></i><i></i><i></i></div><div class="page-scroll-meter" aria-hidden="true"><i></i></div><div class="scroll-readout" data-scroll-readout aria-hidden="true">SCROLL / 00%</div>
-  <a class="skip-link" href="#main">Skip to main content</a>
+<body class="portfolio-release">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="journey-view" data-journey-view aria-hidden="true">
+    <canvas class="journey-scene"></canvas>
+    <div class="journey-still"></div>
+    <div class="journey-shade"></div>
+  </div>
 
-  <header class="site-header">
-    <div class="shell nav-shell">
-      <a class="brand" href="/" aria-label="Lakshay Walia home">
-        <span class="brand-mark" aria-hidden="true"><img src="/logo.svg?v=20261011-16" alt="" width="46" height="46"></span>
-        <span class="brand-copy">Lakshay Walia<small>Cloud · DevOps · AI</small></span>
-      </a>
-
-      <div class="nav-wrap">
-        <nav class="site-nav" aria-label="Primary navigation" data-site-nav><a href="/projects.html">Projects</a><a href="/services/">Services</a><a href="/writing/">Writing</a><a href="/about/">About</a><a href="/contact/">Contact</a><a class="nav-login" href="/admin/" title="Owner dashboard">Login</a></nav>
-        <div class="nav-actions">
-          <button class="icon-button" type="button" aria-label="Use dark theme" aria-pressed="false" data-theme-toggle>
-            <span class="theme-icon" aria-hidden="true"></span>
-          </button>
-          <button class="menu-toggle" type="button" aria-expanded="false" aria-label="Open navigation" data-menu-toggle>
-            <span></span><span></span>
-          </button>
+  <header class="portfolio-bar">
+    <nav class="portfolio-links" aria-label="Main navigation">
+      <details class="portfolio-menu">
+        <summary aria-label="Navigation menu"><span class="menu-lines" aria-hidden="true"></span></summary>
+        <div class="portfolio-menu-list">
+          <a href="/">Home</a>
+          <a href="/projects/">Projects</a>
+          <a href="/about/">About</a>
+          <a href="/services/">Services</a>
+          <a href="/contact/">Contact</a>
+          <a href="/resume.html">Résumé</a>
         </div>
-      </div>
-    </div>
+      </details>
+    </nav>
   </header>
 
-  <main id="main"><section class="hero future-hero" aria-labelledby="hero-title">
-      <div class="hero-grid" aria-hidden="true"></div>
-      <div class="shell hero-layout">
-        <div class="hero-primary" data-reveal>
-          <p class="hero-intro"><span class="intro-rule" aria-hidden="true"></span>LAKSHAY WALIA / CLOUD · DEVOPS · AI</p>
-          <h1 id="hero-title" aria-label="Engineering what’s next."><span class="hero-line">Engineering</span><span class="hero-line">what’s <span class="future-word">next<span class="hero-period">.</span></span></span></h1>
-          <p class="hero-lead">From cloud foundations to intelligent systems.<br class="desktop-break"> I build platforms that are resilient by design<br class="desktop-break"> and understandable in production.</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="/projects.html">Explore my work <span aria-hidden="true">↗</span></a>
-            <a class="button button-secondary" href="/contact/">Let’s talk <span aria-hidden="true">↗</span></a>
-          </div>
-          <a class="business-hero-link" href="/services/">Buy software or request a custom build ↗</a><p class="current-role">CURRENTLY <span aria-hidden="true">↗</span> <strong>DevOps Intern @ SIGN 3</strong></p>
-          <p class="availability-note"><span aria-hidden="true"></span>Available for roles &amp; freelance <span class="availability-divider" aria-hidden="true">/</span> Delhi, India</p>
-        </div>
+  <nav class="journey-nav" aria-label="Chapters">
+    <ol>
+      <li><a href="#home" aria-current="location" title="Commit"><span aria-hidden="true">01</span><span class="sr-only">Chapter 1, Commit</span></a></li>
+      <li><a href="#services" title="Build and test"><span aria-hidden="true">02</span><span class="sr-only">Chapter 2, Build and test</span></a></li>
+      <li><a href="#infrastructure" title="Deploy"><span aria-hidden="true">03</span><span class="sr-only">Chapter 3, Deploy</span></a></li>
+      <li><a href="#delivery" title="Monitor"><span aria-hidden="true">04</span><span class="sr-only">Chapter 4, Monitor</span></a></li>
+      <li><a href="#contact" title="Recover"><span aria-hidden="true">05</span><span class="sr-only">Chapter 5, Recover</span></a></li>
+    </ol>
+  </nav>
 
-        <div class="system-visual" data-system-visual data-system-mode="cloud" data-reveal>
-          <div class="visual-heading"><span><i aria-hidden="true"></i> INTERACTIVE SYSTEM / 3D</span><span>LW / 01</span></div>
-          <div class="orbital-stage" aria-hidden="true"><canvas class="system-canvas" data-webgl="hero"></canvas>
-            <svg class="orbital-sphere" viewBox="0 0 600 530" fill="none">
-              <defs>
-                <radialGradient id="sphere-fill"><stop stop-color="#c9f65f" stop-opacity=".06"/><stop offset="1" stop-color="#c9f65f" stop-opacity="0"/></radialGradient>
-                <linearGradient id="orbit-stroke" x1="50" y1="90" x2="540" y2="440" gradientUnits="userSpaceOnUse"><stop stop-color="#ccff73" stop-opacity=".15"/><stop offset=".48" stop-color="#ccff73"/><stop offset="1" stop-color="#ccff73" stop-opacity=".3"/></linearGradient>
-              </defs>
-              <g class="sphere-core" transform="translate(300 265)">
-                <circle r="170" fill="url(#sphere-fill)"/>
-                <g class="sphere-wire" stroke="currentColor" stroke-width=".8">
-                  <circle r="170"/>
-                  <ellipse rx="145" ry="170"/><ellipse rx="98" ry="170"/><ellipse rx="45" ry="170"/>
-                  <ellipse rx="170" ry="36"/><ellipse rx="170" ry="87"/><ellipse rx="170" ry="132"/>
-                  <path d="M-170 0H170M0-170V170M-147-85H147M-147 85H147M-98-139H98M-98 139H98"/>
-                </g>
-                <g class="sphere-meridian" stroke="currentColor" stroke-width=".7" opacity=".45" transform="rotate(-32)"><ellipse rx="68" ry="170"/><ellipse rx="125" ry="170"/></g>
-              </g>
-              <g class="orbit-back" stroke="currentColor" stroke-width=".7"><ellipse cx="300" cy="265" rx="245" ry="88" transform="rotate(-27 300 265)"/><ellipse cx="300" cy="265" rx="212" ry="212" stroke-dasharray="2 9"/></g>
-              <g class="orbit-primary"><ellipse cx="300" cy="265" rx="245" ry="86" transform="rotate(27 300 265)" stroke="url(#orbit-stroke)" stroke-width="1.5"/><circle class="orbit-beacon" cx="490" cy="370" r="5" fill="currentColor"/><circle cx="490" cy="370" r="11" stroke="currentColor" stroke-opacity=".3"/></g>
-              <g class="orbit-secondary" stroke="currentColor"><ellipse cx="300" cy="265" rx="220" ry="87" transform="rotate(-55 300 265)" stroke-width=".8"/><circle cx="406" cy="100" r="4" fill="currentColor"/></g>
-              <g class="sphere-crosshairs" stroke="currentColor" opacity=".45"><path d="M52 55v18m-9-9h18M548 457v18m-9-9h18M52 457v18m-9-9h18M548 55v18m-9-9h18"/></g>
-            </svg>
-            <div class="orbit-node orbit-node-cloud"><span class="node-icon" aria-hidden="true">⌁</span><div><strong>CLOUD</strong><small>AWS / TERRAFORM</small></div><i></i></div>
-            <div class="orbit-node orbit-node-devops"><span class="node-icon" aria-hidden="true">⎈</span><div><strong>PLATFORM</strong><small>KUBERNETES / GITOPS</small></div><i></i></div>
-            <div class="orbit-node orbit-node-ai"><span class="node-icon" aria-hidden="true">✳</span><div><strong>INTELLIGENCE</strong><small>AI / MLOPS</small></div><i></i></div>
-            <span class="orbital-coordinate coordinate-top">28.61° N / 77.21° E</span><span class="orbital-coordinate coordinate-bottom">DESIGNED TO CONNECT. BUILT TO RECOVER.</span>
-          </div>
-          <div class="system-controls" role="group" aria-label="Explore engineering focus">
-            <button type="button" data-system-select="cloud" aria-pressed="true">01 <span>Cloud</span></button>
-            <button type="button" data-system-select="devops" aria-pressed="false">02 <span>DevOps</span></button>
-            <button type="button" data-system-select="ai" aria-pressed="false">03 <span>AI</span></button>
-          </div>
-          <div class="motion-controls"><button class="motion-toggle" data-motion-toggle type="button" aria-pressed="false">Pause animation</button></div><p class="system-caption" data-system-caption aria-live="polite">Resilient foundations. Infrastructure as code.</p>
-        </div>
-      </div>
-      <div class="shell hero-bottom"><a href="/projects.html"><span aria-hidden="true">↗</span> EXPLORE PROJECTS</a><span>BUILD. MEASURE. DOCUMENT. RECOVER.</span><a href="https://github.com/lakshaywalia666" target="_blank" rel="noopener noreferrer">GITHUB ↗</a></div>
-    </section><section class="section" id="case-studies"><div class="shell"><div class="section-heading"><p class="eyebrow">Inside the work</p><div><h2>From a problem to a working flow.</h2><p>Three closer looks at the software, its architecture and the evidence behind it.</p></div></div><div class="case-study-grid"><a class="case-study-card" href="/case-studies/lw-erp/"><img src="/images/original-ui/lw-erp.png" alt="LW ERP — Business dashboard" loading="lazy" width="1280" height="720"><div><p class="eyebrow">Business software / case study</p><h3>LW ERP</h3><p>Inventory, billing and accounting brought into the same Laravel application.</p><span>Read the case study ↗</span></div></a><a class="case-study-card" href="/case-studies/queuecare-clinic-queue/"><img src="/images/original-ui/queuecare-clinic-queue.png" alt="QueueCare Clinic Queue — Doctor queue dashboard" loading="lazy" width="1280" height="720"><div><p class="eyebrow">Clinic operations / case study</p><h3>QueueCare Clinic Queue</h3><p>Contactless token booking and a doctor’s queue dashboard.</p><span>Read the case study ↗</span></div></a><a class="case-study-card" href="/case-studies/resilienceops-control-plane/"><img src="/images/original-ui/resilienceops-control-plane.png" alt="ResilienceOps — Operator console" loading="lazy" width="1265" height="712"><div><p class="eyebrow">DevOps &amp; reliability / case study</p><h3>ResilienceOps</h3><p>Incident evidence, policy gates and a traceable recovery workflow.</p><span>Read the case study ↗</span></div></a></div><div class="experience-links"><a class="button button-primary" href="/projects.html">Explore all 21 projects ↗</a><a class="button button-secondary" href="/solutions/">Find your solution</a><a class="button button-secondary" href="/evidence/">Explore project evidence</a></div></div></section>
-    <section class="section home-services-preview" aria-labelledby="home-services-title">
-      <div class="shell">
-        <div class="home-preview-heading"><div><p class="eyebrow">What we can build</p><h2 id="home-services-title">From an idea to a system<br>people can use.</h2></div><a class="home-text-link" href="/services/">Explore services <span aria-hidden="true">↗</span></a></div>
-        <div class="home-service-grid">
-          <article class="home-service-card" data-reveal><div class="home-service-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><rect x="4" y="5" width="24" height="22" rx="4"/><path d="M4 11h24M13 16l-4 4 4 4m6-8 4 4-4 4"/></svg></div><p class="home-preview-label">01 / Software</p><h3>Built around your workflow.</h3><p>Web platforms, apps and business software that connect the steps your team handles every day.</p><div class="home-stack-tags"><span>Apps</span><span>APIs</span><span>Business tools</span></div><a class="home-text-link" href="/services/">Discover software services <span aria-hidden="true">↗</span></a></article>
-          <article class="home-service-card" data-reveal><div class="home-service-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 3l3.4 9.6L29 16l-9.6 3.4L16 29l-3.4-9.6L3 16l9.6-3.4L16 3Z"/><path d="M25 3v6M22 6h6"/></svg></div><p class="home-preview-label">02 / Intelligence</p><h3>Useful AI. Clear purpose.</h3><p>Assistants, document workflows and automation designed around a real task, with review built into the flow.</p><div class="home-stack-tags"><span>Applied AI</span><span>Automation</span><span>Integrations</span></div><a class="home-text-link" href="/services/">Explore AI development <span aria-hidden="true">↗</span></a></article>
-          <article class="home-service-card" data-reveal><div class="home-service-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><rect x="8" y="3" width="16" height="8" rx="2"/><path d="M16 11v7M6 18h20M6 18v4m10-4v4m10-4v4"/><rect x="3" y="22" width="6" height="6" rx="1"/><rect x="13" y="22" width="6" height="6" rx="1"/><rect x="23" y="22" width="6" height="6" rx="1"/></svg></div><p class="home-preview-label">03 / Infrastructure</p><h3>A foundation you can operate.</h3><p>Cloud and on-premises setup, delivery pipelines and observability that make systems easier to deploy and maintain.</p><div class="home-stack-tags"><span>AWS</span><span>Azure</span><span>GCP</span><span>On-prem</span></div><a class="home-text-link" href="/process/">See how I build <span aria-hidden="true">↗</span></a></article>
+  <main id="main">
+    <section class="journey-chapter" id="home" data-journey-chapter aria-labelledby="journey-title">
+      <div class="chapter-copy">
+        <p class="chapter-number">01 / Commit</p>
+        <h1 id="journey-title" tabindex="-1">Follow a<br>release.</h1>
+        <p>I’m Lakshay Walia. I build web software and the infrastructure that keeps it running. Scroll through the server room to follow a change from commit to production.</p>
+        <div class="scenario-actions" data-scenario-actions hidden>
+          <a class="scenario-button project-jump" href="/projects/">View projects</a>
+          <button class="scenario-button" type="button" data-release-start="success">Deploy an update <span aria-hidden="true">↗</span></button>
+          <button class="scenario-button scenario-secondary" type="button" data-release-start="failure">Simulate a failed release</button>
         </div>
       </div>
     </section>
-    <section class="section home-notes-preview" aria-labelledby="home-notes-title">
-      <div class="shell home-notes-grid">
-        <article class="home-writing-panel" data-reveal>
-          <p class="eyebrow">Writing &amp; research</p><h2 id="home-notes-title">The thinking<br>behind the build.</h2><p class="home-panel-description">Notes from real projects, architecture studies and practical cloud design.</p>
-          <div class="home-article-list">
-            <a href="/writing/read.php?slug=cloudmart-aws-request-worker-boundary"><span class="home-article-meta">AWS · ARCHITECTURE</span><span class="home-article-title">Keep requests and workers independent <i aria-hidden="true">↗</i></span></a>
-            <a href="/writing/read.php?slug=queuecare-azure-container-design"><span class="home-article-meta">AZURE · DATA DESIGN</span><span class="home-article-title">Plan the data layer before scaling <i aria-hidden="true">↗</i></span></a>
-            <a href="/writing/read.php?slug=cloudmart-gcp-service-worker-lifecycle"><span class="home-article-meta">GCP · CLOUD RUN</span><span class="home-article-title">Match the runtime to the work <i aria-hidden="true">↗</i></span></a>
-          </div><a class="button button-secondary" href="/writing/#library">Explore all writing <span aria-hidden="true">↗</span></a>
-        </article>
-        <article class="home-about-panel" data-reveal>
-          <div class="home-about-monogram" aria-hidden="true"><img src="/logo.svg?v=20261011-16" alt="" width="64" height="64"><span>BUILD / LEARN / REPEAT</span></div>
-          <p class="eyebrow">A little about me</p><h2>Curiosity, translated<br>into working software.</h2><p class="home-panel-description">I’m Lakshay, a developer and DevOps engineer based in Delhi. I work across software, infrastructure and applied AI, with an interest in how systems behave beyond the first deployment.</p>
-          <dl class="home-about-facts"><div><dt>Currently</dt><dd>DevOps Intern <span>@ SIGN 3</span></dd></div><div><dt>Learning</dt><dd>MCA at IGNOU <span>Ongoing · expected 2028</span></dd></div></dl>
-          <a class="button button-secondary" href="/about/">More about me <span aria-hidden="true">↗</span></a>
-        </article>
+    <section class="journey-chapter" id="services" data-journey-chapter aria-labelledby="software-title">
+      <div class="chapter-copy">
+        <p class="chapter-number">02 / Build &amp; test</p>
+        <h2 id="software-title">Build it once.</h2>
+        <p>Run the checks and package the commit as a versioned artifact. The same build moves through every environment.</p>
+        <a class="chapter-link" href="/services/#software"><span aria-hidden="true">↗</span> Software development</a>
       </div>
     </section>
-    <section class="section home-contact-preview" aria-labelledby="home-contact-title"><div class="shell"><div class="home-contact-band" data-reveal><div><p class="eyebrow">Your next project</p><h2 id="home-contact-title">Something in mind?<br>Let’s make it work.</h2><p>Adapt an existing project, build custom software or plan your infrastructure.</p></div><div class="home-contact-actions"><a class="button button-primary" href="/contact/">Start a conversation <span aria-hidden="true">↗</span></a><a class="home-text-link" href="/solutions/">Help me find a solution <span aria-hidden="true">↗</span></a></div></div></div></section>
-</main>
+    <section class="journey-chapter" id="infrastructure" data-journey-chapter aria-labelledby="cloud-title">
+      <div class="chapter-copy">
+        <p class="chapter-number">03 / Deploy</p>
+        <h2 id="cloud-title">Shift the<br>traffic.</h2>
+        <p>Start the candidate alongside the working release. Watch the active route switch when the new version is ready.</p>
+        <a class="chapter-link" href="/services/#infrastructure"><span aria-hidden="true">↗</span> Cloud infrastructure</a>
+      </div>
+    </section>
+    <section class="journey-chapter" id="delivery" data-journey-chapter aria-labelledby="delivery-title">
+      <div class="chapter-copy">
+        <p class="chapter-number">04 / Monitor</p>
+        <h2 id="delivery-title">Watch the<br>signals.</h2>
+        <p>Check service health after the traffic shift. The failure scenario shows the telemetry change that triggers a rollback.</p>
+        <a class="chapter-link" href="/process/#delivery"><span aria-hidden="true">↗</span> How I verify releases</a>
+      </div>
+    </section>
+    <section class="journey-chapter" id="contact" data-journey-chapter aria-labelledby="contact-title">
+      <div class="chapter-copy">
+        <p class="chapter-number">05 / Recover</p>
+        <h2 id="contact-title">Restore the<br>known good.</h2>
+        <p>Route traffic back to the previous version and confirm it’s healthy. Leave the team with a clear path to recovery.</p>
+        <div class="scenario-actions">
+          <a class="scenario-button project-jump" href="/projects/" data-projects-door>Enter Projects</a>
+          <button class="scenario-button scenario-secondary" type="button" data-scenario-actions hidden data-release-start="failure">Run a rollback <span aria-hidden="true">↗</span></button>
+        </div>
+        <a class="chapter-link" href="/contact/"><span aria-hidden="true">↗</span> Get in touch</a>
+      </div>
+    </section>
+    <div class="door-approach" aria-hidden="true"></div>
+    <section class="wrap featured-work" aria-labelledby="feature-title">
+      <div>
+        <p class="portfolio-role">Featured project</p>
+        <h2 id="feature-title">CalmSpace Focus Toolkit</h2>
+        <p>A browser toolkit for focused work. Set a timer, mix ambient sounds, or take a guided breathing break.</p>
+        <a class="portfolio-button" href="/projects/calmspace/">Open demo</a>
+      </div>
+      <img src="/images/projects/calmspace-focus-room.jpg" width="1200" height="965" loading="lazy" alt="CalmSpace Focus Room showing a session timer and ambient sound controls">
+    </section>
+  </main>
 
-  <footer class="site-footer">
-    <div class="shell footer-grid">
-      <p>© <span data-year>2026</span> Lakshay Walia. Built for clarity and speed.</p>
-      <nav class="footer-links" aria-label="Footer navigation"><a href="/projects.html">Projects</a><a href="/services/">Services</a><a href="/case-studies/">Case studies</a><a href="/gallery/">Gallery</a><a href="/process/">How I build</a><a href="/lab.html">Lab</a><a href="/writing/">Writing</a><a href="/about/">About</a><a href="/resume.html">Résumé</a><a href="/contact/">Contact</a></nav>
+  <div class="door-light" aria-hidden="true"></div>
+  <aside class="release-console" aria-label="Release simulation" data-release-demo hidden>
+    <div class="release-console-head">
+      <span>Release simulation</span>
+      <button class="release-follow" type="button" data-release-follow aria-pressed="false">Follow stages</button>
+      <button class="release-dismiss" type="button" data-release-dismiss aria-label="Close release status">×</button>
     </div>
+    <p class="mobile-stage" data-mobile-stage></p>
+    <ol class="release-stages" aria-label="Release stages">
+      <li>Commit</li><li>Build</li><li>Deploy</li><li>Monitor</li><li>Recover</li>
+    </ol>
+    <p class="release-status" role="status" data-release-status></p>
+  </aside>
+
+  <a class="journey-next" href="#services" aria-label="Go to chapter 2, Build and test" data-journey-next>
+    <span aria-hidden="true">↓</span><small data-next-caption>Scroll to explore</small>
+  </a>
+  <footer class="journey-footer">
+    <p class="footer-brand"><img src="/logo.svg?v=20261118-5" width="24" height="24" alt=""> <span>© 2026 Lakshay Walia · Delhi, India</span></p>
+    <nav aria-label="Footer navigation"><a href="/services/">Services</a><a href="/projects/">Projects</a><a href="/about/">About</a><a href="/resume.html">Résumé</a><a href="https://in.linkedin.com/in/lakshaywalia18">LinkedIn</a></nav>
   </footer>
-<script defer src="/js/project-demo-links.js?v=20261011-16"></script><script type="module" src="/js/immersive.js?v=20261011-16"></script><div class="route-curtain" data-route-curtain role="status" aria-hidden="true"><img src="/logo.svg?v=20261011-16" alt="" width="40" height="40"><span>Opening page…</span></div><script defer src="/js/premium.js?v=20261011-16"></script></body>
+
+  <dialog class="journey-entry" aria-labelledby="entry-name" data-journey-entry>
+    <div class="entry-center">
+      <p id="entry-name">Lakshay Walia</p>
+      <p class="entry-profession">Software &amp; DevOps engineer · Delhi</p>
+      <form method="dialog">
+        <button type="submit" value="enter" autofocus>Enter the server room <span aria-hidden="true">→</span></button>
+      </form>
+      <nav class="entry-links" aria-label="Portfolio"><a class="entry-read" href="/resume.html">View résumé <span aria-hidden="true">↗</span></a><a class="entry-read" href="/projects/">Projects <span aria-hidden="true">→</span></a></nav>
+    </div>
+    <a class="entry-contact" href="/contact/">Go to contact</a>
+  </dialog>
+</body>
 </html>

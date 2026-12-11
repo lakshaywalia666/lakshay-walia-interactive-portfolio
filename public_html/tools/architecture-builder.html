@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <script src="/js/site-preferences.js?v=20261011-16"></script>
+    <script src="/js/site-preferences.js?v=20261117-2"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lakshay Walia | Draw-to-Code Cloud Architecture Builder</title>
@@ -171,7 +171,7 @@
             border-color: var(--cyan);
             color: var(--cyan);
         }
-        
+
         .btn-primary:hover {
             background: linear-gradient(135deg, rgba(0, 240, 255, 0.3), rgba(167, 139, 250, 0.3));
             box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
@@ -195,7 +195,7 @@
             user-select: none;
             transition: border-color 0.3s, box-shadow 0.3s;
         }
-        
+
         .node:active {
             cursor: grabbing;
         }
@@ -442,16 +442,17 @@
                 min-height: 380px;
             }
         }
-        
+
     </style>
     <link rel="stylesheet" href="/css/glass-labs.css?v=20260730-4">
     <link rel="stylesheet" href="/css/site-unified.css?v=20260806-2">
   <link rel="stylesheet" href="/css/future.css?v=20261011-16">
-<link rel="stylesheet" href="/css/immersive.css?v=20261011-16">
-<link rel="stylesheet" href="/css/premium.css?v=20261011-16">
-<link rel="stylesheet" href="/css/pages.css?v=20261011-16"><script defer src="/js/page-navigation.js?v=20261011-16"></script><script defer src="/js/cursor.js?v=20261011-16"></script>
+
+
+<link rel="stylesheet" href="/css/pages.css?v=20261112-1"><script defer src="/js/page-navigation.js?v=20261117-2"></script>
+<link rel="stylesheet" href="/css/editorial.css?v=20261117-2">
 </head>
-<body><div class="site-entry" data-site-loader role="status" aria-label="Loading portfolio"><div class="entry-shell"><div class="entry-orbit"><img src="/logo.svg?v=20261011-16" alt="" width="58" height="58"></div><strong class="entry-name">Lakshay Walia</strong><span class="entry-caption">BUILDING WHAT’S NEXT.</span><div class="entry-line" aria-hidden="true"><i></i></div></div></div><noscript><style>.site-entry{display:none!important}</style></noscript><div class="page-aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<body>
 
     <nav class="navbar">
         <a href="../index.html" class="navbar-brand">
@@ -500,7 +501,7 @@
         const nodesContainer = document.getElementById('nodes-container');
         const codeOutput = document.getElementById('code-output');
         const svgLines = document.getElementById('svg-lines');
-        
+
         let nodes = [];
         let connections = [];
         let activeTab = 'compose';
@@ -522,7 +523,7 @@
         function addNode(type, title, x, y, id = null) {
             const nodeId = id || `node_${nodeIdCounter++}`;
             const cleanTitle = title.replace(/[^a-zA-Z0-9\s]/g, '').trim().replace(/\s+/g, '-').toLowerCase();
-            
+
             const nodeData = {
                 id: nodeId,
                 type,
@@ -544,7 +545,7 @@
             el.id = nodeData.id;
             el.style.left = nodeData.x + 'px';
             el.style.top = nodeData.y + 'px';
-            
+
             el.innerHTML = `
                 <div class="node-delete" onclick="deleteNode('${nodeData.id}')">✖</div>
                 <div class="node-title">${nodeData.originalTitle}</div>
@@ -575,10 +576,10 @@
             const dy = e.clientY - startY;
             const newX = initialX + dx;
             const newY = initialY + dy;
-            
+
             dragNode.style.left = newX + 'px';
             dragNode.style.top = newY + 'px';
-            
+
             const nodeData = nodes.find(n => n.id === dragNode.id);
             if(nodeData) {
                 nodeData.x = newX;
@@ -615,13 +616,13 @@
             connections.forEach(conn => {
                 const fromNode = nodes.find(n => n.id === conn.from);
                 const toNode = nodes.find(n => n.id === conn.to);
-                
+
                 if(fromNode && toNode) {
                     const x1 = fromNode.x + 75; // Approx center
                     const y1 = fromNode.y + 40;
                     const x2 = toNode.x + 75;
                     const y2 = toNode.y + 40;
-                    
+
                     const line = document.createElementNS('http://www.w3.org/2000/svg', 'path');
                     line.setAttribute('class', 'connection-line');
                     const d = `M ${x1} ${y1} C ${(x1+x2)/2} ${y1}, ${(x1+x2)/2} ${y2}, ${x2} ${y2}`;
@@ -642,7 +643,7 @@
 
         function generateDockerCompose() {
             if(nodes.length === 0) return "# Add components to generate docker-compose.yml\nversion: '3.8'\nservices: {}";
-            
+
             let code = "version: '3.8'\n\nservices:\n";
             nodes.forEach(node => {
                 code += `  ${node.title}:\n`;
@@ -657,7 +658,7 @@
                     code += `    image: ${node.title}-image:latest\n`;
                 }
                 code += `    ports:\n      - "${node.port}:${node.port}"\n`;
-                
+
                 const deps = connections.filter(c => c.from === node.id).map(c => nodes.find(n => n.id === c.to)?.title);
                 if(deps.length > 0 && deps[0]) {
                     code += `    depends_on:\n`;
@@ -670,7 +671,7 @@
 
         function generateTerraform() {
             if(nodes.length === 0) return "# Add components to generate main.tf\nprovider \"aws\" {\n  region = \"us-east-1\"\n}";
-            
+
             let code = "provider \"aws\" {\n  region = \"us-east-1\"\n}\n\n";
             nodes.forEach(node => {
                 if(node.type.includes('ec2')) {
@@ -707,7 +708,7 @@
 
         document.getElementById('btn-sample').addEventListener('click', () => {
             document.getElementById('btn-clear').click();
-            
+
             const n1 = addNode('nginx', '🌐 Nginx Proxy', 100, 200);
             const n2 = addNode('docker', '🐳 Frontend App', 300, 100);
             const n3 = addNode('docker', '🐳 Backend API', 300, 300);
@@ -736,5 +737,5 @@
         generateCode();
 
     </script>
-<div class="route-curtain" data-route-curtain role="status" aria-hidden="true"><img src="/logo.svg?v=20261011-16" alt="" width="40" height="40"><span>Opening page…</span></div><script defer src="/js/premium.js?v=20261011-16"></script></body>
+</body>
 </html>

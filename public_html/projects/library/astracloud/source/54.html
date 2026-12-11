@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><title>scripts/phase0-github-commands.sh</title><style>body{background:#101416;color:#e5e7eb;padding:30px;font:14px/1.7 monospace}pre{white-space:pre-wrap}</style><h1>scripts/phase0-github-commands.sh</h1><pre>#!/usr/bin/env bash
+set -euo pipefail
+
+# Run these commands from inside the astracloud-idp folder after creating a GitHub repo.
+
+git init
+git add .
+git commit -m &quot;docs: initialize astracloud idp phase 0&quot;
+git branch -M main
+
+# Replace YOUR_GITHUB_USERNAME before running.
+git remote add origin https://github.com/YOUR_GITHUB_USERNAME/astracloud-idp.git
+git push -u origin main
+</pre>
